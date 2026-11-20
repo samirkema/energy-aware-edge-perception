@@ -1,0 +1,7 @@
+ultralytics>=8.4
+pycocotools
+scipy
+pandas
+matplotlib
+opencv-python
+nvidia-ml-py   # énergie GPU (NVML), utile seulement sur machine NVIDIA

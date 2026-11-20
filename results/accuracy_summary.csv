@@ -1,0 +1,4 @@
+timestamp,tag,dataset,sequences,n_images,n_detections,conf,eval_time_s,mAP50_95,mAP50,mAP75,mAP_small,mAP_medium,mAP_large,AR1,AR10,AR100,AR_small,AR_medium,AR_large,info_model,info_weights,info_backend,info_device,info_imgsz,info_half,info_params,info_nms_free
+2026-11-21T02:36:44,yolo26n-pytorch-fp32-640,coco,all,5000,592974,0.001,106.5,0.4017,0.5583,0.4347,0.1955,0.4431,0.5842,0.3214,0.5228,0.5713,0.3429,0.6354,0.7538,yolo26n,models/weights/yolo26n.pt,pytorch,mps,640,False,2572280,False
+2026-11-21T02:38:56,yolo11n-pytorch-fp32-640,coco,all,5000,653280,0.001,106.0,0.3867,0.541,0.4209,0.1947,0.4237,0.5608,0.3103,0.5086,0.5591,0.3316,0.6225,0.7347,yolo11n,models/weights/yolo11n.pt,pytorch,mps,640,False,2624080,False
+2026-11-21T02:41:55,yolo26n-pytorch-fp32-640-e2e,coco,all,5000,732356,0.001,102.0,0.4007,0.556,0.4353,0.197,0.441,0.5802,0.328,0.5501,0.6132,0.3989,0.6706,0.7993,yolo26n,models/weights/yolo26n.pt,pytorch,mps,640,False,2572280,True
