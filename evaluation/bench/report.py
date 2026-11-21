@@ -212,6 +212,129 @@ def pareto_plot(summary, acc, perf_dataset, acc_dataset, path, order):
     return True
 
 
+# --------------------------------------------------------------------------- streaming
+STREAM_METRICS = ["throughput_fps", "latency_mean_ms", "latency_p95_ms", "drop_rate", "energy_total_J_per_frame"]
+
+
+def _target(v) -> str:
+    return "max" if float(v) <= 0 else f"{float(v):g} fps"
+
+
+def stream_summarize(df: pd.DataFrame) -> pd.DataFrame:
+    out = []
+    for (dataset, tag, pipe, fps), g in df.groupby(["dataset", "tag", "pipeline", "target_fps"], sort=False):
+        row = {"dataset": dataset, "tag": tag, "pipeline": pipe, "target_fps": fps, "runs": len(g)}
+        for m in STREAM_METRICS:
+            v = g[m].astype(float).to_numpy()
+            ok = ~np.isnan(v)
+            row[f"{m}_mean"] = float(v[ok].mean()) if ok.any() else math.nan
+            row[f"{m}_std"] = float(v[ok].std(ddof=1)) if ok.sum() > 1 else math.nan
+        out.append(row)
+    return pd.DataFrame(out)
+
+
+def stream_compare(df: pd.DataFrame, summ: pd.DataFrame) -> pd.DataFrame:
+    """Each pipeline vs 'sequential' for the same model, dataset and arrival rate."""
+    rows = []
+    for _, o in summ[summ.pipeline != "sequential"].iterrows():
+        key = (summ.dataset == o.dataset) & (summ.tag == o.tag) & (summ.target_fps == o.target_fps)
+        base = summ[key & (summ.pipeline == "sequential")]
+        if base.empty:
+            continue
+        b = base.iloc[0]
+        sel = lambda pipe: df[(df.dataset == o.dataset) & (df.tag == o.tag) & (df.target_fps == o.target_fps) & (df.pipeline == pipe)]
+        thr = paired_tests(sel("sequential"), sel(o.pipeline), "throughput_fps")
+        lat = paired_tests(sel("sequential"), sel(o.pipeline), "latency_mean_ms")
+        rows.append(
+            {
+                "dataset": o.dataset,
+                "tag": o.tag,
+                "pipeline": o.pipeline,
+                "target_fps": o.target_fps,
+                "throughput_gain": o.throughput_fps_mean / b.throughput_fps_mean,
+                "latency_ratio": o.latency_mean_ms_mean / b.latency_mean_ms_mean,
+                "throughput_t_p": thr["t_p"],
+                "latency_t_p": lat["t_p"],
+                "n_pairs": thr["n_pairs"],
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def stream_plot(summ: pd.DataFrame, path: Path):
+    """Latency p95 vs throughput, one panel per (dataset, model); each pipeline is a line
+    going from the slowest arrival rate to saturation."""
+    panels = list(dict.fromkeys(zip(summ.dataset, summ.tag)))
+    pipes = list(dict.fromkeys(["sequential"] + list(summ.pipeline)))
+    fig, axes = plt.subplots(1, len(panels), figsize=(5.5 * len(panels), 4.5), squeeze=False, facecolor=SURFACE, sharey=True)
+    for ax, (ds, tag) in zip(axes[0], panels):
+        s = summ[(summ.dataset == ds) & (summ.tag == tag)]
+        for k, pipe in enumerate(pipes):
+            g = s[s.pipeline == pipe].copy()
+            if g.empty:
+                continue
+            g["order"] = g.target_fps.map(lambda f: math.inf if f <= 0 else f)
+            g = g.sort_values("order")
+            col = PALETTE[k % len(PALETTE)]
+            ax.plot(g.throughput_fps_mean, g.latency_p95_ms_mean, color=col, linewidth=2, zorder=2)
+            ax.scatter(g.throughput_fps_mean, g.latency_p95_ms_mean, s=60, color=col, edgecolors=SURFACE, linewidths=2, zorder=3, label=pipe)
+            dy = 6 if k % 2 else -12  # one pipeline labelled above, the other below
+            for _, r in g.iterrows():
+                ax.annotate(_target(r.target_fps), (r.throughput_fps_mean, r.latency_p95_ms_mean),
+                            xytext=(6, dy), textcoords="offset points", fontsize=8, color=MUTED)
+        _style(ax, f"{tag} — {ds}", "Latence p95 de bout en bout (ms)")
+        ax.set_xlabel("Débit traité (FPS)", color=MUTED)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+        ax.margins(x=0.2, y=0.15)
+        ax.legend(frameon=False, fontsize=8, labelcolor=MUTED, loc="upper left")
+    fig.suptitle("Streaming — débit vs latence p95, de 30 fps à la saturation (en bas à droite = meilleur)", x=0.01, ha="left", color=INK)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def stream_section(out_dir: Path, fig_dir: Path) -> list[str]:
+    f = out_dir / "stream_summary.csv"
+    if not f.exists():
+        return []
+    df = pd.read_csv(f)
+    summ = stream_summarize(df)
+    lines = [
+        "## Streaming (images arrivant comme d'une caméra ; moyenne ± écart-type sur les runs)",
+        "",
+        "Latence = de l'arrivée de l'image à la sortie de ses détections, attente comprise. "
+        "« max » = images envoyées aussi vite que le pipeline les accepte.",
+        "",
+        "| Configuration | Pipeline | Arrivée | Dataset | Runs | Débit (FPS) | Latence (ms) | p95 (ms) | Images perdues | Énergie/image (mJ) |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for _, r in summ.iterrows():
+        e = r.energy_total_J_per_frame_mean * 1e3
+        lines.append(
+            f"| {r.tag} | {r.pipeline} | {_target(r.target_fps)} | {r.dataset} | {r.runs} | {_pm(r, 'throughput_fps', 1)} | "
+            f"{_pm(r, 'latency_mean_ms', 1)} | {_pm(r, 'latency_p95_ms', 1)} | {r.drop_rate_mean * 100:.1f} % | {_fmt(e, 1)} |"
+        )
+    lines.append("")
+    cmp = stream_compare(df, summ)
+    if not cmp.empty:
+        lines += [
+            "### Pipelines comparés au mode séquentiel (même modèle, même arrivée)",
+            "",
+            "| Configuration | Pipeline | Arrivée | Dataset | Gain de débit | Latence (rapport) | p (t apparié, débit) | p (t apparié, latence) | Paires |",
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
+        for _, c in cmp.iterrows():
+            lines.append(
+                f"| {c.tag} | {c.pipeline} | {_target(c.target_fps)} | {c.dataset} | {c.throughput_gain:.2f}× | {c.latency_ratio:.2f}× | "
+                f"{_fmt(c.throughput_t_p, 4)} | {_fmt(c.latency_t_p, 4)} | {c.n_pairs} |"
+            )
+        lines.append("")
+        cmp.to_csv(out_dir / "stream_comparison.csv", index=False)
+    stream_plot(summ, fig_dir / "stream_tradeoff.png")
+    summ.to_csv(out_dir / "stream_aggregate.csv", index=False)
+    return lines + ["![Streaming : débit vs latence](figures/stream_tradeoff.png)", ""]
+
+
 # --------------------------------------------------------------------------- markdown
 def _fmt(v, nd=2):
     if v is None or (isinstance(v, float) and math.isnan(v)):
@@ -290,6 +413,7 @@ def build(baseline: str | None = None, acc_dataset: str = "coco", out_dir: Path 
             lines.append("")
         summary.to_csv(out_dir / "perf_aggregate.csv", index=False)
 
+    lines += stream_section(out_dir, fig_dir)
     lines += ["", "_Wilcoxon : nécessite au moins 6 runs appariés. Énergie « — » : aucun compteur disponible (ex. macOS)._"]
     path = out_dir / "report.md"
     path.write_text("\n".join(lines))

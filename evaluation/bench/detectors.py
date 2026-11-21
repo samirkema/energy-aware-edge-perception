@@ -38,6 +38,7 @@ class Detections:
     conf: np.ndarray  # (N,)
     cls: np.ndarray  # (N,) COCO 80-class index (0 = person)
     stages_ms: dict = field(default_factory=dict)  # optional per-stage timings
+    meta: dict = field(default_factory=dict)  # optional, e.g. {"mode": "int8-480"} for an adaptive controller
 
     def __len__(self) -> int:
         return len(self.conf)

@@ -10,6 +10,7 @@ models/ultralytics/
 # Prédictions brutes (lourdes, régénérables) ; on garde les CSV, le rapport et les figures
 results/accuracy/
 results/perf/*/*/run_*.csv
+results/stream/*/*/*/run_*.csv
 
 # Exports de modèles (spécifiques à la machine)
 *.engine

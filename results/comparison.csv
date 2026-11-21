@@ -1,0 +1,2 @@
+dataset,tag,speedup,energy_reduction_pct,latency_t_p,latency_wilcoxon_p,energy_t_p,energy_wilcoxon_p,n_pairs
+visdrone,yolo11n-pytorch-fp32-640,0.9798727874984173,,0.5148554765789638,0.6875,,,6

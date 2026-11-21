@@ -37,6 +37,16 @@ def _per_frame(total_j, n):
     return total_j / n if n and not math.isnan(total_j) else math.nan
 
 
+def preload_frames(dataset: str, seq: str | None, preload: int, label: str):
+    """Decode `preload` consecutive frames into RAM; return (sequence name, images)."""
+    paths = frame_paths(dataset, seq)[:preload]
+    seq = seq or ("val2017" if dataset == "coco" else paths[0].parent.name)
+    if dataset == "mot17":
+        seq = paths[0].parent.parent.name
+    print(f"{label} on {dataset}/{seq}: preloading {len(paths)} frames...", flush=True)
+    return seq, [cv2.imread(str(p)) for p in paths]
+
+
 def run(
     detector,
     dataset: str,
@@ -50,12 +60,7 @@ def run(
     power_mode: str = "default",
     out_dir: Path = RESULTS_DIR,
 ) -> list[dict]:
-    paths = frame_paths(dataset, seq)[:preload]
-    seq = seq or ("val2017" if dataset == "coco" else paths[0].parent.name)
-    if dataset == "mot17":
-        seq = paths[0].parent.parent.name
-    print(f"[perf] {tag} on {dataset}/{seq}: preloading {len(paths)} frames...", flush=True)
-    imgs = [cv2.imread(str(p)) for p in paths]
+    seq, imgs = preload_frames(dataset, seq, preload, f"[perf] {tag}")
     h, w = imgs[0].shape[:2]
 
     timer = FrameTimer(detector.device)

@@ -1,0 +1,28 @@
+{
+  "system": {
+    "host": "MacBook-Air-de-Tamboura.local",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "cpu": "arm",
+    "python": "3.15.2",
+    "torch": "2.15.0",
+    "cuda": null,
+    "gpu": null,
+    "ultralytics": "8.4.216"
+  },
+  "detector": {
+    "model": "yolo11n",
+    "weights": "models/weights/yolo11n.pt",
+    "backend": "pytorch",
+    "device": "mps",
+    "imgsz": 640,
+    "half": false,
+    "params": 2624080,
+    "nms_free": false,
+    "pipeline": "sequential"
+  },
+  "energy_sources": {
+    "gpu": null,
+    "gpu_power_limit_W": NaN,
+    "cpu_rapl": false
+  }
+}

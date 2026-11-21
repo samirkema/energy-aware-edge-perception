@@ -4,6 +4,7 @@
     python3 evaluation/run.py info
     python3 evaluation/run.py accuracy --weights models/weights/yolo26n.pt --dataset coco
     python3 evaluation/run.py perf     --weights models/weights/yolo26n.pt --dataset visdrone
+    python3 evaluation/run.py stream   --weights models/weights/yolo26n.pt --dataset visdrone --pipeline threaded --fps 30 0
     python3 evaluation/run.py report   --baseline yolo26n-pytorch-fp32-640
 
 See evaluation/README.md for the full protocol.
@@ -33,21 +34,21 @@ def detector_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--out", type=Path, default=RESULTS_DIR)
 
 
-def build(args, conf: float):
-    from bench.detectors import backend_of, load_detector
+def detector_kwargs(args, conf: float) -> dict:
+    return dict(weights=args.weights, imgsz=args.imgsz, device=args.device, half=args.half, conf=conf, nms_free=args.nms_free)
 
-    det = load_detector(
-        args.detector,
-        weights=args.weights,
-        imgsz=args.imgsz,
-        device=args.device,
-        half=args.half,
-        conf=conf,
-        nms_free=args.nms_free,
-    )
+
+def make_tag(args) -> str:
+    from bench.detectors import backend_of
+
     precision = args.precision or ("fp16" if args.half else "fp32")
-    tag = args.tag or f"{Path(args.weights).name.split('.')[0]}-{backend_of(args.weights)}-{precision}-{args.imgsz}{'-e2e' if args.nms_free else ''}"
-    return det, tag
+    return args.tag or f"{Path(args.weights).name.split('.')[0]}-{backend_of(args.weights)}-{precision}-{args.imgsz}{'-e2e' if args.nms_free else ''}"
+
+
+def build(args, conf: float):
+    from bench.detectors import load_detector
+
+    return load_detector(args.detector, **detector_kwargs(args, conf)), make_tag(args)
 
 
 def cmd_info(_):
@@ -102,6 +103,34 @@ def cmd_perf(args):
         )
 
 
+def cmd_stream(args):
+    from bench.stream import run_stream
+    from bench.streaming import load_stream
+
+    tag = make_tag(args)
+    for seq in args.seq or [None]:
+        for fps in args.fps:
+            kw = detector_kwargs(args, args.conf)
+            if args.pipeline == "threaded":
+                kw["depth"] = args.depth
+            sdet = load_stream(args.pipeline, args.detector, **kw)
+            run_stream(
+                sdet,
+                args.dataset,
+                tag,
+                seq=seq,
+                frames=args.frames,
+                warmup=args.warmup,
+                runs=args.runs,
+                preload=args.preload,
+                fps=fps,
+                max_inflight=args.max_inflight,
+                cooldown=args.cooldown,
+                power_mode=args.power_mode,
+                out_dir=args.out,
+            )
+
+
 def cmd_report(args):
     from bench.report import build as build_report
 
@@ -133,6 +162,22 @@ def main():
     p.add_argument("--conf", type=float, default=0.25, help="deployment confidence threshold")
     p.add_argument("--power-mode", default="default", help="label: AC, battery, cap-60W, ...")
     p.set_defaults(fn=cmd_perf)
+
+    s = sub.add_parser("stream", help="camera-like stream, pipelines that overlap frames")
+    detector_args(s)
+    s.add_argument("--pipeline", default="sequential", help="sequential | threaded | module:Class (StreamingDetector)")
+    s.add_argument("--fps", type=float, nargs="+", default=[30.0], help="camera frame rate(s); 0 = push as fast as possible")
+    s.add_argument("--max-inflight", type=int, default=4, help="frames allowed inside the pipeline at once")
+    s.add_argument("--depth", type=int, default=2, help="queue size between stages (threaded pipeline)")
+    s.add_argument("--seq", nargs="+", help="sequence(s) to stream (default: first one)")
+    s.add_argument("--frames", type=int, default=1000, help="frames offered per run")
+    s.add_argument("--warmup", type=int, default=100)
+    s.add_argument("--runs", type=int, default=10)
+    s.add_argument("--preload", type=int, default=300)
+    s.add_argument("--cooldown", type=float, default=0.0)
+    s.add_argument("--conf", type=float, default=0.25)
+    s.add_argument("--power-mode", default="default")
+    s.set_defaults(fn=cmd_stream)
 
     r = sub.add_parser("report", help="statistics, comparison and figures")
     r.add_argument("--baseline", help="tag used as reference for speed-up / energy reduction")
