@@ -7,6 +7,9 @@ data/own_videos/*
 # Ultralytics is installed with pip; the local clone is only for reading the code
 models/ultralytics/
 
+# F2G-Pose is a separate repository (github.com/jrryzh/F2G-Pose), cloned locally
+models/F2G-Pose/
+
 # Raw predictions (large, reproducible); keep the CSVs, the report and the figures
 results/accuracy/
 results/perf/*/*/run_*.csv
