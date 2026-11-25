@@ -335,6 +335,54 @@ def stream_section(out_dir: Path, fig_dir: Path) -> list[str]:
     return lines + ["![Streaming: throughput vs latency](figures/stream_tradeoff.png)", ""]
 
 
+# --------------------------------------------------------------------------- pose (F2G-Pose)
+POSE_METRICS = ("latency_mean_ms", "latency_p95_ms", "pre_mean_ms", "model_mean_ms", "fps", "energy_total_J_per_frame")
+
+
+def pose_section(out_dir: Path) -> list[str]:
+    acc_file, perf_file = out_dir / "pose_accuracy_summary.csv", out_dir / "pose_perf_summary.csv"
+    lines = []
+    if acc_file.exists():
+        acc = pd.read_csv(acc_file)
+        lines += [
+            "## 6D pose (F2G-Pose): accuracy",
+            "",
+            "AUC = area under the 3D IoU curve (%); VUS = pose accuracy surface at 5°/10° × 2/5 cm (%). "
+            "Rows not marked full test use a subset or the bundled single-object sample.",
+            "",
+            "| Configuration | Split | Full test | Objects | AUC25 | AUC50 | AUC75 | VUS 5°2cm | VUS 10°5cm | Rotation (°) | Translation (cm) |",
+            "|---|---|---|---|---|---|---|---|---|---|---|",
+        ]
+        for _, r in acc.groupby(["tag", "split", "protocol"], sort=False).last().reset_index().iterrows():
+            lines.append(
+                f"| {r.tag} | {r.split} | {'yes' if str(r.is_full_test) == 'True' else 'no'} | {r.samples} | {_fmt(r.AUC25)} | {_fmt(r.AUC50)} | "
+                f"{_fmt(r.AUC75)} | {_fmt(r.VUS_5deg_2cm)} | {_fmt(r.VUS_10deg_5cm)} | {_fmt(r.rotation_err_deg)} | {_fmt(r.translation_err_cm, 3)} |"
+            )
+        lines.append("")
+    if perf_file.exists():
+        perf = pd.read_csv(perf_file)
+        lines += [
+            "## 6D pose (F2G-Pose): latency, throughput, energy (mean ± std over runs)",
+            "",
+            "Latency = RGB-D in, pose out (pre-processing + upload + network + decoding); model = network only.",
+            "",
+            "| Configuration | Split | Mode | Runs | Latency (ms) | p95 (ms) | Pre (ms) | Model (ms) | FPS | Energy/frame (mJ) |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ]
+        for (tag, split, mode), g in perf.groupby(["tag", "split", "mode"], sort=False):
+            r = {"tag": tag}
+            for m in POSE_METRICS:
+                v = g[m].astype(float)
+                r[f"{m}_mean"], r[f"{m}_std"] = v.mean(), v.std(ddof=1) if len(v) > 1 else math.nan
+            e = f"{_fmt(r['energy_total_J_per_frame_mean'] * 1e3, 1)}"
+            lines.append(
+                f"| {tag} | {split} | {mode} | {len(g)} | {_pm(r, 'latency_mean_ms')} | {_pm(r, 'latency_p95_ms')} | "
+                f"{_pm(r, 'pre_mean_ms')} | {_pm(r, 'model_mean_ms')} | {_pm(r, 'fps', 1)} | {e} |"
+            )
+        lines.append("")
+    return lines
+
+
 # --------------------------------------------------------------------------- markdown
 def _fmt(v, nd=2):
     if v is None or (isinstance(v, float) and math.isnan(v)):
@@ -414,6 +462,7 @@ def build(baseline: str | None = None, acc_dataset: str = "coco", out_dir: Path 
         summary.to_csv(out_dir / "perf_aggregate.csv", index=False)
 
     lines += stream_section(out_dir, fig_dir)
+    lines += pose_section(out_dir)
     lines += ["", "_Wilcoxon: requires at least 6 paired runs. Energy \"—\": no counter available (e.g. macOS)._"]
     path = out_dir / "report.md"
     path.write_text("\n".join(lines))

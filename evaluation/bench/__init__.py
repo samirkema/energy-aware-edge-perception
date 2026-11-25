@@ -7,6 +7,7 @@ Layout:
     energy.py     NVML (GPU) and RAPL (CPU) energy meters
     accuracy.py   COCOeval-based mAP
     perf.py       repeated latency / throughput / energy runs
+    pose.py       F2G-Pose 6D pose: accuracy (its own evaluator) and latency / energy
     report.py     statistics (mean, CI, paired tests) and plots
 """
 

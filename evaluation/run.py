@@ -7,12 +7,16 @@
     python3 evaluation/run.py stream   --weights models/weights/yolo26n.pt --dataset visdrone --pipeline threaded --fps 30 0
     python3 evaluation/run.py report   --baseline yolo26n-pytorch-fp32-640
 
+    python3 evaluation/run.py pose-accuracy --checkpoint models/F2G-Pose/weights/f2g-pose.pt
+    python3 evaluation/run.py pose-perf     --checkpoint models/F2G-Pose/weights/f2g-pose.pt
+
 See evaluation/README.md for the full protocol.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -131,6 +135,63 @@ def cmd_stream(args):
             )
 
 
+def _pose_env():
+    # Published F2G-Pose evaluation: no TF32 in cuBLAS. Must be set before torch loads.
+    os.environ.setdefault("TORCH_ALLOW_TF32_CUBLAS_OVERRIDE", "0")
+
+
+def cmd_pose_accuracy(args):
+    _pose_env()
+    from bench import pose
+
+    tag = pose.make_tag(args.precision, tag=args.tag)
+    print(f"[pose-accuracy] {tag} on {args.split} ({args.protocol} protocol)")
+    r = pose.evaluate(
+        args.checkpoint, tag, split=args.split, protocol=args.protocol, data_root=args.data_root,
+        object_meta=args.object_meta, manifest=args.manifest, precision=args.precision,
+        batch_size=args.batch_size, limit=args.limit, workers=args.workers, metric_workers=args.metric_workers,
+        radio_repository=args.radio_repository, radio_checkpoint=args.radio_checkpoint,
+        device=args.device, seed=args.seed, out_dir=args.out,
+    )
+    print(
+        f"[pose-accuracy] {r['samples']} objects: AUC25 {r['AUC25']:.2f}  AUC50 {r['AUC50']:.2f}  AUC75 {r['AUC75']:.2f}  "
+        f"rotation {r['rotation_err_deg']:.2f}°  translation {r['translation_err_cm']:.3f} cm"
+    )
+
+
+def cmd_pose_perf(args):
+    _pose_env()
+    from bench import pose
+
+    data_root, _, manifest = pose.resolve_data(args.split, args.data_root, None, args.manifest)
+    samples = pose.preload_samples(args.split, data_root, manifest, args.preload, args.seed)
+    est = pose.load_estimator(args.checkpoint, args.radio_repository, args.radio_checkpoint, args.device, args.seed)
+    for pose_only in ([False, True] if args.both_modes else [args.pose_only]):
+        tag = pose.make_tag(args.precision, pose_only, args.tag)
+        if args.tag and args.both_modes and pose_only:
+            tag += "-poseonly"
+        print(f"[pose-perf] {tag} on {args.split}")
+        pose.run_perf(
+            est, samples, tag, args.split, frames=args.frames, warmup=args.warmup, runs=args.runs,
+            precision=args.precision, pose_only=pose_only, cooldown=args.cooldown,
+            power_mode=args.power_mode, out_dir=args.out,
+        )
+
+
+def pose_args(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--checkpoint", required=True, help="F2G-Pose weights (f2g-pose.pt)")
+    p.add_argument("--radio-repository", default=os.getenv("F2G_RADIO_REPOSITORY"), help="RADIO source (default: $F2G_RADIO_REPOSITORY)")
+    p.add_argument("--radio-checkpoint", default=os.getenv("F2G_RADIO_CHECKPOINT"), help="RADIO weights (default: $F2G_RADIO_CHECKPOINT)")
+    p.add_argument("--split", choices=("rope", "sope"), default="rope")
+    p.add_argument("--data-root", help="Omni6DPose ROPE/ or SOPE/ folder (default: the bundled ROPE sample)")
+    p.add_argument("--manifest", help="JSONL list of objects to use (F2G-Pose format)")
+    p.add_argument("--precision", choices=("fp32", "bf16", "fp16"), help="autocast precision")
+    p.add_argument("--tag", help="configuration name (default: f2g-pose-pytorch-<precision>[-poseonly])")
+    p.add_argument("--device", default="cuda:0")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--out", type=Path, default=RESULTS_DIR)
+
+
 def cmd_report(args):
     from bench.report import build as build_report
 
@@ -179,6 +240,28 @@ def main():
     s.add_argument("--power-mode", default="default")
     s.set_defaults(fn=cmd_stream)
 
+    pa = sub.add_parser("pose-accuracy", help="F2G-Pose: AUC / VUS / pose errors with its own evaluator")
+    pose_args(pa)
+    pa.add_argument("--protocol", choices=("full", "historical"), default="full")
+    pa.add_argument("--object-meta", help="real_obj_meta.json / obj_meta.json (default: <data-root>/../Meta)")
+    pa.add_argument("--limit", type=int, help="max objects (quick test)")
+    pa.add_argument("--batch-size", type=int, default=32)
+    pa.add_argument("--workers", type=int, default=4, help="data-loader workers")
+    pa.add_argument("--metric-workers", type=int, default=4)
+    pa.set_defaults(fn=cmd_pose_accuracy, default_precision="bf16")
+
+    pp = sub.add_parser("pose-perf", help="F2G-Pose: latency / FPS / energy, repeated runs")
+    pose_args(pp)
+    pp.add_argument("--pose-only", action="store_true", help="skip shape completion")
+    pp.add_argument("--both-modes", action="store_true", help="measure pose+shape, then pose-only")
+    pp.add_argument("--frames", type=int, default=500, help="timed objects per run")
+    pp.add_argument("--warmup", type=int, default=30, help="discarded objects per run")
+    pp.add_argument("--runs", type=int, default=10)
+    pp.add_argument("--preload", type=int, default=50, help="objects loaded into RAM, then cycled")
+    pp.add_argument("--cooldown", type=float, default=0.0)
+    pp.add_argument("--power-mode", default="default")
+    pp.set_defaults(fn=cmd_pose_perf, default_precision="fp32")
+
     r = sub.add_parser("report", help="statistics, comparison and figures")
     r.add_argument("--baseline", help="tag used as reference for speed-up / energy reduction")
     r.add_argument("--accuracy-dataset", default="coco", help="mAP used on the Pareto plot")
@@ -186,6 +269,8 @@ def main():
     r.set_defaults(fn=cmd_report)
 
     args = ap.parse_args()
+    if getattr(args, "default_precision", None) and args.precision is None:
+        args.precision = args.default_precision  # bf16 for accuracy (published protocol), fp32 for speed
     args.fn(args)
 
 

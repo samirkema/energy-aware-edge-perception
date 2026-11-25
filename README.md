@@ -9,6 +9,7 @@ The full proposal is in `Research_Project_Proposal.docx`.
 |---|---|
 | `evaluation/` | Evaluation workflow: mAP, latency, FPS, energy, statistics, plots. See [evaluation/README.md](evaluation/README.md) |
 | `models/weights/` | Official YOLO26n and YOLO11n weights pre-trained on COCO |
+| `models/F2G-Pose/` | F2G-Pose clone (6D pose from RGB-D, separate repository, ignored by Git); evaluated with `pose-accuracy` / `pose-perf` |
 | `scripts/download_data.sh` | Downloads COCO val2017, VisDrone2019-VID val and MOT17 into `data/` |
 | `DATASETS.md` | Dataset choices and the role of each one |
 | `results/` | Results (CSV, `report.md`, figures) |
@@ -23,6 +24,7 @@ python3 evaluation/run.py accuracy --weights models/weights/yolo26n.pt --dataset
 python3 evaluation/run.py perf     --weights models/weights/yolo26n.pt --dataset visdrone
 python3 evaluation/run.py stream   --weights models/weights/yolo26n.pt --dataset visdrone --pipeline threaded --fps 30 0
 python3 evaluation/run.py report   --baseline yolo26n-pytorch-fp32-640
+python3 evaluation/run.py pose-perf --checkpoint models/F2G-Pose/weights/f2g-pose.pt   # NVIDIA only
 ```
 
 ## First results: accuracy on COCO val2017 (5,000 images)

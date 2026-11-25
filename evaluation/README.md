@@ -15,6 +15,7 @@ evaluation/
   bench/streaming.py  StreamingDetector interface (submit / get) for pipelines that overlap frames
   bench/pipelines.py  reference 3-stage threaded pipeline (pre / GPU / post)
   bench/stream.py     "camera" benchmark: end-to-end latency, throughput, dropped frames
+  bench/pose.py       F2G-Pose (6D pose, RGB-D): accuracy with its own evaluator, latency / energy per stage
   bench/report.py     statistics, paired tests, plots, report.md
 results/              (created automatically) CSV, prediction JSON, figures, report.md
 ```
@@ -101,6 +102,25 @@ The report `results/report.md` contains:
 - for each configuration: **speed-up**, **energy reduction** and **paired t-test + Wilcoxon** (Wilcoxon from 6 runs on) against the baseline;
 - figures in `results/figures/`: bars with 95 % CI, latency boxplot, speed-up, **mAP vs energy Pareto** (or vs latency if energy cannot be measured).
 
+## 5. 6D pose (F2G-Pose): `pose-accuracy` and `pose-perf`
+
+F2G-Pose is cloned in `models/F2G-Pose` (ignored by Git). It needs Linux, an NVIDIA GPU and its compiled CUDA extensions: install it on the NVIDIA laptop by following `models/F2G-Pose/docs/INSTALL.md` (environment, `pointnet2_ops` / `chamfer` extensions, RADIO v2.5-L, `weights/f2g-pose.pt`), then set `F2G_RADIO_REPOSITORY` and `F2G_RADIO_CHECKPOINT`. On the Mac both commands stop with a clear message.
+
+Without `--data-root`, both commands use the **bundled ROPE sample** (one teapot, `models/F2G-Pose/examples/rope`): enough to check the setup, not to report numbers. For real numbers, download Omni6DPose ROPE and pass `--data-root /path/to/Omni6DPose/ROPE` (metadata is read from the sibling `Meta/` folder).
+
+```bash
+# Accuracy: F2G-Pose's own evaluator and protocol (BF16, batch 32), comparable with the published numbers
+python3 evaluation/run.py pose-accuracy --checkpoint models/F2G-Pose/weights/f2g-pose.pt --data-root $ROPE_ROOT
+
+# Latency / FPS / energy: pose + shape, then pose only, 10 runs of 500 objects
+python3 evaluation/run.py pose-perf --checkpoint models/F2G-Pose/weights/f2g-pose.pt --data-root $ROPE_ROOT --both-modes --runs 10
+```
+
+- `pose-accuracy` calls `f2g_pose.evaluate` unchanged, then appends one row to `results/pose_accuracy_summary.csv`: AUC25/50/75 (3D IoU), VUS 5°/10° × 2/5 cm, mean rotation and translation errors, number of objects, and whether it was the full test set. F2G-Pose's full output (manifests, raw predictions, `per_category.csv`, `metrics.json`) is kept in `results/pose/accuracy/<tag>__<split>-<protocol>-<time>/`. `--limit N` gives a quick subset; `--protocol historical` the earlier subset protocol (every 50th ROPE frame).
+- `pose-perf` follows the `perf` protocol: `--warmup` objects discarded, then `--frames` objects timed one by one while the energy counters cover exactly that window. Each object is split into stages: `pre_ms` (CPU crop, back-projection, outlier removal), `upload_ms`, `model_ms` (CUDA events) and `post_ms` (decoding). **Latency = RGB-D in, pose out**, the sum of the stages. `model_fps` (network only) is the number to compare with the published 36.6 FPS on an RTX 4090. Objects are loaded into RAM first (`--preload`, 50 by default, cycled).
+- Precision: `--precision fp32 | bf16 | fp16`. The default is `bf16` for `pose-accuracy` (published protocol) and `fp32` for `pose-perf` (published speed measurement). TF32 is turned off, as in the published evaluation.
+- Tags: `f2g-pose-pytorch-<precision>`, plus `-poseonly` without shape completion. `report` adds two F2G-Pose tables to `results/report.md`.
+
 ## Plugging in a pipeline that overlaps frames (multi-stream, adaptive controller)
 
 ```python
@@ -180,3 +200,4 @@ python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 - The VisDrone and MOT17 mAPs are for **comparing configurations with each other**. Because of the class mapping, they are not comparable to the official leaderboards of these benchmarks.
 - The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
 - For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.
+- `pose-accuracy` and `pose-perf` have only been tested on the Mac with a stand-in network (real ROPE sample, real pre-processing and cutoop metrics). They still need a first run with the real model on the NVIDIA laptop.
