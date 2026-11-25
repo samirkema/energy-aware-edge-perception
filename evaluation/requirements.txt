@@ -4,4 +4,4 @@ scipy
 pandas
 matplotlib
 opencv-python
-nvidia-ml-py   # énergie GPU (NVML), utile seulement sur machine NVIDIA
+nvidia-ml-py   # GPU energy (NVML), only useful on NVIDIA machines

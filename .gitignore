@@ -1,24 +1,24 @@
-# Datasets (5 Go) : se téléchargent avec scripts/download_data.sh
+# Datasets (5 GB): download them with scripts/download_data.sh
 data/*
 !data/own_videos/
 data/own_videos/*
 !data/own_videos/.gitkeep
 
-# Ultralytics s'installe avec pip ; le clone local ne sert qu'à lire le code
+# Ultralytics is installed with pip; the local clone is only for reading the code
 models/ultralytics/
 
-# Prédictions brutes (lourdes, régénérables) ; on garde les CSV, le rapport et les figures
+# Raw predictions (large, reproducible); keep the CSVs, the report and the figures
 results/accuracy/
 results/perf/*/*/run_*.csv
 results/stream/*/*/*/run_*.csv
 
-# Exports de modèles (spécifiques à la machine)
+# Model exports (machine-specific)
 *.engine
 *.onnx
 *.mlpackage/
 *_openvino_model/
 
-# Python / système
+# Python / system
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -26,6 +26,6 @@ __pycache__/
 .venv/
 venv/
 
-# Fichiers temporaires Office
+# Office temporary files
 ~$*
 coco-dataset.xpynb

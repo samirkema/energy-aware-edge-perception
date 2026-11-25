@@ -1,27 +1,27 @@
-# Rapport d'évaluation
+# Evaluation report
 
-## Précision
+## Accuracy
 
-| Configuration | Dataset | Images | mAP@0.5:0.95 | mAP@0.5 | mAP petits objets |
+| Configuration | Dataset | Images | mAP@0.5:0.95 | mAP@0.5 | mAP small objects |
 |---|---|---|---|---|---|
 | yolo26n-pytorch-fp32-640 | coco | 5000 | 0.402 | 0.558 | 0.196 |
 | yolo11n-pytorch-fp32-640 | coco | 5000 | 0.387 | 0.541 | 0.195 |
 | yolo26n-pytorch-fp32-640-e2e | coco | 5000 | 0.401 | 0.556 | 0.197 |
 
-## Latence, débit, énergie (moyenne ± écart-type sur les runs)
+## Latency, throughput, energy (mean ± std over runs)
 
-| Configuration | Dataset | Runs | Latence (ms) | p95 (ms) | FPS | Énergie/image (mJ) |
+| Configuration | Dataset | Runs | Latency (ms) | p95 (ms) | FPS | Energy/frame (mJ) |
 |---|---|---|---|---|---|---|
 | yolo26n-pytorch-fp32-640 | visdrone | 6 | 15.72 ± 0.68 | 22.60 ± 1.30 | 63.7 ± 2.8 | — |
 | yolo11n-pytorch-fp32-640 | visdrone | 6 | 16.05 ± 0.83 | 22.48 ± 2.00 | 62.4 ± 3.4 | — |
 
-![Latence moyenne (ms)](figures/latency_mean_ms.png)
-![Débit (FPS)](figures/fps.png)
-![Distribution de la latence](figures/latency_boxplot.png)
+![Mean latency (ms)](figures/latency_mean_ms.png)
+![Throughput (FPS)](figures/fps.png)
+![Latency distribution](figures/latency_boxplot.png)
 
-## Comparaison avec la baseline `yolo26n-pytorch-fp32-640`
+## Comparison with baseline `yolo26n-pytorch-fp32-640`
 
-| Configuration | Dataset | Speed-up | Réduction d'énergie | p (t apparié, latence) | p (Wilcoxon, latence) | Paires |
+| Configuration | Dataset | Speed-up | Energy reduction | p (paired t, latency) | p (Wilcoxon, latency) | Pairs |
 |---|---|---|---|---|---|---|
 | yolo11n-pytorch-fp32-640 | visdrone | 0.98× | — | 0.5149 | 0.6875 | 6 |
 
@@ -29,11 +29,11 @@
 
 ![Pareto visdrone](figures/pareto_visdrone.png)
 
-## Streaming (images arrivant comme d'une caméra ; moyenne ± écart-type sur les runs)
+## Streaming (frames arriving as from a camera; mean ± std over runs)
 
-Latence = de l'arrivée de l'image à la sortie de ses détections, attente comprise. « max » = images envoyées aussi vite que le pipeline les accepte.
+Latency = from frame arrival to the output of its detections, waiting time included. "max" = frames sent as fast as the pipeline accepts them.
 
-| Configuration | Pipeline | Arrivée | Dataset | Runs | Débit (FPS) | Latence (ms) | p95 (ms) | Images perdues | Énergie/image (mJ) |
+| Configuration | Pipeline | Arrival | Dataset | Runs | Throughput (FPS) | Latency (ms) | p95 (ms) | Dropped frames | Energy/frame (mJ) |
 |---|---|---|---|---|---|---|---|---|---|
 | yolo26n-pytorch-fp32-640 | sequential | 30 fps | visdrone | 6 | 30.0 ± 0.0 | 23.3 ± 0.7 | 30.5 ± 1.2 | 0.0 % | — |
 | yolo26n-pytorch-fp32-640 | sequential | 60 fps | visdrone | 6 | 57.0 ± 0.3 | 20.2 ± 1.2 | 33.6 ± 0.5 | 5.0 % | — |
@@ -48,9 +48,9 @@ Latence = de l'arrivée de l'image à la sortie de ses détections, attente comp
 | yolo11n-pytorch-fp32-640 | threaded | 60 fps | visdrone | 6 | 58.2 ± 4.3 | 26.4 ± 13.6 | 47.4 ± 44.8 | 3.0 % | — |
 | yolo11n-pytorch-fp32-640 | threaded | max | visdrone | 6 | 74.3 ± 2.5 | 53.7 ± 1.8 | 76.3 ± 6.8 | 0.0 % | — |
 
-### Pipelines comparés au mode séquentiel (même modèle, même arrivée)
+### Pipelines compared with sequential mode (same model, same arrival rate)
 
-| Configuration | Pipeline | Arrivée | Dataset | Gain de débit | Latence (rapport) | p (t apparié, débit) | p (t apparié, latence) | Paires |
+| Configuration | Pipeline | Arrival | Dataset | Throughput gain | Latency (ratio) | p (paired t, throughput) | p (paired t, latency) | Pairs |
 |---|---|---|---|---|---|---|---|---|
 | yolo26n-pytorch-fp32-640 | threaded | 30 fps | visdrone | 1.00× | 1.16× | 0.7581 | 0.0006 | 6 |
 | yolo26n-pytorch-fp32-640 | threaded | 60 fps | visdrone | 1.03× | 1.50× | 0.0094 | 0.0069 | 6 |
@@ -59,7 +59,7 @@ Latence = de l'arrivée de l'image à la sortie de ses détections, attente comp
 | yolo11n-pytorch-fp32-640 | threaded | 60 fps | visdrone | 0.98× | 1.43× | 0.4573 | 0.2028 | 6 |
 | yolo11n-pytorch-fp32-640 | threaded | max | visdrone | 0.99× | 4.00× | 0.4000 | 0.0000 | 6 |
 
-![Streaming : débit vs latence](figures/stream_tradeoff.png)
+![Streaming: throughput vs latency](figures/stream_tradeoff.png)
 
 
-_Wilcoxon : nécessite au moins 6 runs appariés. Énergie « — » : aucun compteur disponible (ex. macOS)._
+_Wilcoxon: requires at least 6 paired runs. Energy "—": no counter available (e.g. macOS)._

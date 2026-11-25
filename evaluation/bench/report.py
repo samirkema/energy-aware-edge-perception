@@ -24,10 +24,10 @@ PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6
 SURFACE, INK, MUTED, GRID = "#fcfcfb", "#1f1f1e", "#6b6a63", "#e6e5e0"
 
 METRICS = {
-    "latency_mean_ms": "Latence moyenne (ms)",
-    "latency_p95_ms": "Latence p95 (ms)",
-    "fps": "Débit (FPS)",
-    "energy_total_J_per_frame": "Énergie par image (J)",
+    "latency_mean_ms": "Mean latency (ms)",
+    "latency_p95_ms": "p95 latency (ms)",
+    "fps": "Throughput (FPS)",
+    "energy_total_J_per_frame": "Energy per frame (J)",
 }
 
 
@@ -129,7 +129,7 @@ def bar_plot(summary, metric, path, order):
                 ax.annotate(f"{m:.3g}", (xi, m + e), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8, color=INK)
         ax.set_xticks(x, s.tag, rotation=20, ha="right", fontsize=8)
         _style(ax, ds, METRICS[metric])
-    fig.suptitle(f"{METRICS[metric]} — moyenne ± IC 95 %", x=0.01, ha="left", color=INK)
+    fig.suptitle(f"{METRICS[metric]} — mean ± 95 % CI", x=0.01, ha="left", color=INK)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -171,8 +171,8 @@ def boxplot(perf_dir: Path, summary, path, order):
             for line in bp[k]:
                 line.set_color(MUTED)
         ax.set_xticks(range(1, len(tags) + 1), tags, rotation=20, ha="right", fontsize=8)
-        _style(ax, ds, "Latence par image (ms)")
-    fig.suptitle("Distribution de la latence (toutes images, tous runs)", x=0.01, ha="left", color=INK)
+        _style(ax, ds, "Latency per frame (ms)")
+    fig.suptitle("Latency distribution (all frames, all runs)", x=0.01, ha="left", color=INK)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -186,7 +186,7 @@ def pareto_plot(summary, acc, perf_dataset, acc_dataset, path, order):
         return False
     use_energy = not s["energy_total_J_per_frame_mean"].isna().all()
     xcol = "energy_total_J_per_frame_mean" if use_energy else "latency_mean_ms_mean"
-    xlabel = "Énergie par image (J)" if use_energy else "Latence moyenne (ms) — énergie indisponible"
+    xlabel = "Energy per frame (J)" if use_energy else "Mean latency (ms) — energy unavailable"
     x = s[xcol].to_numpy()
     y = a.loc[s.tag, "mAP50_95"].to_numpy()
     fig, ax = plt.subplots(figsize=(6.5, 4.5), facecolor=SURFACE)
@@ -198,10 +198,10 @@ def pareto_plot(summary, acc, perf_dataset, acc_dataset, path, order):
         if y[i] > best:
             front.append(i)
             best = y[i]
-    ax.plot(x[front], y[front], color=MUTED, linewidth=1.5, linestyle="--", zorder=2, label="Front de Pareto")
+    ax.plot(x[front], y[front], color=MUTED, linewidth=1.5, linestyle="--", zorder=2, label="Pareto front")
     for xi, yi, t in zip(x, y, s.tag):
         ax.annotate(t, (xi, yi), xytext=(6, 4), textcoords="offset points", fontsize=8, color=INK)
-    _style(ax, f"Précision vs coût — mAP sur {acc_dataset}, coût sur {perf_dataset}", "mAP@0.5:0.95")
+    _style(ax, f"Accuracy vs cost — mAP on {acc_dataset}, cost on {perf_dataset}", "mAP@0.5:0.95")
     ax.set_xlabel(xlabel, color=MUTED)
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.margins(x=0.35, y=0.15)  # room for the direct labels
@@ -282,12 +282,12 @@ def stream_plot(summ: pd.DataFrame, path: Path):
             for _, r in g.iterrows():
                 ax.annotate(_target(r.target_fps), (r.throughput_fps_mean, r.latency_p95_ms_mean),
                             xytext=(6, dy), textcoords="offset points", fontsize=8, color=MUTED)
-        _style(ax, f"{tag} — {ds}", "Latence p95 de bout en bout (ms)")
-        ax.set_xlabel("Débit traité (FPS)", color=MUTED)
+        _style(ax, f"{tag} — {ds}", "End-to-end p95 latency (ms)")
+        ax.set_xlabel("Processed throughput (FPS)", color=MUTED)
         ax.grid(axis="x", color=GRID, linewidth=0.8)
         ax.margins(x=0.2, y=0.15)
         ax.legend(frameon=False, fontsize=8, labelcolor=MUTED, loc="upper left")
-    fig.suptitle("Streaming — débit vs latence p95, de 30 fps à la saturation (en bas à droite = meilleur)", x=0.01, ha="left", color=INK)
+    fig.suptitle("Streaming — throughput vs p95 latency, from 30 fps to saturation (bottom right = better)", x=0.01, ha="left", color=INK)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -300,12 +300,12 @@ def stream_section(out_dir: Path, fig_dir: Path) -> list[str]:
     df = pd.read_csv(f)
     summ = stream_summarize(df)
     lines = [
-        "## Streaming (images arrivant comme d'une caméra ; moyenne ± écart-type sur les runs)",
+        "## Streaming (frames arriving as from a camera; mean ± std over runs)",
         "",
-        "Latence = de l'arrivée de l'image à la sortie de ses détections, attente comprise. "
-        "« max » = images envoyées aussi vite que le pipeline les accepte.",
+        "Latency = from frame arrival to the output of its detections, waiting time included. "
+        "\"max\" = frames sent as fast as the pipeline accepts them.",
         "",
-        "| Configuration | Pipeline | Arrivée | Dataset | Runs | Débit (FPS) | Latence (ms) | p95 (ms) | Images perdues | Énergie/image (mJ) |",
+        "| Configuration | Pipeline | Arrival | Dataset | Runs | Throughput (FPS) | Latency (ms) | p95 (ms) | Dropped frames | Energy/frame (mJ) |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for _, r in summ.iterrows():
@@ -318,9 +318,9 @@ def stream_section(out_dir: Path, fig_dir: Path) -> list[str]:
     cmp = stream_compare(df, summ)
     if not cmp.empty:
         lines += [
-            "### Pipelines comparés au mode séquentiel (même modèle, même arrivée)",
+            "### Pipelines compared with sequential mode (same model, same arrival rate)",
             "",
-            "| Configuration | Pipeline | Arrivée | Dataset | Gain de débit | Latence (rapport) | p (t apparié, débit) | p (t apparié, latence) | Paires |",
+            "| Configuration | Pipeline | Arrival | Dataset | Throughput gain | Latency (ratio) | p (paired t, throughput) | p (paired t, latency) | Pairs |",
             "|---|---|---|---|---|---|---|---|---|",
         ]
         for _, c in cmp.iterrows():
@@ -332,7 +332,7 @@ def stream_section(out_dir: Path, fig_dir: Path) -> list[str]:
         cmp.to_csv(out_dir / "stream_comparison.csv", index=False)
     stream_plot(summ, fig_dir / "stream_tradeoff.png")
     summ.to_csv(out_dir / "stream_aggregate.csv", index=False)
-    return lines + ["![Streaming : débit vs latence](figures/stream_tradeoff.png)", ""]
+    return lines + ["![Streaming: throughput vs latency](figures/stream_tradeoff.png)", ""]
 
 
 # --------------------------------------------------------------------------- markdown
@@ -353,10 +353,10 @@ def build(baseline: str | None = None, acc_dataset: str = "coco", out_dir: Path 
     acc = pd.read_csv(acc_file) if acc_file.exists() else pd.DataFrame()
     fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
-    lines = ["# Rapport d'évaluation", ""]
+    lines = ["# Evaluation report", ""]
 
     if not acc.empty:
-        lines += ["## Précision", "", "| Configuration | Dataset | Images | mAP@0.5:0.95 | mAP@0.5 | mAP petits objets |", "|---|---|---|---|---|---|"]
+        lines += ["## Accuracy", "", "| Configuration | Dataset | Images | mAP@0.5:0.95 | mAP@0.5 | mAP small objects |", "|---|---|---|---|---|---|"]
         for _, r in acc.groupby(["tag", "dataset"], sort=False).last().reset_index().iterrows():
             lines.append(f"| {r.tag} | {r.dataset} | {r.n_images} | {_fmt(r.mAP50_95, 3)} | {_fmt(r.mAP50, 3)} | {_fmt(r.mAP_small, 3)} |")
         lines.append("")
@@ -365,9 +365,9 @@ def build(baseline: str | None = None, acc_dataset: str = "coco", out_dir: Path 
         order = list(dict.fromkeys(([baseline] if baseline else []) + list(perf.tag)))
         summary = summarize(perf)
         lines += [
-            "## Latence, débit, énergie (moyenne ± écart-type sur les runs)",
+            "## Latency, throughput, energy (mean ± std over runs)",
             "",
-            "| Configuration | Dataset | Runs | Latence (ms) | p95 (ms) | FPS | Énergie/image (mJ) |",
+            "| Configuration | Dataset | Runs | Latency (ms) | p95 (ms) | FPS | Energy/frame (mJ) |",
             "|---|---|---|---|---|---|---|",
         ]
         for _, r in summary.iterrows():
@@ -384,15 +384,15 @@ def build(baseline: str | None = None, acc_dataset: str = "coco", out_dir: Path 
                 bar_plot(summary, m, fig_dir / f"{m}.png", order)
                 lines.append(f"![{METRICS[m]}](figures/{m}.png)")
         boxplot(out_dir / "perf", summary, fig_dir / "latency_boxplot.png", order)
-        lines += ["![Distribution de la latence](figures/latency_boxplot.png)", ""]
+        lines += ["![Latency distribution](figures/latency_boxplot.png)", ""]
 
         if baseline:
             cmp = compare(perf, summary, baseline)
             if not cmp.empty:
                 lines += [
-                    f"## Comparaison avec la baseline `{baseline}`",
+                    f"## Comparison with baseline `{baseline}`",
                     "",
-                    "| Configuration | Dataset | Speed-up | Réduction d'énergie | p (t apparié, latence) | p (Wilcoxon, latence) | Paires |",
+                    "| Configuration | Dataset | Speed-up | Energy reduction | p (paired t, latency) | p (Wilcoxon, latency) | Pairs |",
                     "|---|---|---|---|---|---|---|",
                 ]
                 for _, c in cmp.iterrows():
@@ -414,7 +414,7 @@ def build(baseline: str | None = None, acc_dataset: str = "coco", out_dir: Path 
         summary.to_csv(out_dir / "perf_aggregate.csv", index=False)
 
     lines += stream_section(out_dir, fig_dir)
-    lines += ["", "_Wilcoxon : nécessite au moins 6 runs appariés. Énergie « — » : aucun compteur disponible (ex. macOS)._"]
+    lines += ["", "_Wilcoxon: requires at least 6 paired runs. Energy \"—\": no counter available (e.g. macOS)._"]
     path = out_dir / "report.md"
     path.write_text("\n".join(lines))
     return path

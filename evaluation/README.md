@@ -1,22 +1,22 @@
-# Workflow d'évaluation
+# Evaluation workflow
 
-Ce workflow mesure les **6 critères de la proposition** (section 6) pour n'importe quelle configuration (modèle × backend × précision × résolution) :
-latence, débit (FPS), speed-up, énergie par image, réduction d'énergie, précision (mAP).
+This workflow measures the **6 criteria from the proposal** (section 6) for any configuration (model × backend × precision × resolution):
+latency, throughput (FPS), speed-up, energy per frame, energy reduction, accuracy (mAP).
 
 ```
 evaluation/
-  run.py              CLI : info | accuracy | perf | stream | report
-  bench/datasets.py   COCO val2017, VisDrone2019-VID, MOT17 (+ conversion des annotations au format COCO)
-  bench/detectors.py  interface Detector + implémentation Ultralytics (YOLO26, YOLO11...)
-  bench/timing.py     chrono par image : CUDA events (GPU NVIDIA), sinon horloge + synchronisation
-  bench/energy.py     énergie GPU (NVML) et CPU (RAPL, Linux)
-  bench/accuracy.py   mAP avec pycocotools
-  bench/perf.py       runs répétés latence / FPS / énergie, une image à la fois
-  bench/streaming.py  interface StreamingDetector (submit / get) pour les pipelines qui chevauchent les images
-  bench/pipelines.py  pipeline de référence à 3 étages en threads (pré / GPU / post)
-  bench/stream.py     benchmark « caméra » : latence de bout en bout, débit, images perdues
-  bench/report.py     statistiques, tests appariés, graphiques, report.md
-results/              (créé automatiquement) CSV, JSON de prédictions, figures, report.md
+  run.py              CLI: info | accuracy | perf | stream | report
+  bench/datasets.py   COCO val2017, VisDrone2019-VID, MOT17 (+ annotation conversion to COCO format)
+  bench/detectors.py  Detector interface + Ultralytics implementation (YOLO26, YOLO11...)
+  bench/timing.py     per-frame timer: CUDA events (NVIDIA GPU), otherwise wall clock + synchronization
+  bench/energy.py     GPU (NVML) and CPU (RAPL, Linux) energy
+  bench/accuracy.py   mAP with pycocotools
+  bench/perf.py       repeated latency / FPS / energy runs, one frame at a time
+  bench/streaming.py  StreamingDetector interface (submit / get) for pipelines that overlap frames
+  bench/pipelines.py  reference 3-stage threaded pipeline (pre / GPU / post)
+  bench/stream.py     "camera" benchmark: end-to-end latency, throughput, dropped frames
+  bench/report.py     statistics, paired tests, plots, report.md
+results/              (created automatically) CSV, prediction JSON, figures, report.md
 ```
 
 ## Installation
@@ -25,83 +25,83 @@ results/              (créé automatiquement) CSV, JSON de prédictions, figure
 pip3 install -r evaluation/requirements.txt
 ```
 
-Sur le portable NVIDIA (Ubuntu), pour que RAPL (énergie CPU) soit lisible sans root :
+On the NVIDIA laptop (Ubuntu), to make RAPL (CPU energy) readable without root:
 
 ```bash
 sudo chmod a+r /sys/class/powercap/intel-rapl:*/energy_uj
 ```
 
-Vérifier ce qui est détecté (GPU, compteurs d'énergie, datasets) :
+Check what is detected (GPU, energy counters, datasets):
 
 ```bash
 python3 evaluation/run.py info
 ```
 
-## 1. Précision : `accuracy`
+## 1. Accuracy: `accuracy`
 
 ```bash
 python3 evaluation/run.py accuracy --weights models/weights/yolo26n.pt --dataset coco
 ```
 
-- `--dataset coco` : mAP sur les 5 000 images de val2017, sur les 80 classes. **C'est la référence.**
-- `--dataset visdrone` : classes VisDrone ramenées vers COCO (person, bicycle, car, motorcycle, bus, truck). Les tricycles et les zones « ignored » ne comptent ni comme bonnes ni comme fausses détections.
-- `--dataset mot17` : classe `person` uniquement, sur les 7 séquences `train` (les seules annotées).
-- `--limit N` : sous-ensemble rapide pour tester (N images, ou N frames par séquence).
-- Le seuil de confiance est de **0,001** par défaut, comme le veut le protocole mAP. Ne pas le changer pour une mesure de précision.
+- `--dataset coco`: mAP on the 5,000 val2017 images, over the 80 classes. **This is the reference.**
+- `--dataset visdrone`: VisDrone classes mapped to COCO (person, bicycle, car, motorcycle, bus, truck). Tricycles and "ignored" regions count neither as correct nor as false detections.
+- `--dataset mot17`: `person` class only, on the 7 `train` sequences (the only annotated ones).
+- `--limit N`: quick subset for testing (N images, or N frames per sequence).
+- The confidence threshold defaults to **0.001**, as the mAP protocol requires. Do not change it for an accuracy measurement.
 
-Les résultats sont ajoutés à `results/accuracy_summary.csv`, et les prédictions brutes sont dans `results/accuracy/<tag>__<dataset>.json`.
+Results are appended to `results/accuracy_summary.csv`, and raw predictions are stored in `results/accuracy/<tag>__<dataset>.json`.
 
-## 2. Latence, débit, énergie : `perf`
+## 2. Latency, throughput, energy: `perf`
 
 ```bash
 python3 evaluation/run.py perf --weights models/weights/yolo26n.pt --dataset visdrone --runs 10 --frames 1000 --warmup 100
 ```
 
-Pour chaque run :
-1. on traite `--warmup` images (100 par défaut), qui sont **ignorées** ;
-2. on chronomètre `--frames` images une par une, pendant que les compteurs d'énergie couvrent exactement cette fenêtre ;
-3. on écrit une ligne dans `results/perf_summary.csv` et le détail image par image dans `results/perf/<tag>/<dataset>/run_XX.csv`.
+For each run:
+1. `--warmup` frames (100 by default) are processed and **discarded**;
+2. `--frames` frames are timed one by one, while the energy counters cover exactly this window;
+3. one row is written to `results/perf_summary.csv` and the per-frame details to `results/perf/<tag>/<dataset>/run_XX.csv`.
 
-Points importants :
-- **Les images sont chargées en RAM avant la mesure** (`--preload`, 300 images par défaut, réutilisées en boucle). On mesure donc le modèle (pré-traitement + inférence + post-traitement), pas la lecture disque. L'étage de capture fait partie du pipeline parallèle et se mesure à part.
-- `--seq` choisit la séquence, ou en lance plusieurs d'affilée. Exemple MOT17 : `--seq MOT17-04-FRCNN MOT17-05-FRCNN MOT17-13-FRCNN` (caméra fixe, caméra portée, caméra dans un bus).
-- `--power-mode` est une simple étiquette enregistrée dans les résultats (`AC`, `battery`, `cap-60W`...). Le réglage lui-même se fait avant le lancement, par exemple `sudo nvidia-smi -pl 60`.
-- `--cooldown 30` ajoute une pause entre deux runs, pour limiter l'effet de la chauffe.
-- Colonnes principales : `latency_mean_ms`, `latency_p95_ms`, `cuda_event_mean_ms`, `pre/infer/post_mean_ms`, `fps`, `energy_gpu_J_per_frame`, `energy_cpu_J_per_frame`, `energy_total_J_per_frame`, `gpu_power_avg_W` et la température GPU au début et à la fin.
+Important points:
+- **Images are loaded into RAM before the measurement** (`--preload`, 300 images by default, reused in a loop). So we measure the model (pre-processing + inference + post-processing), not disk reads. The capture stage is part of the parallel pipeline and is measured separately.
+- `--seq` picks the sequence, or runs several back to back. MOT17 example: `--seq MOT17-04-FRCNN MOT17-05-FRCNN MOT17-13-FRCNN` (static camera, hand-held camera, camera in a bus).
+- `--power-mode` is just a label stored in the results (`AC`, `battery`, `cap-60W`...). The setting itself is applied before launching, for example `sudo nvidia-smi -pl 60`.
+- `--cooldown 30` adds a pause between two runs, to limit the effect of heating.
+- Main columns: `latency_mean_ms`, `latency_p95_ms`, `cuda_event_mean_ms`, `pre/infer/post_mean_ms`, `fps`, `energy_gpu_J_per_frame`, `energy_cpu_J_per_frame`, `energy_total_J_per_frame`, `gpu_power_avg_W` and the GPU temperature at the start and end.
 
-## 3. Pipelines et flux vidéo : `stream`
+## 3. Pipelines and video streams: `stream`
 
-`perf` traite les images une par une : un pipeline qui chevauche plusieurs images (multi-flux CUDA, étages en threads) ne peut pas y montrer son gain. `stream` simule une caméra :
+`perf` processes frames one at a time: a pipeline that overlaps several frames (multi-stream CUDA, threaded stages) cannot show its gain there. `stream` simulates a camera:
 
 ```bash
 python3 evaluation/run.py stream --weights models/weights/yolo26n.pt --dataset visdrone \
     --pipeline threaded --fps 30 60 0 --runs 10 --frames 1000
 ```
 
-- `--fps 30` : l'image *k* arrive à t0 + k/30. Comme une vraie caméra ne garde que sa dernière image, une image est **perdue** si une plus récente est déjà arrivée quand le pipeline peut la prendre, ou si `--max-inflight` images (4 par défaut) sont déjà dans le pipeline.
-- `--fps 0` : saturation, les images sont envoyées dès que le pipeline les accepte. Donne le débit maximal et la latence sous pleine charge.
-- **Latence de bout en bout** = sortie des détections − arrivée de l'image, attente comprise. On mesure aussi le **débit** réellement traité, le **taux d'images perdues** et l'énergie par image traitée.
-- `--pipeline` :
-  - `sequential` : n'importe quel détecteur (`--detector` compris), sans chevauchement. C'est la référence ;
-  - `threaded` : pipeline de référence à 3 étages, chacun dans son thread, reliés par des files bornées (`--depth`). Pré-traitement CPU | upload + réseau + NMS sur GPU (flux CUDA dédié) | copie des résultats. Mêmes détections que `sequential`, seul l'ordonnancement change ;
-  - `module:Classe` : le pipeline de l'équipe (voir plus bas).
-- Résultats : `results/stream_summary.csv` (une ligne par run) et `results/stream/<tag>/<pipeline>-<arrivée>/<dataset>/run_XX.csv` (image par image : latence, perdue ou non, mode, temps par étage).
+- `--fps 30`: frame *k* arrives at t0 + k/30. Since a real camera only keeps its latest frame, a frame is **dropped** if a newer one has already arrived when the pipeline can take it, or if `--max-inflight` frames (4 by default) are already in the pipeline.
+- `--fps 0`: saturation, frames are sent as soon as the pipeline accepts them. Gives the maximum throughput and the latency under full load.
+- **End-to-end latency** = detections output − frame arrival, waiting time included. We also measure the actual processed **throughput**, the **drop rate** and the energy per processed frame.
+- `--pipeline`:
+  - `sequential`: any detector (`--detector` included), without overlap. This is the reference;
+  - `threaded`: reference 3-stage pipeline, each stage in its own thread, connected by bounded queues (`--depth`). CPU pre-processing | upload + network + NMS on GPU (dedicated CUDA stream) | result copy. Same detections as `sequential`, only the scheduling changes;
+  - `module:Class`: the team's pipeline (see below).
+- Results: `results/stream_summary.csv` (one row per run) and `results/stream/<tag>/<pipeline>-<arrival>/<dataset>/run_XX.csv` (per frame: latency, dropped or not, mode, time per stage).
 
-Le rapport compare chaque pipeline au mode `sequential` pour le même modèle et la même arrivée (gain de débit, rapport de latence, test t apparié) et trace le compromis **débit vs latence p95**.
+The report compares each pipeline with the `sequential` mode for the same model and the same arrival rate (throughput gain, latency ratio, paired t-test) and plots the **throughput vs p95 latency** trade-off.
 
-## 4. Rapport : `report`
+## 4. Report: `report`
 
 ```bash
 python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 ```
 
-Le rapport `results/report.md` contient :
-- la précision par configuration ;
-- latence, p95, FPS et énergie (**moyenne ± écart-type** sur les runs) ;
-- pour chaque configuration : **speed-up**, **réduction d'énergie** et **test t apparié + Wilcoxon** (Wilcoxon à partir de 6 runs) par rapport à la baseline ;
-- les figures dans `results/figures/` : barres avec IC 95 %, boxplot de latence, speed-up, **Pareto mAP vs énergie** (ou vs latence si l'énergie n'est pas mesurable).
+The report `results/report.md` contains:
+- accuracy per configuration;
+- latency, p95, FPS and energy (**mean ± standard deviation** over runs);
+- for each configuration: **speed-up**, **energy reduction** and **paired t-test + Wilcoxon** (Wilcoxon from 6 runs on) against the baseline;
+- figures in `results/figures/`: bars with 95 % CI, latency boxplot, speed-up, **mAP vs energy Pareto** (or vs latency if energy cannot be measured).
 
-## Brancher un pipeline qui chevauche les images (multi-flux, contrôleur adaptatif)
+## Plugging in a pipeline that overlaps frames (multi-stream, adaptive controller)
 
 ```python
 # my_pipeline.py
@@ -110,9 +110,9 @@ from bench.detectors import Detections
 class StreamYolo:
     def __init__(self, weights, imgsz=640, device="cuda:0", conf=0.25, **kw):
         self.name, self.device = "yolo26n-trt-3streams", device
-    def submit(self, frame_id, img_bgr):        # rend la main vite ; peut bloquer si le pipeline est plein
+    def submit(self, frame_id, img_bgr):        # returns quickly; may block if the pipeline is full
         ...
-    def get(self, timeout):                     # prochaine image terminée (ordre quelconque) ou None
+    def get(self, timeout):                     # next finished frame (any order) or None
         return frame_id, Detections(xyxy=..., conf=..., cls=..., meta={"mode": "int8-480"})
     def close(self): ...
     def info(self):
@@ -123,21 +123,21 @@ class StreamYolo:
 PYTHONPATH=. python3 evaluation/run.py stream --pipeline my_pipeline:StreamYolo --weights yolo26n.engine --precision int8 --fps 30 0
 ```
 
-Un **contrôleur adaptatif** indique dans `meta["mode"]` la configuration choisie pour chaque image : elle est journalisée image par image, et la part de chaque mode apparaît dans la colonne `modes` du résumé. `bench/pipelines.py` sert de modèle de départ.
+An **adaptive controller** reports the configuration chosen for each frame in `meta["mode"]`: it is logged per frame, and the share of each mode appears in the `modes` column of the summary. `bench/pipelines.py` is a good starting template.
 
-## Nommer les configurations (`--tag`)
+## Naming configurations (`--tag`)
 
-Par défaut, le tag est `<modèle>-<backend>-<précision>-<imgsz>`, par exemple `yolo26n-tensorrt-int8-640`. **Le même tag doit être utilisé pour `accuracy` et `perf`**, sinon le graphique de Pareto ne peut pas relier les deux mesures.
+By default, the tag is `<model>-<backend>-<precision>-<imgsz>`, for example `yolo26n-tensorrt-int8-640`. **The same tag must be used for `accuracy` and `perf`**, otherwise the Pareto plot cannot link the two measurements.
 
-Le backend se déduit de l'extension des poids : `.pt` (PyTorch), `.onnx` (ONNX Runtime), `.engine` (TensorRT), `.mlpackage` (CoreML). La précision se donne avec `--half` ou `--precision int8`, car un moteur TensorRT ne dit pas lui-même s'il est en INT8.
+The backend is inferred from the weights extension: `.pt` (PyTorch), `.onnx` (ONNX Runtime), `.engine` (TensorRT), `.mlpackage` (CoreML). The precision is given with `--half` or `--precision int8`, because a TensorRT engine does not itself say whether it is INT8.
 
-### YOLO26 : avec ou sans NMS (`--nms-free`)
+### YOLO26: with or without NMS (`--nms-free`)
 
-Par défaut, Ultralytics fait tourner YOLO26 avec sa tête « one-to-many » **suivie d'un NMS**, exactement comme YOLO11. Le mode **sans NMS** (tête « one-to-one ») ne s'active qu'avec `--nms-free`, et le tag reçoit alors le suffixe `-e2e`. Pour mesurer le coût du NMS, évaluer les deux variantes. Sur COCO val2017, les deux donnent le même mAP : 0,402 avec NMS, 0,401 sans.
+By default, Ultralytics runs YOLO26 with its "one-to-many" head **followed by NMS**, exactly like YOLO11. The **NMS-free** mode ("one-to-one" head) is only enabled with `--nms-free`, and the tag then gets the `-e2e` suffix. To measure the cost of NMS, evaluate both variants. On COCO val2017, both give the same mAP: 0.402 with NMS, 0.401 without.
 
-## Brancher le pipeline de l'équipe optimisation
+## Plugging in the optimization team's pipeline
 
-N'importe quel pipeline peut être évalué tel quel s'il expose cette interface :
+Any pipeline can be evaluated as is if it exposes this interface:
 
 ```python
 # my_pipeline.py
@@ -149,7 +149,7 @@ class FastYolo:
         ...
     def predict(self, img_bgr):                     # np.ndarray HxWx3 BGR
         ...
-        return Detections(xyxy=..., conf=..., cls=...)   # cls = index COCO 80 (0 = person)
+        return Detections(xyxy=..., conf=..., cls=...)   # cls = COCO-80 index (0 = person)
     def info(self):
         return {"model": self.name, "backend": "tensorrt+cuda-preproc"}
 ```
@@ -158,10 +158,10 @@ class FastYolo:
 PYTHONPATH=. python3 evaluation/run.py perf --detector my_pipeline:FastYolo --weights yolo26n.engine --precision int8 --dataset visdrone
 ```
 
-## Plan d'expériences type
+## Typical experiment plan
 
 ```bash
-# Baselines FP32 (PyTorch), à faire sur le portable NVIDIA
+# FP32 baselines (PyTorch), to run on the NVIDIA laptop
 for m in yolo26n yolo11n; do
   python3 evaluation/run.py accuracy --weights models/weights/$m.pt --dataset coco
   python3 evaluation/run.py perf     --weights models/weights/$m.pt --dataset visdrone --runs 10
@@ -169,14 +169,14 @@ for m in yolo26n yolo11n; do
   python3 evaluation/run.py stream   --weights models/weights/$m.pt --dataset visdrone --pipeline sequential --fps 30 0 --runs 10
   python3 evaluation/run.py stream   --weights models/weights/$m.pt --dataset visdrone --pipeline threaded   --fps 30 0 --runs 10
 done
-# Puis chaque version optimisée (.engine FP16/INT8...) avec les mêmes commandes, et :
+# Then each optimized version (.engine FP16/INT8...) with the same commands, and:
 python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 ```
 
-## Limites connues
+## Known limitations
 
-- **Mac (Apple Silicon)** : aucun compteur d'énergie, donc l'énergie apparaît en NaN. Il n'y a pas non plus de CUDA events : la latence est mesurée à l'horloge avec `torch.mps.synchronize()`. Le Mac sert à développer et tester le workflow. **Les chiffres du rapport final doivent venir du portable NVIDIA.**
-- L'énergie NVML est celle de **toute la carte** pendant la fenêtre de mesure, y compris la consommation au repos. Pour comparer des configurations, on garde les mêmes conditions : même mode d'alimentation, GPU refroidi, pas d'autre programme lourd en parallèle.
-- Les mAP VisDrone et MOT17 servent à **comparer les configurations entre elles**. Ils ne sont pas comparables aux classements officiels de ces benchmarks, à cause de la correspondance de classes.
-- Le pipeline `threaded` n'a été testé que sur le Mac (MPS). Son code CUDA (mémoire épinglée, flux dédié, événement de fin) est à valider sur le portable NVIDIA.
-- Pour la calibration INT8, utiliser des images de **COCO train2017** et jamais val2017, sinon le mAP est biaisé.
+- **Mac (Apple Silicon)**: no energy counter, so energy shows up as NaN. There are no CUDA events either: latency is measured with the wall clock and `torch.mps.synchronize()`. The Mac is used to develop and test the workflow. **The numbers in the final report must come from the NVIDIA laptop.**
+- NVML energy covers **the whole card** during the measurement window, idle consumption included. To compare configurations, keep the same conditions: same power mode, cooled-down GPU, no other heavy program running in parallel.
+- The VisDrone and MOT17 mAPs are for **comparing configurations with each other**. Because of the class mapping, they are not comparable to the official leaderboards of these benchmarks.
+- The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
+- For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.
