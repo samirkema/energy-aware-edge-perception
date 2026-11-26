@@ -22,8 +22,11 @@ RADIO_SHA=50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1
 F2G_URL='https://huggingface.co/J3rr1/F2G-Pose/resolve/main/f2g-pose.pt?download=true'
 F2G_SHA=bff06bd58a42fd805d8232f9ab7b4612b8eb833edf6b6cccd23e5040a8c9ca18
 
-step() { echo; echo "[$(date +%T)] == $*"; }
-die() { echo "ERROR: $*" >&2; exit 1; }
+CURRENT_STEP="start"
+step() { CURRENT_STEP="$*"; echo; echo "[$(date +%T)] == $*"; }
+die() { echo "ERROR in step '$CURRENT_STEP': $*" >&2; exit 1; }
+# Any failing command: say where, so the cause is the last line of the output
+trap 'echo "ERROR in step '"'"'$CURRENT_STEP'"'"' (line $LINENO): $BASH_COMMAND" >&2' ERR
 
 # --------------------------------------------------------------------------- 0. machine
 step "0. Machine"
@@ -52,16 +55,26 @@ cd "$F2G"
 
 # --------------------------------------------------------------------------- 1. environment
 step "1. Python 3.10 environment (.venv)"
+# The CUDA extensions are compiled against this Python: its headers (Python.h) must exist.
+# A system python3.10 often lacks them (Colab, Ubuntu without python3.10-dev), so uv's own Python 3.10 is preferred.
+has_headers() { "$1" -c "import os, sysconfig, sys; sys.exit(not os.path.isfile(os.path.join(sysconfig.get_paths()['include'], 'Python.h')))" 2>/dev/null; }
+if [[ -x .venv/bin/python ]] && ! has_headers .venv/bin/python; then
+  echo "existing .venv has no Python headers: rebuilding it"
+  rm -rf .venv
+fi
 if [[ ! -x .venv/bin/python ]]; then
-  if ! { command -v python3.10 >/dev/null && python3.10 -m venv .venv; }; then
-    # No usable python3.10 (Colab, or Ubuntu without python3.10-venv): uv brings its own Python 3.10, headers included
-    rm -rf .venv
-    echo "no usable python3.10: getting it with uv"
-    command -v uv >/dev/null || python3 -m pip install -q uv || python3 -m pip install -q --user uv \
-      || die "could not install uv; install Python 3.10 with venv support (sudo apt install python3.10-venv python3.10-dev)"
+  rm -rf .venv
+  if command -v uv >/dev/null || python3 -m pip install -q uv 2>/dev/null || python3 -m pip install -q --user uv 2>/dev/null; then
+    echo "creating .venv with uv's Python 3.10 (headers included)"
     if command -v uv >/dev/null; then uv venv --python 3.10 --seed .venv; else python3 -m uv venv --python 3.10 --seed .venv; fi
+  elif command -v python3.10 >/dev/null && has_headers python3.10; then
+    echo "uv unavailable: using the system python3.10"
+    python3.10 -m venv .venv
+  else
+    die "need Python 3.10 with headers: install uv (pip install uv), or sudo apt install python3.10-venv python3.10-dev"
   fi
 fi
+has_headers .venv/bin/python || die "Python headers (Python.h) missing in .venv: the CUDA extensions cannot be compiled"
 PY="$F2G/.venv/bin/python"
 "$PY" --version
 "$PY" -m pip install -q -r requirements-lock-cu124.txt
@@ -73,8 +86,10 @@ step "2. CUDA extensions (pointnet2_ops, chamfer) and f2g-pose"
 if "$PY" -c "import pointnet2_ops._ext, chamfer" 2>/dev/null; then
   echo "already built"
 else
+  "$PY" -c "import torch; print('compiling for torch', torch.__version__, '(CUDA', torch.version.cuda + ') with nvcc $nvcc_version, arch $TORCH_CUDA_ARCH_LIST')"
   rm -rf third_party/pointnet2_ops/build third_party/chamfer/build
-  "$PY" -m pip install --no-build-isolation --no-deps ./third_party/pointnet2_ops ./third_party/chamfer
+  "$PY" -m pip install --no-build-isolation --no-deps -v ./third_party/pointnet2_ops ./third_party/chamfer 2>&1 | tail -40
+  "$PY" -c "import pointnet2_ops._ext, chamfer; print('extensions OK')" || die "CUDA extensions failed to build (compiler output above)"
 fi
 "$PY" -m pip install -q -e '.[demo,test]'
 
