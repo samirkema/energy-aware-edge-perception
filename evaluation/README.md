@@ -148,7 +148,7 @@ The YOLO detectors are evaluated on the NVIDIA laptop. F2G-Pose, which needs Lin
 
 1. clones the repository (read-only GitHub token in Colab's Secrets if the repository is private);
 2. installs F2G-Pose with `scripts/install_f2g.sh`, keeping the weights and, optionally, the built environment (≈ 5–6 GB, one per GPU architecture) in Google Drive, so later sessions skip the 10–15 min install;
-3. reads ROPE from Drive (`MyDrive/edge-perception/Omni6DPose`: a folder or, faster, one archive with `ROPE/` and `Meta/real_obj_meta.json`); without it, falls back to the bundled teapot sample;
+3. gets ROPE: full ROPE is ≈ 180 GB (363 scenes), so by default it downloads **10 scenes spread evenly over the 363** (≈ 5.5 GB: `meta`, `color`, `depth`, `mask` per scene, the optional `mask_sam` skipped) and `Meta/real_obj_meta.json` from the official Omni6DPose links (`data_links.json` of Omni6DPoseAPI, as in its `download.ipynb`), once, and keeps them in Drive as one archive (`cache/rope_10scenes.tar`); the scene list is saved in `scenes.txt`. `N_ROPE_SCENES` changes the number; your own copy at `MyDrive/edge-perception/Omni6DPose` is used first if present. Accuracy on a subset differs somewhat from the paper's full-test numbers: compare configurations on the same scenes;
 4. runs `pose-accuracy` (`historical` protocol by default, `full` for the paper setting);
 5. runs `pose-perf` for each configuration: FP32 / BF16 × original / GPU pre-processing, both modes, with the per-stage times;
 6. builds the report.
@@ -234,5 +234,5 @@ python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 - The VisDrone and MOT17 mAPs are for **comparing configurations with each other**. Because of the class mapping, they are not comparable to the official leaderboards of these benchmarks.
 - The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
 - For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.
-- `notebooks/colab_f2g_pose.ipynb` has not been run on Colab yet: its cells were only checked on the Mac (syntax, CLI flags, ROPE folder / archive / fallback logic).
+- `notebooks/colab_f2g_pose.ipynb` has not been run on Colab yet: its cells were only checked on the Mac (syntax, CLI flags, ROPE folder / archive / fallback logic, the download logic with stubbed files, and the official link format with two real small files).
 - `pose-accuracy` and `pose-perf` have only been tested on the Mac with a stand-in network (real ROPE sample, real pre-processing and cutoop metrics), and `scripts/install_f2g.sh` has not been run yet on a Linux + NVIDIA machine. Both need a first run on Colab or the RTX laptop.
