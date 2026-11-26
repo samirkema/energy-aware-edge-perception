@@ -137,14 +137,23 @@ python evaluation/run.py pose-perf --data-root $ROPE_ROOT --both-modes --runs 10
 
 - `pose-accuracy` calls `f2g_pose.evaluate` unchanged, then appends one row to `results/pose_accuracy_summary.csv`: AUC25/50/75 (3D IoU), VUS 5°/10° × 2/5 cm, mean rotation and translation errors, number of objects, and whether it was the full test set. F2G-Pose's full output (manifests, raw predictions, `per_category.csv`, `metrics.json`) is kept in `results/pose/accuracy/<tag>__<split>-<protocol>-<time>/`. `--limit N` gives a quick subset; `--protocol historical` the earlier subset protocol (every 50th ROPE frame).
 - `pose-perf` follows the `perf` protocol: `--warmup` objects discarded, then `--frames` objects timed one by one while the energy counters cover exactly that window. Each object is split into stages: `pre_ms` (CPU crop, back-projection, outlier removal), `upload_ms`, `model_ms` (CUDA events) and `post_ms` (decoding). **Latency = RGB-D in, pose out**, the sum of the stages. `model_fps` (network only) is the number to compare with the published 36.6 FPS on an RTX 4090. Objects are loaded into RAM first (`--preload`, 50 by default, cycled).
+- **Network stages**: `pose-perf` also times the big blocks inside the network with CUDA events (no extra synchronisation): `radio_ms` (RADIO v2.5-L backbone), `fusion_ms` (fusion of its 3 feature maps), `dgcnn_ms` (DGCNN point tokens), `transformer_ms` (8-block Mixture-of-Experts transformer) and `heads_ms` (the rest: pose/size heads, shape decoder). `report` shows them in a separate table; `--no-stages` turns this off. On the Mac (MPS) these numbers are not meaningful, as MPS runs asynchronously.
+- **GPU pre-processing (`--prep gpu`)**: on the ROPE sample, half of the pre-processing time (6.8 of 13.2 ms on the M2) is the k = 51 nearest-neighbour search of the outlier filter (scipy KDTree, CPU). `bench/pose_prep.py` is a copy of F2G-Pose's `prepare` where only this search runs on the GPU (distance matrix + top-k in float64), with the random draws unchanged, so the observation is identical and accuracy cannot change. With `--prep gpu`, `pose-perf` first checks this on the loaded samples (identical point selections out of 20 seeds per sample) and adds `-gpuprep` to the tag. On the Mac it was bit-identical on 50/50 seeds in float64; with MPS (float32 only) 3/50 seeds differ by one borderline point. The rest of the pre-processing (warpAffine, resizes, sampling, ≈ 6 ms) stays on the CPU.
 - Precision: `--precision fp32 | bf16 | fp16`. The default is `bf16` for `pose-accuracy` (published protocol) and `fp32` for `pose-perf` (published speed measurement). TF32 is turned off, as in the published evaluation.
 - Tags: `f2g-pose-pytorch-<precision>`, plus `-poseonly` without shape completion. `report` adds two F2G-Pose tables to `results/report.md`.
 
-## 6. Running on Google Colab
+## 6. F2G-Pose on Google Colab
 
-`notebooks/colab_benchmark.ipynb` runs the workflow on a Colab NVIDIA GPU (T4 for free): clone (read-only GitHub token in Colab's Secrets if the repository is private), dependencies, datasets cached in Google Drive, INT8 calibration on 500 COCO train2017 images, TensorRT FP16/INT8 engines, `accuracy` on COCO, `perf` on VisDrone, `report`, and optionally F2G-Pose. Open it from Colab (*File → Open notebook → GitHub*, tick private repositories if needed).
+The YOLO detectors are evaluated on the NVIDIA laptop. F2G-Pose, which needs Linux + an NVIDIA GPU and has no laptop yet, runs on Colab with `notebooks/colab_f2g_pose.ipynb` (T4 for free). Open it from Colab (*File → Open notebook → GitHub*, tick private repositories if needed). It:
 
-Results go to `MyDrive/edge-perception/results-<gpu>/`, apart from the Mac and laptop results so runs from different GPUs never mix in one CSV, and every row has `power_mode = colab-<gpu>`. Use them for accuracy and for relative gains between configurations; final latency and energy come from the RTX laptop.
+1. clones the repository (read-only GitHub token in Colab's Secrets if the repository is private);
+2. installs F2G-Pose with `scripts/install_f2g.sh`, keeping the weights and, optionally, the built environment (≈ 5–6 GB, one per GPU architecture) in Google Drive, so later sessions skip the 10–15 min install;
+3. reads ROPE from Drive (`MyDrive/edge-perception/Omni6DPose`: a folder or, faster, one archive with `ROPE/` and `Meta/real_obj_meta.json`); without it, falls back to the bundled teapot sample;
+4. runs `pose-accuracy` (`historical` protocol by default, `full` for the paper setting);
+5. runs `pose-perf` for each configuration: FP32 / BF16 × original / GPU pre-processing, both modes, with the per-stage times;
+6. builds the report.
+
+Results go to `MyDrive/edge-perception/results-f2g-<gpu>/`, one folder per GPU so runs from different GPUs never mix in one CSV, and every row has `power_mode = colab-<gpu>`. Use them for accuracy, the time split between stages and relative gains; they are not laptop or drone numbers.
 
 ## Plugging in a pipeline that overlaps frames (multi-stream, adaptive controller)
 
@@ -225,5 +234,5 @@ python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 - The VisDrone and MOT17 mAPs are for **comparing configurations with each other**. Because of the class mapping, they are not comparable to the official leaderboards of these benchmarks.
 - The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
 - For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.
-- `notebooks/colab_benchmark.ipynb` has not been run on Colab yet: its cells were only checked on the Mac (syntax, CLI flags, calibration labels from the real COCO annotations).
+- `notebooks/colab_f2g_pose.ipynb` has not been run on Colab yet: its cells were only checked on the Mac (syntax, CLI flags, ROPE folder / archive / fallback logic).
 - `pose-accuracy` and `pose-perf` have only been tested on the Mac with a stand-in network (real ROPE sample, real pre-processing and cutoop metrics), and `scripts/install_f2g.sh` has not been run yet on a Linux + NVIDIA machine. Both need a first run on Colab or the RTX laptop.

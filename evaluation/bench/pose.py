@@ -91,8 +91,8 @@ def resolve_data(split: str, data_root, object_meta, manifest) -> tuple[Path, Pa
     return Path(data_root), Path(object_meta) if object_meta else None, Path(manifest) if manifest else None
 
 
-def make_tag(precision: str, pose_only: bool = False, tag: str | None = None) -> str:
-    return tag or f"f2g-pose-pytorch-{precision}{'-poseonly' if pose_only else ''}"
+def make_tag(precision: str, pose_only: bool = False, tag: str | None = None, prep: str = "cpu") -> str:
+    return tag or f"f2g-pose-pytorch-{precision}{'-poseonly' if pose_only else ''}{'-gpuprep' if prep == 'gpu' else ''}"
 
 
 def disable_tf32() -> None:
@@ -243,14 +243,80 @@ class _Clock:
             self.torch.cuda.synchronize()
 
 
-def _frame(est, clock: _Clock, sample, pose_only: bool, precision: str) -> dict:
+class StageTimer:
+    """Times the big blocks of the network on every call, with CUDA events (no extra synchronisation).
+
+        radio_ms        RADIO v2.5-L backbone (frozen ViT-L, 3 intermediate layers)
+        fusion_ms       fusion of the 3 RADIO feature maps
+        dgcnn_ms        DGCNN grouper: point tokens (k-NN graphs, furthest point sampling)
+        transformer_ms  8-block Mixture-of-Experts point transformer
+        heads_ms        the rest: feature gather, global feature, pose/size heads, shape decoder
+    """
+
+    STAGES = {
+        "radio_ms": ("radio_encoder", "forward_intermediates"),
+        "fusion_ms": ("radio_fusion_net", "forward"),
+        "dgcnn_ms": ("grouper", "forward"),
+        "transformer_ms": ("encoder", "forward"),
+    }
+
+    def __init__(self, model, cuda: bool):
+        import torch
+
+        self.torch, self.cuda, self.calls = torch, cuda, []
+        base = getattr(model, "base_model", None)
+        self.keys = []
+        for key, (attr, method) in self.STAGES.items():
+            module = getattr(base, attr, None)
+            if module is not None and hasattr(module, method):
+                setattr(module, method, self._wrap(key, getattr(module, method)))
+                self.keys.append(key)
+
+    def _wrap(self, key, fn):
+        def timed(*args, **kwargs):
+            if self.cuda:
+                e0, e1 = self.torch.cuda.Event(enable_timing=True), self.torch.cuda.Event(enable_timing=True)
+                e0.record()
+                out = fn(*args, **kwargs)
+                e1.record()
+                self.calls.append((key, e0, e1))
+            else:
+                t = time.perf_counter()
+                out = fn(*args, **kwargs)
+                self.calls.append((key, t, time.perf_counter()))
+            return out
+
+        return timed
+
+    def collect(self) -> dict:
+        """Per-stage milliseconds of the last frame (call after the device is synchronised)."""
+        out = dict.fromkeys(self.keys, 0.0)
+        for key, a, b in self.calls:
+            out[key] += a.elapsed_time(b) if self.cuda else (b - a) * 1e3
+        self.calls = []
+        return out
+
+
+def stage_timer(est, cuda: bool) -> StageTimer:
+    if getattr(est, "_stage_timer", None) is None:  # wrap the modules once per estimator
+        est._stage_timer = StageTimer(est.model, cuda)
+    return est._stage_timer
+
+
+def _frame(est, clock: _Clock, sample, pose_only: bool, precision: str, prep: str = "cpu", stages: StageTimer | None = None) -> dict:
     import torch
     from f2g_pose.geometry import compute_rotation_matrix_from_ortho6d
     from f2g_pose.preprocess import prepare
 
     rgb, depth, K, mask, seed = sample
+    image_size = est.config.get("image_size", 336)
     t0 = time.perf_counter()
-    obs = prepare(rgb, depth, K, mask, 1.0, seed=seed, image_size=est.config.get("image_size", 336))
+    if prep == "gpu":
+        from .pose_prep import prepare as prepare_gpu
+
+        obs = prepare_gpu(rgb, depth, K, mask, 1.0, seed=seed, image_size=image_size, device=est.device)
+    else:
+        obs = prepare(rgb, depth, K, mask, 1.0, seed=seed, image_size=image_size)
     t1 = time.perf_counter()
     x = obs.tensors(est.device)
     clock.sync()
@@ -273,12 +339,17 @@ def _frame(est, clock: _Clock, sample, pose_only: bool, precision: str) -> dict:
     t4 = time.perf_counter()
     if not all(np.isfinite(v).all() for v in (R, t, size)):
         raise RuntimeError("F2G-Pose produced a nonfinite pose")
+    model_cuda = clock.ev0.elapsed_time(clock.ev1) if clock.cuda else None
+    per_stage = stages.collect() if stages else {}
+    if per_stage:
+        per_stage["heads_ms"] = (model_cuda if model_cuda is not None else (t3 - t2) * 1e3) - sum(per_stage.values())
     return {
         "latency_ms": (t4 - t0) * 1e3,
         "pre_ms": (t1 - t0) * 1e3,
         "upload_ms": (t2 - t1) * 1e3,
         "model_ms": (t3 - t2) * 1e3,
-        "model_cuda_ms": clock.ev0.elapsed_time(clock.ev1) if clock.cuda else None,
+        "model_cuda_ms": model_cuda,
+        **per_stage,
         "post_ms": (t4 - t3) * 1e3,
         "points": len(obs.points),
     }
@@ -299,20 +370,26 @@ def run_perf(
     runs: int = 10,
     precision: str = "fp32",
     pose_only: bool = False,
+    prep: str = "cpu",
+    stages: bool = True,
     cooldown: float = 0.0,
     power_mode: str = "default",
     out_dir: Path = RESULTS_DIR,
 ) -> list[dict]:
+    """prep: 'cpu' = original F2G-Pose pre-processing, 'gpu' = outlier filter on the GPU (bench/pose_prep.py).
+    stages: time RADIO / fusion / DGCNN / transformer / heads inside the network."""
     import torch
 
     device = str(est.device)
     clock = _Clock(device)
+    timer = stage_timer(est, clock.cuda) if stages else None
     energy = EnergySession(device)
     info = {
         "model": "f2g-pose",
         "backend": "pytorch",
         "precision": precision,
         "mode": "pose-only" if pose_only else "pose+shape",
+        "preprocessing": prep,
         "checkpoint": str(getattr(est, "checkpoint", "")),
         "image_size": est.config.get("image_size", 336),
     }
@@ -325,7 +402,7 @@ def run_perf(
     rows = []
     for r in range(1, runs + 1):
         for i in range(warmup):
-            _frame(est, clock, samples[i % len(samples)], pose_only, precision)
+            _frame(est, clock, samples[i % len(samples)], pose_only, precision, prep, timer)
         clock.sync()
         if clock.cuda:
             torch.cuda.reset_peak_memory_stats(est.device)
@@ -334,7 +411,7 @@ def run_perf(
         energy.start()
         t0 = time.perf_counter()
         for i in range(frames):
-            per_frame.append({"frame": i, **_frame(est, clock, samples[(warmup + i) % len(samples)], pose_only, precision)})
+            per_frame.append({"frame": i, **_frame(est, clock, samples[(warmup + i) % len(samples)], pose_only, precision, prep, timer)})
         total_s = time.perf_counter() - t0
         e = energy.stop()
 
@@ -354,6 +431,7 @@ def run_perf(
             "split": split,
             "samples": len(samples),
             "mode": info["mode"],
+            "preprocessing": prep,
             "precision": precision,
             "power_mode": power_mode,
             "run": r,
@@ -369,6 +447,7 @@ def run_perf(
             "model_mean_ms": st.mean(model),
             "model_p95_ms": float(np.percentile(model, 95)),
             "post_mean_ms": _mean(per_frame, "post_ms"),
+            **{f"{k[:-3]}_mean_ms": _mean(per_frame, k) for k in (timer.keys + ["heads_ms"] if timer else [])},
             "fps": frames / total_s,
             "model_fps": 1e3 / st.mean(model),
             "energy_gpu_J_per_frame": gpu_j,

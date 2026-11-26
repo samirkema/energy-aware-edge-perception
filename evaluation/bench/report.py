@@ -380,6 +380,21 @@ def pose_section(out_dir: Path) -> list[str]:
                 f"{_pm(r, 'pre_mean_ms')} | {_pm(r, 'model_mean_ms')} | {_pm(r, 'fps', 1)} | {e} |"
             )
         lines.append("")
+        stage_cols = [c for c in ("radio_mean_ms", "fusion_mean_ms", "dgcnn_mean_ms", "transformer_mean_ms", "heads_mean_ms") if c in perf]
+        if stage_cols and perf[stage_cols].notna().any().any():
+            lines += [
+                "### F2G-Pose: time per network stage (ms, mean over runs; CUDA events)",
+                "",
+                "| Configuration | Mode | Pre-processing | RADIO | Fusion | DGCNN | MoE transformer | Heads + rest | Network |",
+                "|---|---|---|---|---|---|---|---|---|",
+            ]
+            for (tag, mode), g in perf.groupby(["tag", "mode"], sort=False):
+                v = {c: g[c].astype(float).mean() for c in stage_cols + ["pre_mean_ms", "model_mean_ms"] if c in g}
+                lines.append(
+                    f"| {tag} | {mode} | {_fmt(v.get('pre_mean_ms'))} | {_fmt(v.get('radio_mean_ms'))} | {_fmt(v.get('fusion_mean_ms'))} | "
+                    f"{_fmt(v.get('dgcnn_mean_ms'))} | {_fmt(v.get('transformer_mean_ms'))} | {_fmt(v.get('heads_mean_ms'))} | {_fmt(v.get('model_mean_ms'))} |"
+                )
+            lines.append("")
     return lines
 
 

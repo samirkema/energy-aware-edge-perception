@@ -166,14 +166,19 @@ def cmd_pose_perf(args):
     data_root, _, manifest = pose.resolve_data(args.split, args.data_root, None, args.manifest)
     samples = pose.preload_samples(args.split, data_root, manifest, args.preload, args.seed)
     est = pose.load_estimator(args.checkpoint, args.radio_repository, args.radio_checkpoint, args.device, args.seed)
+    if args.prep == "gpu":
+        from bench.pose_prep import check_equivalence
+
+        c = check_equivalence(samples, est.device, image_size=est.config.get("image_size", 336))
+        print(f"[pose-perf] GPU pre-processing vs original: {c['same_points_selected']}/{c['cases']} identical point selections, max diff {c['max_abs_diff_m']:.2e} m")
     for pose_only in ([False, True] if args.both_modes else [args.pose_only]):
-        tag = pose.make_tag(args.precision, pose_only, args.tag)
+        tag = pose.make_tag(args.precision, pose_only, args.tag, args.prep)
         if args.tag and args.both_modes and pose_only:
             tag += "-poseonly"
         print(f"[pose-perf] {tag} on {args.split}")
         pose.run_perf(
             est, samples, tag, args.split, frames=args.frames, warmup=args.warmup, runs=args.runs,
-            precision=args.precision, pose_only=pose_only, cooldown=args.cooldown,
+            precision=args.precision, pose_only=pose_only, prep=args.prep, stages=not args.no_stages, cooldown=args.cooldown,
             power_mode=args.power_mode, out_dir=args.out,
         )
 
@@ -255,6 +260,8 @@ def main():
     pose_args(pp)
     pp.add_argument("--pose-only", action="store_true", help="skip shape completion")
     pp.add_argument("--both-modes", action="store_true", help="measure pose+shape, then pose-only")
+    pp.add_argument("--prep", choices=("cpu", "gpu"), default="cpu", help="pre-processing: original (cpu) or outlier filter on the GPU (gpu)")
+    pp.add_argument("--no-stages", action="store_true", help="do not time RADIO / DGCNN / transformer / heads separately")
     pp.add_argument("--frames", type=int, default=500, help="timed objects per run")
     pp.add_argument("--warmup", type=int, default=30, help="discarded objects per run")
     pp.add_argument("--runs", type=int, default=10)
