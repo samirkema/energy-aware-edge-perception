@@ -7,8 +7,8 @@
     python3 evaluation/run.py stream   --weights models/weights/yolo26n.pt --dataset visdrone --pipeline threaded --fps 30 0
     python3 evaluation/run.py report   --baseline yolo26n-pytorch-fp32-640
 
-    python3 evaluation/run.py pose-accuracy --checkpoint models/F2G-Pose/weights/f2g-pose.pt
-    python3 evaluation/run.py pose-perf     --checkpoint models/F2G-Pose/weights/f2g-pose.pt
+    python3 evaluation/run.py pose-accuracy   # F2G-Pose, after scripts/install_f2g.sh (NVIDIA only)
+    python3 evaluation/run.py pose-perf --both-modes
 
 See evaluation/README.md for the full protocol.
 """
@@ -179,9 +179,10 @@ def cmd_pose_perf(args):
 
 
 def pose_args(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--checkpoint", required=True, help="F2G-Pose weights (f2g-pose.pt)")
-    p.add_argument("--radio-repository", default=os.getenv("F2G_RADIO_REPOSITORY"), help="RADIO source (default: $F2G_RADIO_REPOSITORY)")
-    p.add_argument("--radio-checkpoint", default=os.getenv("F2G_RADIO_CHECKPOINT"), help="RADIO weights (default: $F2G_RADIO_CHECKPOINT)")
+    f2g = Path(__file__).resolve().parents[1] / "models" / "F2G-Pose"
+    p.add_argument("--checkpoint", default=str(f2g / "weights" / "f2g-pose.pt"), help="F2G-Pose weights (default: models/F2G-Pose/weights/f2g-pose.pt)")
+    p.add_argument("--radio-repository", help="RADIO source (default: $F2G_RADIO_REPOSITORY, else models/F2G-Pose/third_party_local/RADIO)")
+    p.add_argument("--radio-checkpoint", help="RADIO weights (default: $F2G_RADIO_CHECKPOINT, else models/F2G-Pose/weights/radio-v2.5-l_half.pth.tar)")
     p.add_argument("--split", choices=("rope", "sope"), default="rope")
     p.add_argument("--data-root", help="Omni6DPose ROPE/ or SOPE/ folder (default: the bundled ROPE sample)")
     p.add_argument("--manifest", help="JSONL list of objects to use (F2G-Pose format)")

@@ -25,8 +25,9 @@ Data: by default the bundled ROPE sample (one teapot, models/F2G-Pose/examples/r
 enough to check that everything runs. For real numbers pass --data-root with the
 Omni6DPose ROPE (or SOPE) folder.
 
-F2G-Pose needs Linux, an NVIDIA GPU and its compiled CUDA extensions (see
-models/F2G-Pose/docs/INSTALL.md); it does not run on the Mac.
+F2G-Pose needs Linux, an NVIDIA GPU and its compiled CUDA extensions: install it with
+scripts/install_f2g.sh (official guide: models/F2G-Pose/docs/INSTALL.md). It does not run
+on the Mac.
 """
 
 from __future__ import annotations
@@ -71,6 +72,15 @@ def import_f2g():
     return f2g_pose
 
 
+def radio_paths(repository=None, checkpoint=None) -> tuple[str | None, str | None]:
+    """RADIO source and weights: given paths, else $F2G_RADIO_*, else where scripts/install_f2g.sh puts them."""
+    import os
+
+    repo = repository or os.getenv("F2G_RADIO_REPOSITORY") or F2G_ROOT / "third_party_local" / "RADIO"
+    ckpt = checkpoint or os.getenv("F2G_RADIO_CHECKPOINT") or F2G_ROOT / "weights" / "radio-v2.5-l_half.pth.tar"
+    return str(repo), str(ckpt)
+
+
 def resolve_data(split: str, data_root, object_meta, manifest) -> tuple[Path, Path | None, Path | None]:
     """Default to the bundled ROPE sample when no dataset is given."""
     if data_root is None:
@@ -101,6 +111,7 @@ def load_estimator(checkpoint, radio_repository=None, radio_checkpoint=None, dev
     from f2g_pose.estimator import PoseEstimator
 
     disable_tf32()
+    radio_repository, radio_checkpoint = radio_paths(radio_repository, radio_checkpoint)
     return PoseEstimator(checkpoint, radio_repository=radio_repository, radio_checkpoint=radio_checkpoint, device=device, seed=seed)
 
 
@@ -132,6 +143,7 @@ def evaluate(
     from f2g_pose.evaluate import evaluate as f2g_evaluate
 
     disable_tf32()
+    radio_repository, radio_checkpoint = radio_paths(radio_repository, radio_checkpoint)
     data_root, object_meta, manifest = resolve_data(split, data_root, object_meta, manifest)
     run_dir = out_dir / "pose" / "accuracy" / f"{tag}__{split}-{protocol}-{datetime.now():%Y%m%d-%H%M%S}"
     run_dir.parent.mkdir(parents=True, exist_ok=True)

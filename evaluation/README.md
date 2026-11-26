@@ -104,16 +104,35 @@ The report `results/report.md` contains:
 
 ## 5. 6D pose (F2G-Pose): `pose-accuracy` and `pose-perf`
 
-F2G-Pose is cloned in `models/F2G-Pose` (ignored by Git). It needs Linux, an NVIDIA GPU and its compiled CUDA extensions: install it on the NVIDIA laptop by following `models/F2G-Pose/docs/INSTALL.md` (environment, `pointnet2_ops` / `chamfer` extensions, RADIO v2.5-L, `weights/f2g-pose.pt`), then set `F2G_RADIO_REPOSITORY` and `F2G_RADIO_CHECKPOINT`. On the Mac both commands stop with a clear message.
+F2G-Pose is cloned in `models/F2G-Pose` (ignored by Git). It needs Linux, an NVIDIA GPU and its compiled CUDA extensions, so it does not run on the Mac (both commands stop with a clear message there).
+
+### Installation (RTX laptop or Google Colab)
+
+`scripts/install_f2g.sh` follows the official guide (`models/F2G-Pose/docs/INSTALL.md`) step by step:
+
+1. Python 3.10 environment in `models/F2G-Pose/.venv` with the tested dependencies (PyTorch 2.4.0 + CUDA 12.4). If Python 3.10 is missing (Colab), it is fetched with `uv`;
+2. builds the `pointnet2_ops` and `chamfer` CUDA extensions for the detected GPU, then installs `f2g-pose`;
+3. RADIO v2.5-L: source at the pinned revision and weights (1.1 GB, SHA-256 checked);
+4. F2G-Pose weights `f2g-pose.pt` (366 MB, SHA-256 checked);
+5. checks: F2G-Pose's tests, then `pose-accuracy` and `pose-perf` on the bundled ROPE sample.
+
+```bash
+bash scripts/install_f2g.sh               # needs nvcc (CUDA 12 toolkit); clones F2G-Pose if missing
+source models/F2G-Pose/f2g_env.sh         # in each new shell: venv, RADIO paths, TF32 off
+```
+
+Re-running skips the steps already done. On the laptop, install the CUDA 12.4 toolkit first if `nvcc` is missing; `CUDA_HOME` and `TORCH_CUDA_ARCH_LIST` can be overridden. On Colab, run it in a cell with `!bash scripts/install_f2g.sh`, then call `!models/F2G-Pose/.venv/bin/python evaluation/run.py ...` (each `!` line is a new shell, so `source` does not carry over; the evaluator finds the RADIO and F2G-Pose weights at their install paths by default).
+
+### Running
 
 Without `--data-root`, both commands use the **bundled ROPE sample** (one teapot, `models/F2G-Pose/examples/rope`): enough to check the setup, not to report numbers. For real numbers, download Omni6DPose ROPE and pass `--data-root /path/to/Omni6DPose/ROPE` (metadata is read from the sibling `Meta/` folder).
 
 ```bash
 # Accuracy: F2G-Pose's own evaluator and protocol (BF16, batch 32), comparable with the published numbers
-python3 evaluation/run.py pose-accuracy --checkpoint models/F2G-Pose/weights/f2g-pose.pt --data-root $ROPE_ROOT
+python evaluation/run.py pose-accuracy --data-root $ROPE_ROOT
 
 # Latency / FPS / energy: pose + shape, then pose only, 10 runs of 500 objects
-python3 evaluation/run.py pose-perf --checkpoint models/F2G-Pose/weights/f2g-pose.pt --data-root $ROPE_ROOT --both-modes --runs 10
+python evaluation/run.py pose-perf --data-root $ROPE_ROOT --both-modes --runs 10
 ```
 
 - `pose-accuracy` calls `f2g_pose.evaluate` unchanged, then appends one row to `results/pose_accuracy_summary.csv`: AUC25/50/75 (3D IoU), VUS 5°/10° × 2/5 cm, mean rotation and translation errors, number of objects, and whether it was the full test set. F2G-Pose's full output (manifests, raw predictions, `per_category.csv`, `metrics.json`) is kept in `results/pose/accuracy/<tag>__<split>-<protocol>-<time>/`. `--limit N` gives a quick subset; `--protocol historical` the earlier subset protocol (every 50th ROPE frame).
@@ -200,4 +219,4 @@ python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 - The VisDrone and MOT17 mAPs are for **comparing configurations with each other**. Because of the class mapping, they are not comparable to the official leaderboards of these benchmarks.
 - The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
 - For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.
-- `pose-accuracy` and `pose-perf` have only been tested on the Mac with a stand-in network (real ROPE sample, real pre-processing and cutoop metrics). They still need a first run with the real model on the NVIDIA laptop.
+- `pose-accuracy` and `pose-perf` have only been tested on the Mac with a stand-in network (real ROPE sample, real pre-processing and cutoop metrics), and `scripts/install_f2g.sh` has not been run yet on a Linux + NVIDIA machine. Both need a first run on Colab or the RTX laptop.
