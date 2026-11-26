@@ -140,6 +140,12 @@ python evaluation/run.py pose-perf --data-root $ROPE_ROOT --both-modes --runs 10
 - Precision: `--precision fp32 | bf16 | fp16`. The default is `bf16` for `pose-accuracy` (published protocol) and `fp32` for `pose-perf` (published speed measurement). TF32 is turned off, as in the published evaluation.
 - Tags: `f2g-pose-pytorch-<precision>`, plus `-poseonly` without shape completion. `report` adds two F2G-Pose tables to `results/report.md`.
 
+## 6. Running on Google Colab
+
+`notebooks/colab_benchmark.ipynb` runs the workflow on a Colab NVIDIA GPU (T4 for free): clone (read-only GitHub token in Colab's Secrets if the repository is private), dependencies, datasets cached in Google Drive, INT8 calibration on 500 COCO train2017 images, TensorRT FP16/INT8 engines, `accuracy` on COCO, `perf` on VisDrone, `report`, and optionally F2G-Pose. Open it from Colab (*File → Open notebook → GitHub*, tick private repositories if needed).
+
+Results go to `MyDrive/edge-perception/results-<gpu>/`, apart from the Mac and laptop results so runs from different GPUs never mix in one CSV, and every row has `power_mode = colab-<gpu>`. Use them for accuracy and for relative gains between configurations; final latency and energy come from the RTX laptop.
+
 ## Plugging in a pipeline that overlaps frames (multi-stream, adaptive controller)
 
 ```python
@@ -219,4 +225,5 @@ python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 - The VisDrone and MOT17 mAPs are for **comparing configurations with each other**. Because of the class mapping, they are not comparable to the official leaderboards of these benchmarks.
 - The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
 - For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.
+- `notebooks/colab_benchmark.ipynb` has not been run on Colab yet: its cells were only checked on the Mac (syntax, CLI flags, calibration labels from the real COCO annotations).
 - `pose-accuracy` and `pose-perf` have only been tested on the Mac with a stand-in network (real ROPE sample, real pre-processing and cutoop metrics), and `scripts/install_f2g.sh` has not been run yet on a Linux + NVIDIA machine. Both need a first run on Colab or the RTX laptop.

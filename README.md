@@ -11,6 +11,7 @@ The full proposal is in `Research_Project_Proposal.docx`.
 | `models/weights/` | Official YOLO26n and YOLO11n weights pre-trained on COCO |
 | `models/F2G-Pose/` | F2G-Pose clone (6D pose from RGB-D, separate repository, ignored by Git); evaluated with `pose-accuracy` / `pose-perf` |
 | `scripts/download_data.sh` | Downloads COCO val2017, VisDrone2019-VID val and MOT17 into `data/` |
+| `notebooks/colab_benchmark.ipynb` | Google Colab notebook: TensorRT FP16/INT8 export, mAP, latency, report on a Colab NVIDIA GPU (optional F2G-Pose) |
 | `scripts/install_f2g.sh` | Installs F2G-Pose (official guide) on Linux + NVIDIA: environment, CUDA extensions, RADIO, weights, checks |
 | `DATASETS.md` | Dataset choices and the role of each one |
 | `results/` | Results (CSV, `report.md`, figures) |
