@@ -48,6 +48,8 @@ find_cuda12() {  # sets CUDA_HOME to a CUDA 12.x toolkit if one is installed (12
   return 1
 }
 
+has_candidate() { apt-cache policy "$1" 2>/dev/null | grep -q 'Candidate: [0-9]'; }
+
 install_cuda12() {  # CUDA 12 compiler + the headers PyTorch extensions include, from NVIDIA's apt repository
   [[ $(id -u) == 0 ]] && command -v apt-get >/dev/null || die "installing CUDA 12 needs root and apt-get"
   . /etc/os-release
@@ -57,15 +59,22 @@ install_cuda12() {  # CUDA 12 compiler + the headers PyTorch extensions include,
     curl -fsSL -o /tmp/cuda-keyring.deb "$repo/cuda-keyring_1.1-1_all.deb"
     dpkg -i /tmp/cuda-keyring.deb >/dev/null
   fi
-  apt-get update -qq
-  for v in 12-4 12-6 12-8; do  # 12.4 = PyTorch's version; a later 12.x also works (same major version)
-    if apt-cache show "cuda-nvcc-$v" >/dev/null 2>&1; then
-      DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
-        "cuda-nvcc-$v" "cuda-cudart-dev-$v" "cuda-cccl-$v" "cuda-nvrtc-dev-$v" "cuda-nvtx-$v" "cuda-profiler-api-$v" \
-        "libcublas-dev-$v" "libcusparse-dev-$v" "libcusolver-dev-$v" "libcurand-dev-$v" >/dev/null
-      CUDA_HOME="/usr/local/cuda-${v/-/.}"
-      return 0
-    fi
+  apt-get update -qq || true   # a broken third-party source (Colab has some) must not stop us
+  # "apt-cache show" succeeds even for a package with no installable version, so check the candidate.
+  # NVIDIA's ubuntu2404 repository (Colab) has no 12.4: take the first 12.x where every package exists.
+  local required=(cuda-nvcc cuda-cudart-dev cuda-cccl libcublas-dev libcusparse-dev libcusolver-dev libcurand-dev)
+  local optional=(cuda-nvrtc-dev cuda-nvtx cuda-profiler-api)
+  local p pkgs ok
+  for v in 12-4 12-5 12-6 12-8 12-9; do  # 12.4 = PyTorch's version; a later 12.x also works (same major version)
+    ok=1; pkgs=()
+    for p in "${required[@]}"; do has_candidate "$p-$v" && pkgs+=("$p-$v") || { ok=0; break; }; done
+    [[ $ok == 1 ]] || { echo "CUDA ${v/-/.}: not available in this repository"; continue; }
+    for p in "${optional[@]}"; do has_candidate "$p-$v" && pkgs+=("$p-$v"); done
+    echo "CUDA ${v/-/.}: installing ${pkgs[*]}"
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${pkgs[@]}" >/dev/null
+    CUDA_HOME="/usr/local/cuda-${v/-/.}"
+    [[ -x $CUDA_HOME/bin/nvcc ]] || die "installed CUDA ${v/-/.} but $CUDA_HOME/bin/nvcc is missing"
+    return 0
   done
   die "no CUDA 12 compiler package in $repo"
 }
