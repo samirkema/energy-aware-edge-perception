@@ -13,9 +13,10 @@
 # Usage:   bash scripts/install_f2g.sh
 # Options (environment variables): CUDA_HOME, TORCH_CUDA_ARCH_LIST (default: detected GPU),
 #          MAX_JOBS (default 4), SKIP_CHECKS=1,
-#          F2G_INSTALL_CUDA12=1: if no nvcc 12.x is found (e.g. Colab now ships CUDA 13), get nvcc
-#          12.4 from NVIDIA's PyPI wheels into models/F2G-Pose/.cuda12 (no root, nothing changed on
-#          the system); NVIDIA's apt repository is the fallback. Set by the Colab notebook.
+#          F2G_INSTALL_CUDA12=1: if no nvcc 12.x is found (e.g. Colab now ships CUDA 13), install the
+#          first complete CUDA 12.x compiler + headers from NVIDIA's apt repository (needs root; on
+#          Ubuntu 24.04 that is 12.6, as 12.4 is not published there). Set by the Colab notebook.
+#          (NVIDIA's nvidia-cuda-nvcc-cu12 12.4 PyPI wheel cannot be used: it only ships ptxas.)
 set -euo pipefail
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -42,49 +43,15 @@ nvcc_of() { "$1/bin/nvcc" --version 2>/dev/null | grep -o 'release [0-9.]*' | cu
 
 find_cuda12() {  # sets CUDA_HOME to a CUDA 12.x toolkit if one is installed (12.4 first)
   local d
-  for d in ${CUDA_HOME:-} /usr/local/cuda-12.4 /usr/local/cuda-12.* /usr/local/cuda "$F2G/.cuda12"; do
+  for d in ${CUDA_HOME:-} /usr/local/cuda-12.4 /usr/local/cuda-12.* /usr/local/cuda; do
     [[ -n $d && -x $d/bin/nvcc && $(nvcc_of "$d") == 12.* ]] && { CUDA_HOME=$d; return 0; }
   done
   return 1
 }
 
-pip_cuda12() {  # CUDA 12.4 compiler from NVIDIA's PyPI wheels, assembled into $F2G/.cuda12 (no root, no apt)
-  # torch 2.4.0+cu124 already brought the CUDA 12.4 runtime / cuBLAS / cuSPARSE / cuSOLVER / cuRAND wheels,
-  # headers included; nvcc and CCCL (thrust/cub) are added, then everything is linked into one CUDA_HOME.
-  local home="$F2G/.cuda12"
-  echo "installing the CUDA 12.4 compiler from NVIDIA's PyPI wheels (nvidia-cuda-nvcc-cu12)"
-  "$PY" -m pip install -q "nvidia-cuda-nvcc-cu12>=12.4,<12.5" "nvidia-cuda-cccl-cu12>=12.4,<12.5" || return 1
-  rm -rf "$home"
-  "$PY" - "$home" <<'PYEOF' || return 1
-import glob, os, sys
-import nvidia  # namespace package of NVIDIA's wheels
-
-home = sys.argv[1]
-roots = sorted(r for base in nvidia.__path__ for r in glob.glob(os.path.join(base, "*")) if os.path.isdir(r))
-nvcc = next(r for r in roots if os.path.basename(r) == "cuda_nvcc")
-os.makedirs(os.path.join(home, "lib64"))
-for name in ("bin", "nvvm"):
-    os.symlink(os.path.join(nvcc, name), os.path.join(home, name))
-for root in [nvcc] + [r for r in roots if r != nvcc]:  # on a name clash, nvcc's own headers win
-    inc = os.path.join(root, "include")
-    for dirpath, _, files in os.walk(inc):
-        out = os.path.join(home, "include", os.path.relpath(dirpath, inc))
-        os.makedirs(out, exist_ok=True)
-        for f in files:
-            if not os.path.lexists(os.path.join(out, f)):
-                os.symlink(os.path.join(dirpath, f), os.path.join(out, f))
-cudart = sorted(f for r in roots if os.path.basename(r) == "cuda_runtime" for f in glob.glob(os.path.join(r, "lib", "libcudart.so*")))
-if not cudart:
-    sys.exit("libcudart.so not found in the nvidia-cuda-runtime-cu12 wheel")
-for name in ("libcudart.so", "libcudart.so.12"):
-    os.symlink(cudart[-1], os.path.join(home, "lib64", name))
-print("CUDA_HOME assembled in", home)
-PYEOF
-  [[ -x $home/bin/nvcc && $(nvcc_of "$home") == 12.* ]] || return 1
-  CUDA_HOME="$home"
-}
-
-has_candidate() { apt-cache policy "$1" 2>/dev/null | grep -q 'Candidate: [0-9]'; }
+# Output captured first, never "apt-cache ... | grep -q": grep -q stops at the first match, apt-cache then
+# gets SIGPIPE (exit 141), and with pipefail the test fails although the package exists.
+has_candidate() { local out; out=$(apt-cache policy "$1" 2>/dev/null) || return 1; [[ $out =~ Candidate:\ [0-9] ]]; }
 
 install_cuda12() {  # CUDA 12 compiler + the headers PyTorch extensions include, from NVIDIA's apt repository
   [[ $(id -u) == 0 ]] && command -v apt-get >/dev/null || die "installing CUDA 12 needs root and apt-get"
@@ -112,7 +79,8 @@ install_cuda12() {  # CUDA 12 compiler + the headers PyTorch extensions include,
     [[ -x $CUDA_HOME/bin/nvcc ]] || die "installed CUDA ${v/-/.} but $CUDA_HOME/bin/nvcc is missing"
     return 0
   done
-  echo "apt diagnostic (cuda-nvcc-12-6):"; apt-cache policy cuda-nvcc-12-6 2>&1 | head -8
+  local diag; diag=$(apt-cache policy cuda-nvcc-12-6 2>&1 || true)
+  echo "apt diagnostic (cuda-nvcc-12-6):"; sed -n '1,8p' <<<"$diag"
   die "no CUDA 12 compiler package in $repo"
 }
 
@@ -121,8 +89,8 @@ ensure_cuda12() {  # only needed to compile the extensions
     local found="none"
     for d in ${CUDA_HOME:-} /usr/local/cuda; do [[ -x $d/bin/nvcc ]] && found="$(nvcc_of "$d") in $d" && break; done
     echo "no CUDA 12 compiler (nvcc found: $found)"
-    [[ ${F2G_INSTALL_CUDA12:-0} == 1 ]] || die "need nvcc 12.x to compile the extensions (PyTorch 2.4.0 is a CUDA 12.4 build; found: $found). Install the CUDA 12.4 toolkit and set CUDA_HOME, or rerun with F2G_INSTALL_CUDA12=1 (gets nvcc 12.4 from NVIDIA's PyPI wheels, no root needed)."
-    pip_cuda12 || { echo "PyPI route failed: trying NVIDIA's apt repository"; install_cuda12; }
+    [[ ${F2G_INSTALL_CUDA12:-0} == 1 ]] || die "need nvcc 12.x to compile the extensions (PyTorch 2.4.0 is a CUDA 12.4 build; found: $found). Install the CUDA 12.4 toolkit and set CUDA_HOME, or rerun with F2G_INSTALL_CUDA12=1 (root, apt: installs nvcc 12.x from NVIDIA's repository)."
+    install_cuda12
   fi
   export CUDA_HOME PATH="$CUDA_HOME/bin:$PATH"
   nvcc_version=$(nvcc_of "$CUDA_HOME")
@@ -131,7 +99,7 @@ ensure_cuda12() {  # only needed to compile the extensions
 }
 
 if find_cuda12; then echo "nvcc $(nvcc_of "$CUDA_HOME") in $CUDA_HOME"; else echo "no CUDA 12 compiler yet (needed only if the extensions must be compiled: step 2)"; fi
-export TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1)}"
+export TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | sed -n 1p)}"
 export MAX_JOBS="${MAX_JOBS:-4}"
 echo "TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST MAX_JOBS=$MAX_JOBS"
 
