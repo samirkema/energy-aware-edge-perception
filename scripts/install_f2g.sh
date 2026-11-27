@@ -6,12 +6,16 @@
 #   4. F2G-Pose weights (SHA-256 checked)
 #   5. checks: F2G-Pose tests, then our pose-accuracy / pose-perf on the bundled ROPE sample
 #
-# Needs Linux, an NVIDIA GPU and a CUDA 12 toolkit (nvcc). Works on the RTX laptop and on
-# Google Colab. Re-running skips the steps already done. Downloads ≈ 4 GB (wheels + 1.5 GB weights).
+# Needs Linux, an NVIDIA GPU and a CUDA 12 compiler (nvcc 12.x) to build the two extensions:
+# PyTorch 2.4.0 is a CUDA 12.4 build and refuses another major CUDA version. Works on the RTX
+# laptop and on Google Colab. Re-running skips the steps already done. Downloads ≈ 4 GB.
 #
 # Usage:   bash scripts/install_f2g.sh
 # Options (environment variables): CUDA_HOME, TORCH_CUDA_ARCH_LIST (default: detected GPU),
-#          MAX_JOBS (default 4), SKIP_CHECKS=1
+#          MAX_JOBS (default 4), SKIP_CHECKS=1,
+#          F2G_INSTALL_CUDA12=1: if no nvcc 12.x is found (e.g. Colab now ships CUDA 13), install
+#          one from NVIDIA's apt repository (compiler + headers only, needs root). Set by the
+#          Colab notebook; on your own machine, install the CUDA 12.4 toolkit yourself instead.
 set -euo pipefail
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -34,15 +38,53 @@ step "0. Machine"
 command -v nvidia-smi >/dev/null || die "nvidia-smi not found: no NVIDIA driver/GPU"
 nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader
 
-if [[ -z ${CUDA_HOME:-} ]]; then
-  for d in /usr/local/cuda-12.4 /usr/local/cuda; do [[ -x $d/bin/nvcc ]] && CUDA_HOME=$d && break; done
-fi
-[[ -n ${CUDA_HOME:-} && -x $CUDA_HOME/bin/nvcc ]] || die "CUDA toolkit (nvcc) not found. Install the CUDA 12.4 toolkit, or set CUDA_HOME."
-export CUDA_HOME PATH="$CUDA_HOME/bin:$PATH"
-nvcc_version=$("$CUDA_HOME/bin/nvcc" --version | grep -o 'release [0-9.]*' | cut -d' ' -f2)
-echo "nvcc $nvcc_version in $CUDA_HOME"
-[[ $nvcc_version == 12.* ]] || die "CUDA $nvcc_version found; the PyTorch wheels are built for CUDA 12 (12.4 tested)"
-[[ $nvcc_version == 12.4 ]] || echo "note: tested with CUDA 12.4; $nvcc_version should work (same major version)"
+nvcc_of() { "$1/bin/nvcc" --version 2>/dev/null | grep -o 'release [0-9.]*' | cut -d' ' -f2; }
+
+find_cuda12() {  # sets CUDA_HOME to a CUDA 12.x toolkit if one is installed (12.4 first)
+  local d
+  for d in ${CUDA_HOME:-} /usr/local/cuda-12.4 /usr/local/cuda-12.* /usr/local/cuda; do
+    [[ -n $d && -x $d/bin/nvcc && $(nvcc_of "$d") == 12.* ]] && { CUDA_HOME=$d; return 0; }
+  done
+  return 1
+}
+
+install_cuda12() {  # CUDA 12 compiler + the headers PyTorch extensions include, from NVIDIA's apt repository
+  [[ $(id -u) == 0 ]] && command -v apt-get >/dev/null || die "installing CUDA 12 needs root and apt-get"
+  . /etc/os-release
+  local repo="https://developer.download.nvidia.com/compute/cuda/repos/ubuntu${VERSION_ID//./}/x86_64" v
+  echo "installing a CUDA 12 compiler from $repo"
+  if ! dpkg -s cuda-keyring >/dev/null 2>&1; then
+    curl -fsSL -o /tmp/cuda-keyring.deb "$repo/cuda-keyring_1.1-1_all.deb"
+    dpkg -i /tmp/cuda-keyring.deb >/dev/null
+  fi
+  apt-get update -qq
+  for v in 12-4 12-6 12-8; do  # 12.4 = PyTorch's version; a later 12.x also works (same major version)
+    if apt-cache show "cuda-nvcc-$v" >/dev/null 2>&1; then
+      DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+        "cuda-nvcc-$v" "cuda-cudart-dev-$v" "cuda-cccl-$v" "cuda-nvrtc-dev-$v" "cuda-nvtx-$v" "cuda-profiler-api-$v" \
+        "libcublas-dev-$v" "libcusparse-dev-$v" "libcusolver-dev-$v" "libcurand-dev-$v" >/dev/null
+      CUDA_HOME="/usr/local/cuda-${v/-/.}"
+      return 0
+    fi
+  done
+  die "no CUDA 12 compiler package in $repo"
+}
+
+ensure_cuda12() {  # only needed to compile the extensions
+  if ! find_cuda12; then
+    local found="none"
+    for d in ${CUDA_HOME:-} /usr/local/cuda; do [[ -x $d/bin/nvcc ]] && found="$(nvcc_of "$d") in $d" && break; done
+    echo "no CUDA 12 compiler (nvcc found: $found)"
+    [[ ${F2G_INSTALL_CUDA12:-0} == 1 ]] || die "need nvcc 12.x to compile the extensions (PyTorch 2.4.0 is a CUDA 12.4 build; found: $found). Install the CUDA 12.4 toolkit and set CUDA_HOME, or rerun with F2G_INSTALL_CUDA12=1 (root, apt)."
+    install_cuda12
+  fi
+  export CUDA_HOME PATH="$CUDA_HOME/bin:$PATH"
+  nvcc_version=$(nvcc_of "$CUDA_HOME")
+  echo "nvcc $nvcc_version in $CUDA_HOME"
+  [[ $nvcc_version == 12.4 ]] || echo "note: tested with CUDA 12.4; $nvcc_version should work (same major version)"
+}
+
+if find_cuda12; then echo "nvcc $(nvcc_of "$CUDA_HOME") in $CUDA_HOME"; else echo "no CUDA 12 compiler yet (needed only if the extensions must be compiled: step 2)"; fi
 export TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1)}"
 export MAX_JOBS="${MAX_JOBS:-4}"
 echo "TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST MAX_JOBS=$MAX_JOBS"
@@ -86,6 +128,7 @@ step "2. CUDA extensions (pointnet2_ops, chamfer) and f2g-pose"
 if "$PY" -c "import pointnet2_ops._ext, chamfer" 2>/dev/null; then
   echo "already built"
 else
+  ensure_cuda12
   "$PY" -c "import torch; print('compiling for torch', torch.__version__, '(CUDA', torch.version.cuda + ') with nvcc $nvcc_version, arch $TORCH_CUDA_ARCH_LIST')"
   rm -rf third_party/pointnet2_ops/build third_party/chamfer/build
   "$PY" -m pip install --no-build-isolation --no-deps -v ./third_party/pointnet2_ops ./third_party/chamfer 2>&1 | tail -40
@@ -116,7 +159,7 @@ fi
 # Environment for later shells: source models/F2G-Pose/f2g_env.sh
 cat > f2g_env.sh <<EOF
 # Generated by scripts/install_f2g.sh
-export CUDA_HOME="$CUDA_HOME"
+export CUDA_HOME="${CUDA_HOME:-}"
 export F2G_RADIO_REPOSITORY="$F2G/third_party_local/RADIO"
 export F2G_RADIO_CHECKPOINT="$F2G/weights/radio-v2.5-l_half.pth.tar"
 export TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0

@@ -121,7 +121,7 @@ bash scripts/install_f2g.sh               # needs nvcc (CUDA 12 toolkit); clones
 source models/F2G-Pose/f2g_env.sh         # in each new shell: venv, RADIO paths, TF32 off
 ```
 
-Re-running skips the steps already done. On the laptop, install the CUDA 12.4 toolkit first if `nvcc` is missing; `CUDA_HOME` and `TORCH_CUDA_ARCH_LIST` can be overridden. On Colab, run it in a cell with `!bash scripts/install_f2g.sh`, then call `!models/F2G-Pose/.venv/bin/python evaluation/run.py ...` (each `!` line is a new shell, so `source` does not carry over; the evaluator finds the RADIO and F2G-Pose weights at their install paths by default).
+Re-running skips the steps already done. The two extensions must be compiled with a **CUDA 12** `nvcc`: PyTorch 2.4.0 is a CUDA 12.4 build and refuses another major version. On the laptop, install the CUDA 12.4 toolkit first if `nvcc` 12.x is missing; `CUDA_HOME` and `TORCH_CUDA_ARCH_LIST` can be overridden. Colab now ships CUDA 13, so the notebook sets `F2G_INSTALL_CUDA12=1`: when no `nvcc` 12.x is found, the script installs one (compiler and headers only) from NVIDIA's apt repository. On Colab, run it in a cell with `!F2G_INSTALL_CUDA12=1 bash scripts/install_f2g.sh`, then call `!models/F2G-Pose/.venv/bin/python evaluation/run.py ...` (each `!` line is a new shell, so `source` does not carry over; the evaluator finds the RADIO and F2G-Pose weights at their install paths by default).
 
 ### Running
 
