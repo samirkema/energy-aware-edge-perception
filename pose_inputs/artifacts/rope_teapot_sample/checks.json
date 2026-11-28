@@ -1,0 +1,71 @@
+{
+  "schema": "rope-f2g-inputs/1",
+  "checks": {
+    "image_hw": [
+      360,
+      640
+    ],
+    "depth_dtype": "float32",
+    "depth_valid_fraction": 0.9497482638888889,
+    "depth_nonfinite_pixels": 0,
+    "depth_zero_pixels": 11578,
+    "depth_min_m": 0.6359999775886536,
+    "depth_max_m": 3.4760000705718994,
+    "mask_pixels": 2936,
+    "mask_valid_depth_fraction": 0.9908038147138964,
+    "object_median_depth_m": 0.6629999876022339,
+    "gt_translation_z_m": 0.6801011259354866,
+    "median_depth_minus_gt_z_m": -0.017101138333252663,
+    "gt_center_projection_px": [
+      311.8418655414168,
+      262.2447955069082
+    ],
+    "mask_bbox_xyxy": [
+      280,
+      230,
+      340,
+      298
+    ],
+    "gt_center_in_mask_bbox": true,
+    "center_to_mask_box_px": 0.0,
+    "object_projected_size_px": 86.2108151461761,
+    "passed": true,
+    "warnings": []
+  },
+  "intrinsics_raw": {
+    "width": 1280,
+    "height": 720,
+    "fx": 912.2255859375,
+    "fy": 911.4783325195312,
+    "cx": 645.8405151367188,
+    "cy": 349.43603515625
+  },
+  "intrinsics_scale": 0.5,
+  "pixel_sha256": {
+    "rgb": "06ac4d0be47b42b0e62f8e0b93e739424394df8e548a8ad67d43aabec9a46f3e",
+    "mask": "ab823ceb29e5d2bfd56cc2520fc09f7fe72733eafdd6cd2f0eb3948e77de8bc2"
+  },
+  "mask_source": "ROPE ground-truth instance mask (mask.exr), not SAM, not YOLO",
+  "source": {
+    "data_root": "models/F2G-Pose/examples/rope/raw/ROPE",
+    "frame": "000157/000800_",
+    "files": {
+      "rgb": {
+        "path": "000157/000800_color.png",
+        "sha256": "28f9798bd0bc4b7e7d2a2ec99302db614d27a05e6a17f676b276c28b1e987c01"
+      },
+      "depth": {
+        "path": "000157/000800_depth.exr",
+        "sha256": "ed74460206693d97dd2602d2694b66adbbcfccdbc3a02b6085368557a4456a58"
+      },
+      "mask": {
+        "path": "000157/000800_mask.exr",
+        "sha256": "e2732c91fa18f556326bf4ee6f48249133932fea09fe5c20b4b5101392e40465"
+      },
+      "meta": {
+        "path": "000157/000800_meta.json",
+        "sha256": "e2726ace557602b37ffbf8ebc5acd90e61fe75cd6b357bc2c093fe9b00923790"
+      }
+    }
+  }
+}

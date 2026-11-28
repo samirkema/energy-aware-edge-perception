@@ -1,0 +1,33 @@
+{
+  "schema": "rope-f2g-inputs/1",
+  "data_root": "models/F2G-Pose/examples/rope/raw/ROPE",
+  "object_meta": "models/F2G-Pose/examples/rope/raw/Meta/real_obj_meta.json",
+  "object_meta_sha256": "59c425632e18ffed8adb32777c5132f98ee11ddd729d67f341600f28522e9bfe",
+  "selection": {
+    "rule": "sorted sequences; every Nth sorted frame; every object in frame",
+    "every": 1,
+    "max_frames_per_sequence": null,
+    "max_objects": null,
+    "sequences": [
+      "000157"
+    ]
+  },
+  "counts": {
+    "sequences": 1,
+    "frames": 1,
+    "objects": 4,
+    "excluded": 0,
+    "flagged_failures": 0,
+    "with_warnings": 0
+  },
+  "flagged": [],
+  "manifest_sha256": "488a5628dc4d9e6b955a6a9bf0e6e2de1a15f7e4d975807d671f50e29b03df78",
+  "is_full_test": false,
+  "source_files_sha256": {
+    "000157/000800_color.png": "28f9798bd0bc4b7e7d2a2ec99302db614d27a05e6a17f676b276c28b1e987c01",
+    "000157/000800_depth.exr": "ed74460206693d97dd2602d2694b66adbbcfccdbc3a02b6085368557a4456a58",
+    "000157/000800_mask.exr": "e2732c91fa18f556326bf4ee6f48249133932fea09fe5c20b4b5101392e40465",
+    "000157/000800_meta.json": "e2726ace557602b37ffbf8ebc5acd90e61fe75cd6b357bc2c093fe9b00923790"
+  },
+  "eval_command": "f2g-pose eval --checkpoint weights/f2g-pose.pt --data-root models/F2G-Pose/examples/rope/raw/ROPE --object-meta models/F2G-Pose/examples/rope/raw/Meta/real_obj_meta.json --split rope --protocol full --manifest pose_inputs/artifacts/rope_subset_bundled/sample_manifest.jsonl --batch-size 1 --workers 0 --metric-workers 1 --output <new dir>"
+}
