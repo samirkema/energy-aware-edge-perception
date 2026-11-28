@@ -29,5 +29,5 @@
     "000157/000800_mask.exr": "e2732c91fa18f556326bf4ee6f48249133932fea09fe5c20b4b5101392e40465",
     "000157/000800_meta.json": "e2726ace557602b37ffbf8ebc5acd90e61fe75cd6b357bc2c093fe9b00923790"
   },
-  "eval_command": "f2g-pose eval --checkpoint weights/f2g-pose.pt --data-root models/F2G-Pose/examples/rope/raw/ROPE --object-meta models/F2G-Pose/examples/rope/raw/Meta/real_obj_meta.json --split rope --protocol full --manifest pose_inputs/artifacts/rope_subset_bundled/sample_manifest.jsonl --batch-size 1 --workers 0 --metric-workers 1 --output <new dir>"
+  "eval_command": "f2g-pose eval --checkpoint weights/f2g-pose.pt --data-root models/F2G-Pose/examples/rope/raw/ROPE --object-meta models/F2G-Pose/examples/rope/raw/Meta/real_obj_meta.json --split rope --protocol full --manifest pose_inputs/artifacts/rope/subset_bundled/sample_manifest.jsonl --batch-size 1 --workers 0 --metric-workers 1 --output <new dir>"
 }

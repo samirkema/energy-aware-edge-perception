@@ -1,0 +1,151 @@
+{
+  "schema": "agibot-f2g-inputs/1",
+  "root": "data/agibot/task_69701/01",
+  "episode": 0,
+  "robot_type": "g2a",
+  "codebase_version": "v2.1",
+  "files": {
+    "videos/chunk-000/observation.images.top_head/episode_000000.mp4": {
+      "bytes": 6418490,
+      "sha256": "5811743f8731a382661094d443358b2d3de9cc30c30c0518087091a6fd3d6d3d"
+    },
+    "videos/chunk-000/observation.images.head_depth/episode_000000.mp4": {
+      "bytes": 184001771,
+      "sha256": "833f95e1f4e64a8b1ffd6ec1784398df8660909ad75f9a2f592d6d43e0be5d4d"
+    },
+    "meta/info.json": {
+      "bytes": 10821685,
+      "sha256": "d87bccfef77e8c3e102c4adb931d43471c7cd5006f663c2f0cfb52ccf35dde94"
+    },
+    "meta/episodes.jsonl": {
+      "bytes": 14826,
+      "sha256": "59e76a2a174948f06292663d7900ff520f5111b85f3a1a8ce7b33066ebb9f286"
+    }
+  },
+  "rgb": {
+    "codec": "av01",
+    "width": 640,
+    "height": 400,
+    "frames": 1525,
+    "info_video": {
+      "video.is_depth_map": false,
+      "video.fps": 30.0,
+      "video.codec": "libdav1d",
+      "video.pix_fmt": "yuv420p",
+      "has_audio": false
+    }
+  },
+  "depth": {
+    "codec": "mp4v",
+    "width": 640,
+    "height": 400,
+    "frames": 1525,
+    "info_video": {
+      "video.is_depth_map": true,
+      "video.fps": 30.0,
+      "video.codec": "png",
+      "video.pix_fmt": "gray16be",
+      "has_audio": false
+    },
+    "sample_format": "one 16-bit grayscale PNG per MP4 sample",
+    "unit": "millimetre (inferred: table at ~0.76 m, see README)",
+    "invalid_values": [
+      0,
+      65535
+    ],
+    "zero_fraction": 0.15240662802419355,
+    "saturated_65535_fraction": 0.00013898689516129032,
+    "valid_mm_percentiles": {
+      "1": 397.0,
+      "5": 490.0,
+      "50": 745.0,
+      "95": 1180.0,
+      "99": 1444.0
+    },
+    "sampled_every_n_frames": 50
+  },
+  "timestamps": {
+    "fps_info": 30,
+    "rgb_first_last_s": [
+      0.0,
+      50.8
+    ],
+    "max_abs_rgb_minus_depth_s": 0.0,
+    "rgb_dt_s": [
+      0.03333333333333144,
+      0.033333333333338544
+    ],
+    "note": "container presentation times only; capture-time sync is not published"
+  },
+  "intrinsics": {
+    "rgb": {
+      "Fx": 303.41705322265625,
+      "Fy": 303.5766296386719,
+      "Cx": 322.8755798339844,
+      "Cy": 203.86119079589844,
+      "k1": -0.027967318892478943,
+      "k2": 0.035339321941137314,
+      "p1": -0.00033289979910477996,
+      "p2": -0.0001312229287577793,
+      "k3": -0.013231145218014717,
+      "SN": "CPBHA530009P"
+    },
+    "depth": {
+      "Fx": 318.3092041015625,
+      "Fy": 318.3092041015625,
+      "Cx": 324.25,
+      "Cy": 202.75,
+      "k1": 0.0,
+      "k2": 0.0,
+      "p1": 0.0,
+      "p2": 0.0,
+      "k3": 0.0,
+      "SN": "CPBHA530009P"
+    },
+    "same_serial": true
+  },
+  "registration": {
+    "model": "depth camera = RGB camera shifted by baseline along x; no rotation",
+    "extrinsics_published": false,
+    "fitted_baseline_m": -0.035,
+    "edge_distance_px": {
+      "unregistered_b0": 2.4021435737609864,
+      "fitted": 1.4579472303390504
+    },
+    "fit_frames": [
+      0,
+      300,
+      600,
+      900,
+      1200
+    ],
+    "scores": {
+      "-0.06": 2.1900151014328,
+      "-0.055": 1.897090697288513,
+      "-0.05": 1.6824907779693603,
+      "-0.045": 1.5061630010604858,
+      "-0.04": 1.5893580675125123,
+      "-0.035": 1.4579472303390504,
+      "-0.03": 1.4617693424224854,
+      "-0.025": 1.534821057319641,
+      "-0.02": 1.6244465827941894,
+      "-0.015": 1.5907655954360962,
+      "-0.01": 2.0821957111358644,
+      "-0.005": 2.233485388755798,
+      "-0.0": 2.4021435737609864,
+      "0.005": 2.8429770946502684,
+      "0.01": 3.3353190422058105,
+      "0.015": 4.133430480957031,
+      "0.02": 4.788504409790039,
+      "0.025": 5.2140679359436035,
+      "0.03": 5.627152442932129,
+      "0.035": 5.802929782867432,
+      "0.04": 5.845175266265869,
+      "0.045": 5.932635116577148,
+      "0.05": 5.982429695129395,
+      "0.055": 6.205161285400391,
+      "0.06": 6.242853164672852
+    }
+  },
+  "issues": []
+}

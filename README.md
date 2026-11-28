@@ -1,21 +1,40 @@
 # Energy-Aware Parallel Inference for Real-Time Edge Perception
 
 Parallel Programming project (NTU CSIE). The goal is to optimize lightweight detectors (YOLO26n, YOLO11n...) with TensorRT FP16/INT8, a multi-stream CUDA pipeline and an adaptive controller, then measure the **accuracy / latency / energy** trade-off.
-The full proposal is in `Research_Project_Proposal.docx`.
+The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Project_Proposal.docx). The dataset choices are in [docs/DATASETS.md](docs/DATASETS.md).
 
-## Contents
+## Repository layout
 
-| Folder | Contents |
+```text
+.
+├── README.md                  this file
+├── docs/                      proposal and dataset choices (DATASETS.md)
+├── evaluation/                measurement harness: mAP, latency, FPS, energy, report
+│   ├── run.py                 single entry point (info, accuracy, perf, stream, pose-*, report)
+│   └── bench/                 datasets, detectors, pipelines, timing, energy, F2G-Pose runner
+├── pose_inputs/               CPU-only F2G-Pose input preparation (ROPE subsets, AgiBot RGB-D stream)
+│   ├── rope_tools.py          ROPE -> F2G inputs, eval subsets, checks against an F2G run
+│   ├── fetch_rope_scenes.py   download chosen ROPE scenes
+│   ├── agibot_tools.py        AgiBot audit, depth registration, F2G sample, frame stream
+│   ├── mp4_samples.py         raw MP4 sample reader (16-bit depth OpenCV cannot decode)
+│   ├── artifacts/{rope,agibot}/  generated manifests, samples, audit
+│   ├── reference/             files copied from the Colab F2G run, used for comparisons
+│   └── tests/
+├── scripts/                   data download, video rebuild, F2G-Pose install
+├── notebooks/                 Google Colab notebook for F2G-Pose
+├── models/weights/            YOLO26n / YOLO11n COCO weights
+│                              (models/F2G-Pose and models/ultralytics are local clones, ignored by Git)
+├── results/                   CSV, report.md, figures (written by evaluation/run.py)
+│   └── colab-tesla-t4/        F2G-Pose results from Colab
+└── data/                      datasets, ignored by Git (see scripts/download_data.sh)
+```
+
+| Part | Where to start |
 |---|---|
-| `evaluation/` | Evaluation workflow: mAP, latency, FPS, energy, statistics, plots. See [evaluation/README.md](evaluation/README.md) |
-| `models/weights/` | Official YOLO26n and YOLO11n weights pre-trained on COCO |
-| `models/F2G-Pose/` | F2G-Pose clone (6D pose from RGB-D, separate repository, ignored by Git); evaluated with `pose-accuracy` / `pose-perf` |
-| `scripts/download_data.sh` | Downloads COCO val2017, VisDrone2019-VID val and MOT17 into `data/` |
-| `scripts/make_videos.py` | Rebuilds the VisDrone-VID and MOT17 sequences as `.mp4` videos in `data/videos/`, to run and watch a detector live |
-| `notebooks/colab_f2g_pose.ipynb` | Google Colab notebook for F2G-Pose: install, accuracy on ROPE, speed per stage, optimizations, report (YOLO is evaluated on the NVIDIA laptop) |
-| `scripts/install_f2g.sh` | Installs F2G-Pose (official guide) on Linux + NVIDIA: environment, CUDA extensions, RADIO, weights, checks |
-| `DATASETS.md` | Dataset choices and the role of each one |
-| `results/` | Results (CSV, `report.md`, figures) |
+| Detection (YOLO, TensorRT, pipelines, energy) | [evaluation/README.md](evaluation/README.md) |
+| 6D pose: running and measuring F2G-Pose | [evaluation/README.md](evaluation/README.md) (`pose-accuracy`, `pose-perf`), [notebooks/colab_f2g_pose.ipynb](notebooks/colab_f2g_pose.ipynb), [scripts/install_f2g.sh](scripts/install_f2g.sh) |
+| 6D pose: preparing and checking inputs (CPU) | [pose_inputs/README.md](pose_inputs/README.md) |
+| Results | [results/report.md](results/report.md), [results/colab-tesla-t4/](results/colab-tesla-t4/README.md) |
 
 ## Quick start
 
@@ -28,6 +47,13 @@ python3 evaluation/run.py perf     --weights models/weights/yolo26n.pt --dataset
 python3 evaluation/run.py stream   --weights models/weights/yolo26n.pt --dataset visdrone --pipeline threaded --fps 30 0
 python3 evaluation/run.py report   --baseline yolo26n-pytorch-fp32-640
 bash scripts/install_f2g.sh              # F2G-Pose, Linux + NVIDIA only (RTX laptop or Colab)
+```
+
+F2G-Pose inputs (CPU only, no GPU needed):
+
+```bash
+pip3 install -r pose_inputs/requirements.txt
+python3 -m pytest pose_inputs/tests -q    # 21 tests on bundled and synthetic data
 ```
 
 ## Videos for live tests

@@ -1,0 +1,19 @@
+{
+  "sample": {
+    "dataset": "AgiBotWorld2026",
+    "root": "data/agibot/task_69701/01",
+    "episode": 0,
+    "frame": 1091,
+    "target": "toolbox lid"
+  },
+  "depth_scale": 1.0,
+  "depth_unit": "meters",
+  "channel_order": "RGB",
+  "mask_values": [
+    0,
+    255
+  ],
+  "alignment": "depth reprojected into the undistorted RGB camera with a fitted x baseline of -0.035 m (no published extrinsics)",
+  "mask_source": "AUTOMATIC DEMO MASK, not ground truth: VLM bbox + pixels above the fitted supporting plane",
+  "ground_truth_pose": null
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "agibot-f2g-inputs/1",
+  "checks": {
+    "frame": 1091,
+    "t_rgb_s": 36.36666666666667,
+    "t_depth_s": 36.36666666666667,
+    "mask_pixels": 7810,
+    "mask_valid_depth_fraction": 0.9851472471190781,
+    "object_median_depth_m": 0.7049999833106995,
+    "depth_valid_fraction": 0.756515625,
+    "edge_distance_px": 1.3898240327835083,
+    "edge_distance_unregistered_px": 3.6933162212371826
+  },
+  "box_xyxy_px": [
+    288.0,
+    251.6,
+    383.8626454797236,
+    353.2
+  ],
+  "box": {
+    "target": "toolbox lid",
+    "instruction": "Right arm presses the toolbox lid",
+    "vlm_model": "qwen3.7-plus",
+    "camera_key": "observation.images.top_head"
+  },
+  "plane": {
+    "plane_inliers": 10598,
+    "plane_normal": [
+      -0.03130771589339379,
+      -0.4748586815433098,
+      -0.879505008222516
+    ],
+    "plane_d_m": 0.7892336259801793
+  },
+  "K_rgb": [
+    [
+      303.41705322265625,
+      0.0,
+      322.8755798339844
+    ],
+    [
+      0.0,
+      303.5766296386719,
+      203.86119079589844
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist_rgb_removed": [
+    -0.027967318892478943,
+    0.035339321941137314,
+    -0.00033289979910477996,
+    -0.0001312229287577793,
+    -0.013231145218014717
+  ],
+  "K_depth": [
+    [
+      318.3092041015625,
+      0.0,
+      324.25
+    ],
+    [
+      0.0,
+      318.3092041015625,
+      202.75
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "baseline_m": -0.035,
+  "source": {
+    "videos/chunk-000/observation.images.top_head/episode_000000.mp4": "5811743f8731a382661094d443358b2d3de9cc30c30c0518087091a6fd3d6d3d",
+    "videos/chunk-000/observation.images.head_depth/episode_000000.mp4": "833f95e1f4e64a8b1ffd6ec1784398df8660909ad75f9a2f592d6d43e0be5d4d"
+  }
+}

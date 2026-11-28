@@ -32,3 +32,6 @@ venv/
 # Office temporary files
 ~$*
 coco-dataset.xpynb
+
+# Test caches
+.pytest_cache/

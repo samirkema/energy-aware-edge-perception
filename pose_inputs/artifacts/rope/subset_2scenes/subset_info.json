@@ -174,5 +174,5 @@
     "000241/000900_mask.exr": "be6918e8ed2ec4c2d134d08002e497302e175a4968d878f8b33adf6cb526db72",
     "000241/000900_meta.json": "9e81df53907547ebf637e2b1112612a7074d888a207bb2ab6b052717969001be"
   },
-  "eval_command": "f2g-pose eval --checkpoint weights/f2g-pose.pt --data-root data/rope/ROPE --object-meta models/F2G-Pose/examples/rope/raw/Meta/real_obj_meta.json --split rope --protocol full --manifest pose_inputs/artifacts/rope_subset_2scenes/sample_manifest.jsonl --batch-size 1 --workers 0 --metric-workers 1 --output <new dir>"
+  "eval_command": "f2g-pose eval --checkpoint weights/f2g-pose.pt --data-root data/rope/ROPE --object-meta models/F2G-Pose/examples/rope/raw/Meta/real_obj_meta.json --split rope --protocol full --manifest pose_inputs/artifacts/rope/subset_2scenes/sample_manifest.jsonl --batch-size 1 --workers 0 --metric-workers 1 --output <new dir>"
 }
