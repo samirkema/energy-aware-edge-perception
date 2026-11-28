@@ -8,7 +8,7 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 ```text
 .
 ├── README.md                  this file
-├── docs/                      proposal and dataset choices (DATASETS.md)
+├── docs/                      proposal, dataset choices (DATASETS.md), prior art (PRIOR_ART.md)
 ├── evaluation/                measurement harness: mAP, latency, FPS, energy, report
 │   ├── run.py                 single entry point (info, accuracy, perf, stream, pose-*, report)
 │   └── bench/                 datasets, detectors, pipelines, timing, energy, F2G-Pose runner
@@ -20,12 +20,17 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 │   ├── artifacts/{rope,agibot}/  generated manifests, samples, audit
 │   ├── reference/             files copied from the Colab F2G run, used for comparisons
 │   └── tests/
+├── tools/                     result analysis: validation, deduplication, statistics over runs
+│   └── analyze_runs.py
+├── scheduling/                baseline schedulers (FIFO, EDF, fixed batching) + trace replay
 ├── scripts/                   data download, video rebuild, F2G-Pose install
 ├── notebooks/                 Google Colab notebook for F2G-Pose
 ├── models/weights/            YOLO26n / YOLO11n COCO weights
 │                              (models/F2G-Pose and models/ultralytics are local clones, ignored by Git)
 ├── results/                   CSV, report.md, figures (written by evaluation/run.py)
-│   └── colab-tesla-t4/        F2G-Pose results from Colab
+│   ├── colab-tesla-t4/        F2G-Pose results from Colab
+│   ├── analysis/              summary.csv, figures (tools/analyze_runs.py)
+│   └── scheduling/            replay curves (scheduling/replay.py)
 └── data/                      datasets, ignored by Git (see scripts/download_data.sh)
 ```
 
@@ -34,7 +39,9 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 | Detection (YOLO, TensorRT, pipelines, energy) | [evaluation/README.md](evaluation/README.md) |
 | 6D pose: running and measuring F2G-Pose | [evaluation/README.md](evaluation/README.md) (`pose-accuracy`, `pose-perf`), [notebooks/colab_f2g_pose.ipynb](notebooks/colab_f2g_pose.ipynb), [scripts/install_f2g.sh](scripts/install_f2g.sh) |
 | 6D pose: preparing and checking inputs (CPU) | [pose_inputs/README.md](pose_inputs/README.md) |
-| Results | [results/report.md](results/report.md), [results/colab-tesla-t4/](results/colab-tesla-t4/README.md) |
+| Analysis of runs (statistics, deduplication) | [tools/README.md](tools/README.md) |
+| Scheduling baselines and replay | [scheduling/README.md](scheduling/README.md), [docs/PRIOR_ART.md](docs/PRIOR_ART.md) |
+| Results | [results/report.md](results/report.md), [results/colab-tesla-t4/](results/colab-tesla-t4/README.md), [results/analysis/](results/analysis/summary.csv), [results/scheduling/](results/scheduling/) |
 
 ## Quick start
 
@@ -54,6 +61,16 @@ F2G-Pose inputs (CPU only, no GPU needed):
 ```bash
 pip3 install -r pose_inputs/requirements.txt
 python3 -m pytest pose_inputs/tests -q    # 21 tests on bundled and synthetic data
+```
+
+Analysis and scheduling (CPU only):
+
+```bash
+python3 -m pytest tools/tests scheduling/tests -q
+python3 tools/analyze_runs.py results/perf_summary.csv results/colab-tesla-t4/*/pose_perf_summary.csv \
+  --per-frame-root results --out results/analysis
+python3 -m scheduling.replay --trace-dir results/perf/yolo26n-pytorch-fp32-640/visdrone \
+  --rates 20 40 60 80 --slo-ms 50 --out results/scheduling/measured_yolo26n_mac
 ```
 
 ## Videos for live tests

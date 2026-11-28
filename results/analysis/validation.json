@@ -1,0 +1,871 @@
+{
+  "inputs": [
+    "results/perf_summary.csv",
+    "results/stream_summary.csv",
+    "results/accuracy_summary.csv",
+    "results/colab-tesla-t4/all-sessions/pose_accuracy_summary.csv",
+    "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+    "results/colab-tesla-t4/session-2026-11-27/pose_accuracy_summary.csv",
+    "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv",
+    "results/colab-tesla-t4/session-2026-11-28/pose_accuracy_summary.csv",
+    "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+  ],
+  "rows_in": {
+    "perf": 12,
+    "stream": 72,
+    "accuracy": 7,
+    "pose_perf": 114
+  },
+  "runs_after_dedup": {
+    "perf": 12,
+    "stream": 72,
+    "accuracy": 5,
+    "pose_perf": 57
+  },
+  "duplicates_merged": {
+    "perf": [],
+    "stream": [],
+    "accuracy": [
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:29:24",
+          "tag": "f2g-pose-pytorch-bf16"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_accuracy_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_accuracy_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:42:21",
+          "tag": "f2g-pose-pytorch-bf16"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_accuracy_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_accuracy_summary.csv"
+        ]
+      }
+    ],
+    "pose_perf": [
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:31:11",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "1"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:32:36",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "2"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:34:03",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "3"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:35:31",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "4"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:36:59",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "5"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:38:28",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "6"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:39:56",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "7"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:41:25",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "8"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:42:54",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "9"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:44:23",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "10"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:45:51",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "1"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:47:19",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "2"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:48:47",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "3"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:50:15",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "4"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:51:42",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "5"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:53:09",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "6"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:54:36",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "7"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:56:03",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "8"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:57:30",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "9"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T18:58:58",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "10"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:01:18",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "1"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:02:40",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "2"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:04:02",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "3"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:05:24",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "4"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:06:46",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "5"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:08:08",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "6"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:09:30",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "7"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:10:52",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "8"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:12:13",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "9"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:13:35",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "10"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:14:57",
+          "tag": "f2g-pose-pytorch-fp32-poseonly-gpuprep",
+          "split": "rope",
+          "run": "1"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:16:18",
+          "tag": "f2g-pose-pytorch-fp32-poseonly-gpuprep",
+          "split": "rope",
+          "run": "2"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:17:39",
+          "tag": "f2g-pose-pytorch-fp32-poseonly-gpuprep",
+          "split": "rope",
+          "run": "3"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:19:01",
+          "tag": "f2g-pose-pytorch-fp32-poseonly-gpuprep",
+          "split": "rope",
+          "run": "4"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:20:23",
+          "tag": "f2g-pose-pytorch-fp32-poseonly-gpuprep",
+          "split": "rope",
+          "run": "5"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-27T19:21:44",
+          "tag": "f2g-pose-pytorch-fp32-poseonly-gpuprep",
+          "split": "rope",
+          "run": "6"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-27/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:44:14",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "1"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:45:49",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "2"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:47:23",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "3"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:48:57",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "4"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:50:30",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "5"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:52:04",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "6"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:53:38",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "7"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:55:12",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "8"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:56:46",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "9"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:58:20",
+          "tag": "f2g-pose-pytorch-fp32",
+          "split": "rope",
+          "run": "10"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T14:59:55",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "1"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:01:28",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "2"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:03:01",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "3"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:04:34",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "4"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:06:08",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "5"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:07:43",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "6"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:09:17",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "7"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:10:53",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "8"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:12:27",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "9"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:14:03",
+          "tag": "f2g-pose-pytorch-fp32-poseonly",
+          "split": "rope",
+          "run": "10"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      },
+      {
+        "run": {
+          "timestamp": "2026-11-28T15:16:37",
+          "tag": "f2g-pose-pytorch-fp32-gpuprep",
+          "split": "rope",
+          "run": "1"
+        },
+        "copies": 2,
+        "sources": [
+          "results/colab-tesla-t4/all-sessions/pose_perf_summary.csv",
+          "results/colab-tesla-t4/session-2026-11-28/pose_perf_summary.csv"
+        ]
+      }
+    ]
+  },
+  "arithmetic_checks": "passed",
+  "per_frame_reconciliation": [
+    {
+      "file": "results/perf/yolo11n-pytorch-fp32-640/visdrone/run_01.csv",
+      "run": 1,
+      "timestamp": "2026-11-21T19:19:21",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo11n-pytorch-fp32-640/visdrone/run_02.csv",
+      "run": 2,
+      "timestamp": "2026-11-21T19:19:39",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo11n-pytorch-fp32-640/visdrone/run_03.csv",
+      "run": 3,
+      "timestamp": "2026-11-21T19:19:57",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo11n-pytorch-fp32-640/visdrone/run_04.csv",
+      "run": 4,
+      "timestamp": "2026-11-21T19:20:15",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo11n-pytorch-fp32-640/visdrone/run_05.csv",
+      "run": 5,
+      "timestamp": "2026-11-21T19:20:34",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo11n-pytorch-fp32-640/visdrone/run_06.csv",
+      "run": 6,
+      "timestamp": "2026-11-21T19:20:52",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo26n-pytorch-fp32-640/visdrone/run_01.csv",
+      "run": 1,
+      "timestamp": "2026-11-21T19:06:09",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo26n-pytorch-fp32-640/visdrone/run_02.csv",
+      "run": 2,
+      "timestamp": "2026-11-21T19:06:28",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo26n-pytorch-fp32-640/visdrone/run_03.csv",
+      "run": 3,
+      "timestamp": "2026-11-21T19:06:45",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo26n-pytorch-fp32-640/visdrone/run_04.csv",
+      "run": 4,
+      "timestamp": "2026-11-21T19:07:03",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo26n-pytorch-fp32-640/visdrone/run_05.csv",
+      "run": 5,
+      "timestamp": "2026-11-21T19:07:22",
+      "status": "reconciled"
+    },
+    {
+      "file": "results/perf/yolo26n-pytorch-fp32-640/visdrone/run_06.csv",
+      "run": 6,
+      "timestamp": "2026-11-21T19:07:39",
+      "status": "reconciled"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "scheduling-replay/1",
+  "cost_source": "SYNTHETIC batch costs {1: 13.0, 2: 17.0, 3: 21.0, 4: 25.0}",
+  "cost_measured": false,
+  "args": {
+    "trace_dir": null,
+    "synthetic_batch_costs": "1:13,2:17,3:21,4:25",
+    "rates": [
+      20.0,
+      40.0,
+      60.0,
+      80.0,
+      100.0,
+      120.0,
+      140.0
+    ],
+    "slo_ms": 50.0,
+    "window_ms": 10000.0,
+    "queue_capacity": 32,
+    "batch": 4,
+    "batch_wait_ms": 10.0,
+    "pre_ms": null,
+    "pre_workers": 1,
+    "arrival": "poisson",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "out": "results/scheduling/synthetic_batching"
+  },
+  "pre_ms": 0.0,
+  "clock": "simulated, ms from run start",
+  "simplifications": [
+    "single accelerator, batches never overlap",
+    "pre-processing is a fixed cost on pre_workers CPU workers",
+    "trace service times are replayed in order and include no host-device transfer beyond what infer_ms measured",
+    "no real CUDA concurrency, memory or energy is modelled"
+  ]
+}

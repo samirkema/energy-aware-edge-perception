@@ -1,0 +1,39 @@
+{
+  "schema": "scheduling-replay/1",
+  "cost_source": "measured per-frame infer+post from results/perf/yolo26n-pytorch-fp32-640/visdrone (2700 frames)",
+  "cost_measured": true,
+  "args": {
+    "trace_dir": "results/perf/yolo26n-pytorch-fp32-640/visdrone",
+    "synthetic_batch_costs": null,
+    "rates": [
+      20.0,
+      40.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0
+    ],
+    "slo_ms": 50.0,
+    "window_ms": 10000.0,
+    "queue_capacity": 32,
+    "batch": 4,
+    "batch_wait_ms": 10,
+    "pre_ms": null,
+    "pre_workers": 1,
+    "arrival": "poisson",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "out": "results/scheduling/measured_yolo26n_mac"
+  },
+  "pre_ms": 1.075436999599333,
+  "clock": "simulated, ms from run start",
+  "simplifications": [
+    "single accelerator, batches never overlap",
+    "pre-processing is a fixed cost on pre_workers CPU workers",
+    "trace service times are replayed in order and include no host-device transfer beyond what infer_ms measured",
+    "no real CUDA concurrency, memory or energy is modelled"
+  ]
+}

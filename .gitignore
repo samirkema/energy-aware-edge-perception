@@ -14,6 +14,7 @@ models/F2G-Pose/
 results/accuracy/
 results/perf/*/*/run_*.csv
 results/stream/*/*/*/run_*.csv
+results/scheduling/*/requests.csv
 
 # Model exports (machine-specific)
 *.engine
