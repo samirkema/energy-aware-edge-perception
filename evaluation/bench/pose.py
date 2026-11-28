@@ -91,8 +91,20 @@ def resolve_data(split: str, data_root, object_meta, manifest) -> tuple[Path, Pa
     return Path(data_root), Path(object_meta) if object_meta else None, Path(manifest) if manifest else None
 
 
-def make_tag(precision: str, pose_only: bool = False, tag: str | None = None, prep: str = "cpu") -> str:
-    return tag or f"f2g-pose-pytorch-{precision}{'-poseonly' if pose_only else ''}{'-gpuprep' if prep == 'gpu' else ''}"
+def make_tag(precision: str, pose_only: bool = False, tag: str | None = None, prep: str = "cpu", radio: str = "pytorch") -> str:
+    return tag or (f"f2g-pose-pytorch-{precision}{'-poseonly' if pose_only else ''}{'-gpuprep' if prep == 'gpu' else ''}"
+                   f"{'-radiotrt' if radio == 'tensorrt' else ''}")
+
+
+def use_radio_tensorrt(est, samples=(), max_batch: int = 1) -> dict:
+    """Swap RADIO for a TensorRT FP16 engine (bench/pose_trt.py), checked against PyTorch on up to 8 samples."""
+    from f2g_pose.preprocess import prepare
+
+    from .pose_trt import enable
+
+    size = est.config.get("image_size", 336)
+    observations = [prepare(rgb, depth, K, mask, 1.0, seed=seed, image_size=size) for rgb, depth, K, mask, seed in list(samples)[:8]]
+    return enable(est, max_batch=max_batch, check_observations=observations)
 
 
 def disable_tf32() -> None:
@@ -133,6 +145,7 @@ def evaluate(
     radio_checkpoint=None,
     device: str = "cuda:0",
     seed: int = 0,
+    radio_backend: str = "pytorch",
     out_dir: Path = RESULTS_DIR,
 ) -> dict:
     import torch
@@ -155,7 +168,26 @@ def evaluate(
         split=split, protocol=protocol, metric_workers=metric_workers,
         manifest=str(manifest) if manifest else None, metadata_exclusions=None, shard_count=1, shard_index=0,
     )
-    f2g_evaluate(args)
+    if radio_backend == "tensorrt":
+        # F2G-Pose's evaluator builds its own PoseEstimator: hand it one whose RADIO is the TensorRT engine
+        import f2g_pose.estimator as f2g_estimator
+
+        from .pose_trt import enable
+
+        original = f2g_estimator.PoseEstimator
+
+        class _RadioTRT(original):
+            def __init__(self, *a, **k):
+                super().__init__(*a, **k)
+                enable(self, max_batch=max(1, min(batch_size, 32)))
+
+        f2g_estimator.PoseEstimator = _RadioTRT
+        try:
+            f2g_evaluate(args)
+        finally:
+            f2g_estimator.PoseEstimator = original
+    else:
+        f2g_evaluate(args)
 
     m = json.loads((run_dir / "metrics.json").read_text())
     c = m["class_means"]
@@ -166,6 +198,7 @@ def evaluate(
         "split": split,
         "protocol": protocol,
         "precision": precision,
+        "radio_backend": radio_backend,
         "is_full_test": m["is_full_test"],
         "samples": m["sample_count"],
         "classes": m["occurred_classes"],
@@ -390,6 +423,7 @@ def run_perf(
         "precision": precision,
         "mode": "pose-only" if pose_only else "pose+shape",
         "preprocessing": prep,
+        "radio_backend": "tensorrt-fp16" if getattr(est, "_radio_trt", None) else "pytorch",
         "checkpoint": str(getattr(est, "checkpoint", "")),
         "image_size": est.config.get("image_size", 336),
     }
@@ -432,6 +466,7 @@ def run_perf(
             "samples": len(samples),
             "mode": info["mode"],
             "preprocessing": prep,
+            "radio_backend": info["radio_backend"],
             "precision": precision,
             "power_mode": power_mode,
             "run": r,

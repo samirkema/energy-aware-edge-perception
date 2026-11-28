@@ -17,6 +17,7 @@
 #          first complete CUDA 12.x compiler + headers from NVIDIA's apt repository (needs root; on
 #          Ubuntu 24.04 that is 12.6, as 12.4 is not published there). Set by the Colab notebook.
 #          (NVIDIA's nvidia-cuda-nvcc-cu12 12.4 PyPI wheel cannot be used: it only ships ptxas.)
+#          F2G_TENSORRT=1: also install TensorRT 10 (≈ 1.5 GB) for --radio-backend tensorrt.
 set -euo pipefail
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -168,6 +169,14 @@ if [[ -f weights/f2g-pose.pt ]]; then
 else
   echo "downloading f2g-pose.pt (366 MB)..."
   "$PY" scripts/download_weights.py --url "$F2G_URL" --sha256 "$F2G_SHA" --output weights/f2g-pose.pt
+fi
+
+# --------------------------------------------------------------------------- 4b. TensorRT (optional)
+if [[ ${F2G_TENSORRT:-0} == 1 ]]; then
+  step "4b. TensorRT (for --radio-backend tensorrt)"
+  # TensorRT 10.3 matches the PyTorch 2.4 / CUDA 12.4 generation; any 10.x for CUDA 12 also works
+  "$PY" -m pip install -q "tensorrt-cu12>=10.3,<10.4" onnx || "$PY" -m pip install -q "tensorrt-cu12>=10,<11" onnx
+  "$PY" -c "import tensorrt, onnx; print('TensorRT', tensorrt.__version__, '| onnx', onnx.__version__)"
 fi
 
 # Environment for later shells: source models/F2G-Pose/f2g_env.sh

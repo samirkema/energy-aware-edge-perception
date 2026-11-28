@@ -144,14 +144,14 @@ def cmd_pose_accuracy(args):
     _pose_env()
     from bench import pose
 
-    tag = pose.make_tag(args.precision, tag=args.tag)
+    tag = pose.make_tag(args.precision, tag=args.tag, radio=args.radio_backend)
     print(f"[pose-accuracy] {tag} on {args.split} ({args.protocol} protocol)")
     r = pose.evaluate(
         args.checkpoint, tag, split=args.split, protocol=args.protocol, data_root=args.data_root,
         object_meta=args.object_meta, manifest=args.manifest, precision=args.precision,
         batch_size=args.batch_size, limit=args.limit, workers=args.workers, metric_workers=args.metric_workers,
         radio_repository=args.radio_repository, radio_checkpoint=args.radio_checkpoint,
-        device=args.device, seed=args.seed, out_dir=args.out,
+        device=args.device, seed=args.seed, radio_backend=args.radio_backend, out_dir=args.out,
     )
     print(
         f"[pose-accuracy] {r['samples']} objects: AUC25 {r['AUC25']:.2f}  AUC50 {r['AUC50']:.2f}  AUC75 {r['AUC75']:.2f}  "
@@ -166,13 +166,15 @@ def cmd_pose_perf(args):
     data_root, _, manifest = pose.resolve_data(args.split, args.data_root, None, args.manifest)
     samples = pose.preload_samples(args.split, data_root, manifest, args.preload, args.seed)
     est = pose.load_estimator(args.checkpoint, args.radio_repository, args.radio_checkpoint, args.device, args.seed)
+    if args.radio_backend == "tensorrt":
+        pose.use_radio_tensorrt(est, samples)
     if args.prep == "gpu":
         from bench.pose_prep import check_equivalence
 
         c = check_equivalence(samples, est.device, image_size=est.config.get("image_size", 336))
         print(f"[pose-perf] GPU pre-processing vs original: {c['same_points_selected']}/{c['cases']} identical point selections, max diff {c['max_abs_diff_m']:.2e} m")
     for pose_only in ([False, True] if args.both_modes else [args.pose_only]):
-        tag = pose.make_tag(args.precision, pose_only, args.tag, args.prep)
+        tag = pose.make_tag(args.precision, pose_only, args.tag, args.prep, args.radio_backend)
         if args.tag and args.both_modes and pose_only:
             tag += "-poseonly"
         print(f"[pose-perf] {tag} on {args.split}")
@@ -195,6 +197,8 @@ def pose_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--tag", help="configuration name (default: f2g-pose-pytorch-<precision>[-poseonly])")
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--radio-backend", choices=("pytorch", "tensorrt"), default="pytorch",
+                   help="RADIO backbone: PyTorch (published setting) or a TensorRT FP16 engine (adds -radiotrt to the tag)")
     p.add_argument("--out", type=Path, default=RESULTS_DIR)
 
 
