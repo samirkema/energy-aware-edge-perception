@@ -131,3 +131,31 @@ def test_verify_detects_modified_file(rope, tmp_path):
     rt.make_sample(root, FRAME, *TEAPOT, tmp_path / 'out')
     (tmp_path / 'out/K.txt').write_text('tampered')
     assert rt.verify(tmp_path / 'out') == ['K.txt']
+
+
+def test_prune_keeps_manifest_frames_and_blocks_resampling(rope, tmp_path):
+    root, meta = rope
+    seq = root / '000157'
+    for name in ('000850_color.png', '000850_meta.json'):  # an extra, unused frame
+        (seq / name).write_bytes(b'x')
+    manifest = tmp_path / 'm.jsonl'
+    manifest.write_text(rt.manifest_text([dict(frame=FRAME, object_id='real-teapot_002', mask_id=1,
+                                               class_label=130, class_name='teapot')]))
+    report = rt.prune(root, manifest)
+    assert report['000157'] == dict(frames_before=2, frames_kept=1, files_deleted=2)
+    assert not (seq / '000850_color.png').exists() and (seq / f'000800_color.png').exists()
+    assert (seq / rt.PRUNED).exists()
+    with pytest.raises(rt.SampleError, match='pruned'):
+        rt.build_subset(root, meta, tmp_path / 's', every=50)
+    info = rt.build_subset(root, meta, tmp_path / 's', every=1)  # rebuilding from kept frames is fine
+    assert info['counts']['objects'] == 4
+
+
+def test_prune_refuses_when_manifest_frame_is_missing(rope, tmp_path):
+    root, _ = rope
+    manifest = tmp_path / 'm.jsonl'
+    manifest.write_text(rt.manifest_text([dict(frame='000157/000999_', object_id='x', mask_id=1,
+                                               class_label=0, class_name='x')]))
+    with pytest.raises(rt.SampleError, match='nothing deleted'):
+        rt.prune(root, manifest)
+    assert (root / f'{FRAME}color.png').exists()

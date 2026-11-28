@@ -25,6 +25,7 @@ from cutoop.data_loader import Dataset
 
 SCHEMA = 'rope-f2g-inputs/1'
 FILES = dict(rgb='color.png', depth='depth.exr', mask='mask.exr', meta='meta.json')
+PRUNED = 'PRUNED.json'  # marker left in a sequence folder by `prune`
 
 
 class SampleError(ValueError):
@@ -231,6 +232,14 @@ def build_subset(root, object_meta, out, every=50, max_frames_per_sequence=None,
         seq_dirs = [p for p in seq_dirs if p.name in set(sequences)]
         if len(seq_dirs) != len(set(sequences)):
             raise SampleError(f'sequence(s) not found under {root}')
+    pruned = [p.name for p in seq_dirs if (p / PRUNED).exists()]
+    if pruned and (every != 1 or max_frames_per_sequence):
+        # Sampling selects by position in the frame list, so on a pruned folder it would
+        # silently pick a different, much smaller set of frames.
+        raise SampleError(
+            f'sequence(s) {", ".join(pruned)} were pruned (see {PRUNED}); frame sampling '
+            'would pick the wrong frames. Re-download them with fetch_rope_scenes.py, '
+            'or use --every 1 to rebuild from the kept frames.')
     records, excluded, gts, sources, flagged = [], [], [], {}, []
     frames_seen = warned = 0
     for seq in seq_dirs:
@@ -295,6 +304,40 @@ def build_subset(root, object_meta, out, every=50, max_frames_per_sequence=None,
     (out / 'subset_info.json').write_text(json.dumps(info, indent=2) + '\n')
     write_sums(out)
     return info
+
+
+def prune(root, manifest, dry_run=False):
+    """Delete the frames of a ROPE root that a manifest does not use.
+
+    Writes <sequence>/PRUNED.json so later `subset` sampling refuses to run there.
+    """
+    root = Path(root)
+    keep = {json.loads(l)['frame'] for l in Path(manifest).read_text().splitlines() if l}
+    seqs = {f.split('/')[0] for f in keep}
+    report = {}
+    for seq in sorted(seqs):
+        d = root / seq
+        if not d.is_dir():
+            raise SampleError(f'sequence {seq} of the manifest is missing under {root}')
+        kept_frames = sorted(f for f in keep if f.startswith(seq + '/'))
+        missing = [f for f in kept_frames if not (root / (f + 'color.png')).is_file()]
+        if missing:
+            raise SampleError(f'manifest frame(s) missing, nothing deleted: {missing[:3]}')
+        drop = [p for p in d.iterdir() if p.is_file() and p.name != PRUNED
+                and f'{seq}/{p.name.split("_")[0]}_' not in keep]
+        total = len({p.name.split('_')[0] for p in d.glob('*_color.png')})
+        report[seq] = dict(frames_before=total, frames_kept=len(kept_frames), files_deleted=len(drop))
+        if dry_run:
+            continue
+        for p in drop:
+            p.unlink()
+        previous = json.loads((d / PRUNED).read_text()) if (d / PRUNED).exists() else {}
+        (d / PRUNED).write_text(json.dumps(dict(
+            schema=SCHEMA, manifest=str(manifest),
+            manifest_sha256=hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
+            frames_before=previous.get('frames_before', total), frames_kept=kept_frames),
+            indent=2) + '\n')
+    return report
 
 
 def compare(manifest, reference, sequences=None):
@@ -391,7 +434,18 @@ def main(argv=None):
     g.add_argument('--parts', required=True, help="the run's parts/ directory")
     g.add_argument('--sequences', nargs='+', required=True)
     g.add_argument('--batch-size', type=int, default=32)
+    pr = sub.add_parser('prune', help='delete frames a manifest does not use, leave PRUNED.json')
+    pr.add_argument('--data-root', required=True)
+    pr.add_argument('--manifest', required=True)
+    pr.add_argument('--dry-run', action='store_true')
     a = ap.parse_args(argv)
+    if a.cmd == 'prune':
+        try:
+            print(json.dumps(prune(a.data_root, a.manifest, a.dry_run), indent=2))
+        except SampleError as exc:
+            print(f'error: {exc}', file=sys.stderr)
+            return 2
+        return 0
     if a.cmd == 'compare-gt':
         result = compare_gt(a.data_root, a.reference, a.parts, a.sequences, a.batch_size)
         print(json.dumps(result, indent=2))

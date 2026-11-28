@@ -82,6 +82,8 @@ def main():
             safe_extract(z, scene_dir)
             sums.append(f'{sha256(z)}  {key}\n')
         n = len(list(scene_dir.glob('*_color.png')))
+        # The scene is complete again, so frame sampling is valid: drop the prune marker.
+        (scene_dir / 'PRUNED.json').unlink(missing_ok=True)
         print(f'{scene}: {n} frames')
     (dl / 'SHA256SUMS').write_text(''.join(sums))
 

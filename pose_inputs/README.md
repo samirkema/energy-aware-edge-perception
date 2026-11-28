@@ -77,7 +77,14 @@ python3 pose_inputs/rope_tools.py compare pose_inputs/artifacts/rope_subset_2sce
   pose_inputs/reference/colab_rope_historical_20261128/candidate_manifest.jsonl
 ```
 
-**Disk space:** after the checks, `data/rope/` keeps only the 37 frames of the subset (148 files, 22 MB), plus `downloads/SHA256SUMS` and `data_links.json`. The zips and the other frames were deleted. `f2g-pose eval --manifest`, `compare` and `compare-gt` still work. **Do not rerun `subset --every 50` on this pruned folder**: it would sample every 50th of the 37 kept frames. Rerun `fetch_rope_scenes.py` first (about 1 GB).
+**Disk space:** after the checks, `data/rope/` keeps only the 37 frames of the subset (148 files, 22 MB), plus `downloads/SHA256SUMS` and `data_links.json`. The zips and the other frames were deleted. `f2g-pose eval --manifest`, `compare` and `compare-gt` still work.
+
+`subset` picks frames by their **position** in each scene's frame list. On a pruned folder, `--every 50` would take every 50th of the kept frames and silently return a much smaller subset. To prevent this:
+- Prune with `rope_tools.py prune --data-root data/rope/ROPE --manifest <manifest>` (add `--dry-run` to preview). It deletes only the frames the manifest does not use, refuses to delete anything if a manifest frame is missing, and writes `<scene>/PRUNED.json`.
+- With that marker present, `subset --every N>1` (or `--max-frames-per-sequence`) **stops with an error**. `--every 1` still works and rebuilds the same manifest from the kept frames.
+- `fetch_rope_scenes.py` removes the marker after re-downloading a full scene.
+
+The current `data/rope/ROPE/000000` and `000241` folders have this marker, with `frames_before` = 872 and 913.
 
 `--every 50` matches F2G's ROPE "historical" protocol. `compare` checks that our manifest equals the Colab manifest restricted to the same scenes.
 
