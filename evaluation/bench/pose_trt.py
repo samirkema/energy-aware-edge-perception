@@ -1,4 +1,4 @@
-"""RADIO v2.5-L (F2G-Pose's frozen backbone) as a TensorRT FP16 engine.
+"""RADIO v2.5-L (F2G-Pose's frozen backbone) as a TensorRT engine (FP16, with FP32 where FP16 breaks).
 
 The stage table of pose-perf (Colab T4, FP32) shows RADIO is 88 of the 165 ms per object
 (53 %). RADIO is frozen and is a plain ViT-L (matmuls, softmax, LayerNorm, GELU), so it can be
@@ -10,17 +10,28 @@ uses the three spatial maps (B, 1024, 21, 21). Pipeline:
 
   1. export: a wrapper returning just those three maps -> ONNX (opset 17, so LayerNorm stays one
      op that TensorRT keeps accurate), batch size dynamic, input 3x336x336;
-  2. build: TensorRT FP16 engine, cached in models/F2G-Pose/weights/trt/, one per GPU model,
+  2. build: TensorRT engine, cached in models/F2G-Pose/weights/trt/, one per mode, GPU model,
      TensorRT version and maximum batch size (an engine only runs where it was built);
-  3. check: TensorRT vs PyTorch features on real objects (cosine similarity, max error);
+  3. check: TensorRT vs PyTorch features on real objects (cosine similarity, max error); the run
+     stops if they differ (min cosine below 0.99 by default);
   4. swap: radio_encoder.forward_intermediates is replaced by the engine (same CUDA stream, no
      copy), and the PyTorch RADIO weights are moved off the GPU.
+
+Precision modes (--radio-trt-mode):
+  mixed  FP16 everywhere except the layers that overflow or lose too much precision in FP16:
+         normalisation (LayerNorm statistics square the activations, and ViT-L activations reach
+         the thousands), softmax, reductions, powers, square roots and divisions, kept in FP32.
+         Default.
+  fp16   everything FP16 (TensorRT's choice per layer). On a Tesla T4 (2026-11-29) this engine
+         was 6.8x faster than PyTorch but dropped F2G-Pose's AUC50 from 29.6 to 18.4: not usable.
+  fp32   no reduced precision: reference for the check, and a fallback.
 
 Requires the tensorrt Python package (scripts/install_f2g.sh with F2G_TENSORRT=1).
 """
 
 from __future__ import annotations
 
+import math
 import time
 from pathlib import Path
 
@@ -32,6 +43,8 @@ TRT_DIR = PROJECT_ROOT / "models" / "F2G-Pose" / "weights" / "trt"
 INDICES = (8, 16, 23)  # RADIO layers F2G-Pose uses (model.py: forward_intermediates(roi_rgb, indices=[8, 16, 23]))
 INPUT = "rgb"
 OUTPUTS = ("layer8", "layer16", "layer23")
+MODES = ("mixed", "fp16", "fp32")
+MIN_COSINE = 0.99   # below this, the engine's features are considered wrong and the run stops
 
 
 def _slug(text: str) -> str:
@@ -81,11 +94,38 @@ def export_onnx(radio, path: Path, image_size: int = 336, device="cuda:0") -> Pa
     return path
 
 
+def _keep_fp32(network, trt) -> dict:
+    """Mixed mode: force the FP16-fragile layers to FP32. Returns the count per layer type."""
+    LT, EW, UN = trt.LayerType, trt.ElementWiseOperation, trt.UnaryOperation
+    fragile_ew = {EW.POW, EW.DIV}
+    fragile_un = {UN.SQRT, UN.EXP, UN.LOG, UN.RECIP}
+    counts = {}
+    for i in range(network.num_layers):
+        layer = network.get_layer(i)
+        t = layer.type
+        keep = t in (LT.NORMALIZATION, LT.SOFTMAX, LT.REDUCE)
+        if t == LT.ELEMENTWISE:
+            layer.__class__ = trt.IElementWiseLayer
+            keep = layer.op in fragile_ew
+        elif t == LT.UNARY:
+            layer.__class__ = trt.IUnaryLayer
+            keep = layer.op in fragile_un
+        if keep:
+            layer.precision = trt.float32
+            for j in range(layer.num_outputs):
+                layer.set_output_type(j, trt.float32)
+            name = str(t).split(".")[-1]
+            counts[name] = counts.get(name, 0) + 1
+    return counts
+
+
 def build_engine(onnx_path: Path, engine_path: Path, image_size: int = 336, max_batch: int = 1,
-                 workspace_gb: float = 4.0, fp16: bool = True) -> Path:
-    """ONNX -> serialized TensorRT engine (FP16). Skipped if the engine exists."""
+                 workspace_gb: float = 4.0, mode: str = "mixed") -> Path:
+    """ONNX -> serialized TensorRT engine in the given precision mode. Skipped if the engine exists."""
     import tensorrt as trt
 
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {MODES}, not {mode!r}")
     if engine_path.exists():
         return engine_path
     logger = trt.Logger(trt.Logger.WARNING)
@@ -97,8 +137,14 @@ def build_engine(onnx_path: Path, engine_path: Path, image_size: int = 336, max_
         raise RuntimeError(f"TensorRT could not parse {onnx_path}:\n{errors}")
     config = builder.create_builder_config()
     config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, int(workspace_gb * (1 << 30)))
-    if fp16:
+    if mode in ("mixed", "fp16"):
         config.set_flag(trt.BuilderFlag.FP16)
+    if mode == "mixed":
+        counts = _keep_fp32(network, trt)
+        config.set_flag(trt.BuilderFlag.OBEY_PRECISION_CONSTRAINTS)
+        print(f"[radio-trt] mixed precision: kept in FP32 {counts or 'nothing (no fragile layer found)'}")
+        if "NORMALIZATION" not in counts and "REDUCE" not in counts:
+            print("[radio-trt] WARNING: no normalisation or reduction layer found: LayerNorm may have been exported differently")
     profile = builder.create_optimization_profile()
     shape = (3, image_size, image_size)
     profile.set_shape(INPUT, (1, *shape), (1, *shape), (max_batch, *shape))  # optimized for batch 1 (streaming)
@@ -151,48 +197,132 @@ class TRTRadio:
         return None, [o.float() for o in outs]
 
 
-def compare(radio_pt, radio_trt: TRTRadio, observations, device) -> dict:
-    """Per-layer cosine similarity and max abs error, TensorRT vs PyTorch, on real objects."""
+def _features(fn, observations, device):
     import torch
 
-    cos, err = {o: [] for o in OUTPUTS}, {o: 0.0 for o in OUTPUTS}
+    out = []
     with torch.inference_mode():
         for obs in observations:
             x = torch.from_numpy(np.ascontiguousarray(obs.rgb)).unsqueeze(0).to(device)
-            _, ref = radio_pt.forward_intermediates(x, indices=list(INDICES))
-            _, got = radio_trt.forward_intermediates(x, indices=list(INDICES))
-            for name, a, b in zip(OUTPUTS, ref, got):
-                a, b = a.float().flatten(), b.float().flatten()
-                cos[name].append(float(torch.nn.functional.cosine_similarity(a, b, dim=0)))
-                err[name] = max(err[name], float((a - b).abs().max()))
-    return {name: {"cosine_min": min(cos[name]), "cosine_mean": float(np.mean(cos[name])), "max_abs_err": err[name]} for name in OUTPUTS}
+            _, feats = fn(x, indices=list(INDICES))
+            out.append([f.float().cpu() for f in feats])
+    return out
 
 
-def enable(est, max_batch: int = 1, check_observations=None, workspace_gb: float = 4.0) -> dict:
-    """Swap the estimator's RADIO for a TensorRT FP16 engine (exported / built / cached as needed)."""
+def _compare_features(ref, got) -> dict:
+    """Per layer: min / mean cosine similarity, max abs error, max abs error relative to the max |reference|."""
+    import torch
+
+    res = {}
+    for k, name in enumerate(OUTPUTS):
+        cos, err, scale, finite = [], 0.0, 0.0, True
+        for r, g in zip(ref, got):
+            a, b = r[k].flatten(), g[k].flatten()
+            finite &= bool(torch.isfinite(b).all())
+            b = torch.nan_to_num(b)
+            cos.append(float(torch.nn.functional.cosine_similarity(a, b, dim=0)))
+            err = max(err, float((a - b).abs().max()))
+            scale = max(scale, float(a.abs().max()))
+        res[name] = {"cosine_min": min(cos), "cosine_mean": float(np.mean(cos)), "max_abs_err": err,
+                     "rel_err": err / scale if scale else math.nan, "ref_max_abs": scale, "finite": finite}
+    return res
+
+
+def compare(radio_pt, radio_trt: TRTRadio, observations, device) -> dict:
+    """Per-layer agreement, TensorRT vs PyTorch, on real objects."""
+    return _compare_features(_features(radio_pt.forward_intermediates, observations, device),
+                             _features(radio_trt.forward_intermediates, observations, device))
+
+
+def worst_cosine(check: dict) -> float:
+    return min(v["cosine_min"] for v in check.values())
+
+
+def _paths(est, mode: str, max_batch: int):
+    import tensorrt as trt
+    import torch
+
+    image_size = est.config.get("image_size", 336)
+    gpu = _slug(torch.cuda.get_device_name(est.device))
+    onnx_path = TRT_DIR / f"radio-v2.5-l_{image_size}.onnx"
+    engine_path = TRT_DIR / f"radio-v2.5-l_{image_size}_{mode}_b{max_batch}_{gpu}_trt{trt.__version__}.engine"
+    return image_size, onnx_path, engine_path
+
+
+def enable(est, max_batch: int = 1, check_observations=None, workspace_gb: float = 4.0, mode: str = "mixed",
+           min_cosine: float = MIN_COSINE) -> dict:
+    """Swap the estimator's RADIO for a TensorRT engine (exported / built / cached as needed).
+
+    With check_observations, the engine's features are compared with PyTorch's first, and a
+    RuntimeError is raised if the worst cosine similarity is below min_cosine (0 disables it)."""
     import tensorrt as trt
     import torch
 
     radio = est.model.base_model.radio_encoder
-    image_size = est.config.get("image_size", 336)
-    gpu = _slug(torch.cuda.get_device_name(est.device))
-    onnx_path = TRT_DIR / f"radio-v2.5-l_{image_size}.onnx"
-    engine_path = TRT_DIR / f"radio-v2.5-l_{image_size}_fp16_b{max_batch}_{gpu}_trt{trt.__version__}.engine"
+    image_size, onnx_path, engine_path = _paths(est, mode, max_batch)
     t0 = time.perf_counter()
     export_onnx(radio, onnx_path, image_size, est.device)
-    build_engine(onnx_path, engine_path, image_size, max_batch, workspace_gb)
+    build_engine(onnx_path, engine_path, image_size, max_batch, workspace_gb, mode)
     runner = TRTRadio(engine_path, est.device)
-    info = {"radio_backend": "tensorrt-fp16", "engine": engine_path.name, "tensorrt": trt.__version__,
+    info = {"radio_backend": f"tensorrt-{mode}", "engine": engine_path.name, "tensorrt": trt.__version__,
             "engine_ready_s": round(time.perf_counter() - t0, 1)}
     if check_observations:
         info["check"] = compare(radio, runner, check_observations, est.device)
-        worst = min(v["cosine_min"] for v in info["check"].values())
-        print(f"[radio-trt] TensorRT vs PyTorch features on {len(check_observations)} objects: min cosine {worst:.5f}, "
-              + ", ".join(f"{k} max err {v['max_abs_err']:.3g}" for k, v in info["check"].items()))
-        if worst < 0.99:
-            print("[radio-trt] WARNING: features differ noticeably from PyTorch; check accuracy with pose-accuracy")
+        worst = worst_cosine(info["check"])
+        print(f"[radio-trt] {mode} engine vs PyTorch features on {len(check_observations)} objects: min cosine {worst:.5f}, "
+              + ", ".join(f"{k} rel. err {v['rel_err']:.2%}" for k, v in info["check"].items()))
+        if min_cosine > 0 and worst < min_cosine:  # 0 (or less) disables the stop; a cosine can be negative
+            raise RuntimeError(
+                f"RADIO TensorRT ({mode}) features differ from PyTorch (min cosine {worst:.4f} < {min_cosine}): "
+                "F2G-Pose's accuracy would drop. Run `pose-radio-check` to compare the modes, or use --radio-trt-mode fp32.")
     radio.forward_intermediates = runner.forward_intermediates  # what F2G-Pose calls
     radio.to("cpu")  # free the PyTorch RADIO weights (~1.2 GB) from the GPU; the engine holds its own copy
     torch.cuda.empty_cache()
     est._radio_trt = runner
+    est._radio_trt_info = info
     return info
+
+
+def diagnose(est, observations, modes=MODES, workspace_gb: float = 4.0) -> list[dict]:
+    """Compare RADIO's features from PyTorch FP16 autocast and from each TensorRT mode with PyTorch FP32.
+
+    Also times each variant (batch 1). Leaves the estimator unchanged."""
+    import torch
+
+    radio = est.model.base_model.radio_encoder
+    device = est.device
+    ref = _features(radio.forward_intermediates, observations, device)
+
+    def timed(fn, n=20):
+        x = torch.from_numpy(np.ascontiguousarray(observations[0].rgb)).unsqueeze(0).to(device)
+        with torch.inference_mode():
+            for _ in range(5):
+                fn(x, indices=list(INDICES))
+            torch.cuda.synchronize(device)
+            t0 = time.perf_counter()
+            for _ in range(n):
+                fn(x, indices=list(INDICES))
+            torch.cuda.synchronize(device)
+        return (time.perf_counter() - t0) / n * 1e3
+
+    rows = [{"variant": "pytorch-fp32", "ms": timed(radio.forward_intermediates), "check": None}]
+
+    def autocast16(x, indices):
+        with torch.autocast("cuda", dtype=torch.float16):
+            return radio.forward_intermediates(x, indices=indices)
+
+    rows.append({"variant": "pytorch-fp16-autocast", "ms": timed(autocast16),
+                 "check": _compare_features(ref, _features(autocast16, observations, device))})
+    for mode in modes:
+        image_size, onnx_path, engine_path = _paths(est, mode, 1)
+        try:
+            export_onnx(radio, onnx_path, image_size, device)
+            build_engine(onnx_path, engine_path, image_size, 1, workspace_gb, mode)
+            runner = TRTRadio(engine_path, device)
+            rows.append({"variant": f"tensorrt-{mode}", "ms": timed(runner.forward_intermediates), "engine": engine_path.name,
+                         "check": _compare_features(ref, _features(runner.forward_intermediates, observations, device))})
+            del runner
+            torch.cuda.empty_cache()
+        except Exception as e:  # report and go on with the other modes
+            rows.append({"variant": f"tensorrt-{mode}", "ms": math.nan, "error": f"{type(e).__name__}: {e}", "check": None})
+    return rows

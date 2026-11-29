@@ -91,20 +91,28 @@ def resolve_data(split: str, data_root, object_meta, manifest) -> tuple[Path, Pa
     return Path(data_root), Path(object_meta) if object_meta else None, Path(manifest) if manifest else None
 
 
-def make_tag(precision: str, pose_only: bool = False, tag: str | None = None, prep: str = "cpu", radio: str = "pytorch") -> str:
+def make_tag(precision: str, pose_only: bool = False, tag: str | None = None, prep: str = "cpu", radio: str = "pytorch",
+             trt_mode: str = "mixed") -> str:
+    """-radiotrt-<mode> for a TensorRT RADIO (results of 2026-11-29 tagged plain -radiotrt used the fp16 mode)."""
     return tag or (f"f2g-pose-pytorch-{precision}{'-poseonly' if pose_only else ''}{'-gpuprep' if prep == 'gpu' else ''}"
-                   f"{'-radiotrt' if radio == 'tensorrt' else ''}")
+                   f"{f'-radiotrt-{trt_mode}' if radio == 'tensorrt' else ''}")
 
 
-def use_radio_tensorrt(est, samples=(), max_batch: int = 1) -> dict:
-    """Swap RADIO for a TensorRT FP16 engine (bench/pose_trt.py), checked against PyTorch on up to 8 samples."""
+def check_observations(samples, image_size: int = 336, n: int = 8) -> list:
+    """F2G-Pose inputs (prepared objects) for the TensorRT vs PyTorch feature check."""
     from f2g_pose.preprocess import prepare
 
-    from .pose_trt import enable
+    return [prepare(rgb, depth, K, mask, 1.0, seed=seed, image_size=image_size) for rgb, depth, K, mask, seed in list(samples)[:n]]
 
-    size = est.config.get("image_size", 336)
-    observations = [prepare(rgb, depth, K, mask, 1.0, seed=seed, image_size=size) for rgb, depth, K, mask, seed in list(samples)[:8]]
-    return enable(est, max_batch=max_batch, check_observations=observations)
+
+def use_radio_tensorrt(est, samples=(), max_batch: int = 1, mode: str = "mixed", min_cosine: float | None = None) -> dict:
+    """Swap RADIO for a TensorRT engine (bench/pose_trt.py), checked against PyTorch on up to 8 samples:
+    stops with an error if the features differ (min cosine below min_cosine, default 0.99)."""
+    from .pose_trt import MIN_COSINE, enable
+
+    obs = check_observations(samples, est.config.get("image_size", 336))
+    return enable(est, max_batch=max_batch, check_observations=obs, mode=mode,
+                  min_cosine=MIN_COSINE if min_cosine is None else min_cosine)
 
 
 def disable_tf32() -> None:
@@ -146,6 +154,8 @@ def evaluate(
     device: str = "cuda:0",
     seed: int = 0,
     radio_backend: str = "pytorch",
+    radio_trt_mode: str = "mixed",
+    radio_min_cosine: float | None = None,
     out_dir: Path = RESULTS_DIR,
 ) -> dict:
     import torch
@@ -172,14 +182,17 @@ def evaluate(
         # F2G-Pose's evaluator builds its own PoseEstimator: hand it one whose RADIO is the TensorRT engine
         import f2g_pose.estimator as f2g_estimator
 
-        from .pose_trt import enable
+        from .pose_trt import MIN_COSINE, enable
 
+        # 8 objects of the same split to check the engine's features before the (long) evaluation
+        obs = check_observations(preload_samples(split, data_root, manifest, 8, seed))
         original = f2g_estimator.PoseEstimator
 
         class _RadioTRT(original):
             def __init__(self, *a, **k):
                 super().__init__(*a, **k)
-                enable(self, max_batch=max(1, min(batch_size, 32)))
+                enable(self, max_batch=max(1, min(batch_size, 32)), check_observations=obs, mode=radio_trt_mode,
+                       min_cosine=MIN_COSINE if radio_min_cosine is None else radio_min_cosine)
 
         f2g_estimator.PoseEstimator = _RadioTRT
         try:
@@ -198,7 +211,7 @@ def evaluate(
         "split": split,
         "protocol": protocol,
         "precision": precision,
-        "radio_backend": radio_backend,
+        "radio_backend": f"tensorrt-{radio_trt_mode}" if radio_backend == "tensorrt" else radio_backend,
         "is_full_test": m["is_full_test"],
         "samples": m["sample_count"],
         "classes": m["occurred_classes"],
@@ -423,11 +436,12 @@ def run_perf(
         "precision": precision,
         "mode": "pose-only" if pose_only else "pose+shape",
         "preprocessing": prep,
-        "radio_backend": "tensorrt-fp16" if getattr(est, "_radio_trt", None) else "pytorch",
+        "radio_backend": getattr(est, "_radio_trt_info", {}).get("radio_backend", "pytorch"),
         "checkpoint": str(getattr(est, "checkpoint", "")),
         "image_size": est.config.get("image_size", 336),
     }
-    meta = {"system": system_info(), "model": info, "energy_sources": energy.sources, "samples": len(samples)}
+    meta = {"system": system_info(), "model": info, "energy_sources": energy.sources, "samples": len(samples),
+            "radio_trt": getattr(est, "_radio_trt_info", None)}
     run_dir = out_dir / "pose" / "perf" / tag / split
     write_json(run_dir / "meta.json", meta)
     if not (energy.sources["gpu"] or energy.sources["cpu_rapl"]):

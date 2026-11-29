@@ -9,6 +9,7 @@
 
     python3 evaluation/run.py pose-accuracy   # F2G-Pose, after scripts/install_f2g.sh (NVIDIA only)
     python3 evaluation/run.py pose-perf --both-modes
+    python3 evaluation/run.py pose-radio-check    # RADIO TensorRT precision modes vs PyTorch
 
 See evaluation/README.md for the full protocol.
 """
@@ -144,14 +145,15 @@ def cmd_pose_accuracy(args):
     _pose_env()
     from bench import pose
 
-    tag = pose.make_tag(args.precision, tag=args.tag, radio=args.radio_backend)
+    tag = pose.make_tag(args.precision, tag=args.tag, radio=args.radio_backend, trt_mode=args.radio_trt_mode)
     print(f"[pose-accuracy] {tag} on {args.split} ({args.protocol} protocol)")
     r = pose.evaluate(
         args.checkpoint, tag, split=args.split, protocol=args.protocol, data_root=args.data_root,
         object_meta=args.object_meta, manifest=args.manifest, precision=args.precision,
         batch_size=args.batch_size, limit=args.limit, workers=args.workers, metric_workers=args.metric_workers,
         radio_repository=args.radio_repository, radio_checkpoint=args.radio_checkpoint,
-        device=args.device, seed=args.seed, radio_backend=args.radio_backend, out_dir=args.out,
+        device=args.device, seed=args.seed, radio_backend=args.radio_backend, radio_trt_mode=args.radio_trt_mode,
+        radio_min_cosine=args.radio_min_cosine, out_dir=args.out,
     )
     print(
         f"[pose-accuracy] {r['samples']} objects: AUC25 {r['AUC25']:.2f}  AUC50 {r['AUC50']:.2f}  AUC75 {r['AUC75']:.2f}  "
@@ -167,14 +169,14 @@ def cmd_pose_perf(args):
     samples = pose.preload_samples(args.split, data_root, manifest, args.preload, args.seed)
     est = pose.load_estimator(args.checkpoint, args.radio_repository, args.radio_checkpoint, args.device, args.seed)
     if args.radio_backend == "tensorrt":
-        pose.use_radio_tensorrt(est, samples)
+        pose.use_radio_tensorrt(est, samples, mode=args.radio_trt_mode, min_cosine=args.radio_min_cosine)
     if args.prep == "gpu":
         from bench.pose_prep import check_equivalence
 
         c = check_equivalence(samples, est.device, image_size=est.config.get("image_size", 336))
         print(f"[pose-perf] GPU pre-processing vs original: {c['same_points_selected']}/{c['cases']} identical point selections, max diff {c['max_abs_diff_m']:.2e} m")
     for pose_only in ([False, True] if args.both_modes else [args.pose_only]):
-        tag = pose.make_tag(args.precision, pose_only, args.tag, args.prep, args.radio_backend)
+        tag = pose.make_tag(args.precision, pose_only, args.tag, args.prep, args.radio_backend, args.radio_trt_mode)
         if args.tag and args.both_modes and pose_only:
             tag += "-poseonly"
         print(f"[pose-perf] {tag} on {args.split}")
@@ -183,6 +185,42 @@ def cmd_pose_perf(args):
             precision=args.precision, pose_only=pose_only, prep=args.prep, stages=not args.no_stages, cooldown=args.cooldown,
             power_mode=args.power_mode, out_dir=args.out,
         )
+
+
+def cmd_pose_radio_check(args):
+    _pose_env()
+    import json
+    import math
+
+    from bench import pose
+    from bench.pose_trt import MIN_COSINE, diagnose, worst_cosine
+
+    data_root, _, manifest = pose.resolve_data(args.split, args.data_root, None, args.manifest)
+    samples = pose.preload_samples(args.split, data_root, manifest, args.objects, args.seed)
+    est = pose.load_estimator(args.checkpoint, args.radio_repository, args.radio_checkpoint, args.device, args.seed)
+    obs = pose.check_observations(samples, est.config.get("image_size", 336), n=args.objects)
+    rows = diagnose(est, obs, modes=args.modes)
+    print(f"\n[pose-radio-check] RADIO features vs PyTorch FP32 on {len(obs)} objects (batch 1)")
+    print(f"{'variant':24s} {'ms':>7s} {'min cosine':>11s} " + " ".join(f"{o + ' rel.err':>16s}" for o in ("layer8", "layer16", "layer23")) + "  verdict")
+    for r in rows:
+        c = r.get("check")
+        if r.get("error"):
+            print(f"{r['variant']:24s} {'—':>7s}  build/run failed: {r['error']}")
+            continue
+        if c is None:
+            print(f"{r['variant']:24s} {r['ms']:7.2f} {'(reference)':>11s}")
+            continue
+        w = worst_cosine(c)
+        ok = w >= MIN_COSINE and all(v["finite"] for v in c.values())
+        r["verdict"] = "ok" if ok else "WRONG"
+        print(f"{r['variant']:24s} {r['ms']:7.2f} {w:11.5f} " + " ".join(f"{v['rel_err']:16.2%}" for v in c.values())
+              + f"  {r['verdict']}" + ("" if all(v["finite"] for v in c.values()) else " (inf/NaN)"))
+    print(f"\nref. max |feature| per layer: " + ", ".join(f"{k} {v['ref_max_abs']:.0f}" for k, v in (rows[1]["check"] or {}).items()))
+    out = args.out / "pose" / "radio_check.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"objects": len(obs), "min_cosine": MIN_COSINE, "rows": rows}, indent=1,
+                              default=lambda x: None if isinstance(x, float) and math.isnan(x) else str(x)))
+    print(f"[pose-radio-check] -> {out}")
 
 
 def pose_args(p: argparse.ArgumentParser) -> None:
@@ -198,7 +236,12 @@ def pose_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--radio-backend", choices=("pytorch", "tensorrt"), default="pytorch",
-                   help="RADIO backbone: PyTorch (published setting) or a TensorRT FP16 engine (adds -radiotrt to the tag)")
+                   help="RADIO backbone: PyTorch (published setting) or a TensorRT engine (adds -radiotrt-<mode> to the tag)")
+    p.add_argument("--radio-trt-mode", choices=("mixed", "fp16", "fp32"), default="mixed",
+                   help="TensorRT precision: mixed = FP16 with normalisation / softmax / reductions in FP32 (default); "
+                        "fp16 = all FP16 (fast but wrong features on RADIO: AUC50 29.6 -> 18.4 on a T4); fp32")
+    p.add_argument("--radio-min-cosine", type=float, default=None,
+                   help="stop if TensorRT vs PyTorch RADIO features have a lower cosine similarity (default 0.99; 0 = never stop)")
     p.add_argument("--out", type=Path, default=RESULTS_DIR)
 
 
@@ -273,6 +316,12 @@ def main():
     pp.add_argument("--cooldown", type=float, default=0.0)
     pp.add_argument("--power-mode", default="default")
     pp.set_defaults(fn=cmd_pose_perf, default_precision="fp32")
+
+    rc = sub.add_parser("pose-radio-check", help="F2G-Pose: RADIO features of each TensorRT precision mode vs PyTorch (a few minutes)")
+    pose_args(rc)
+    rc.add_argument("--modes", nargs="+", choices=("mixed", "fp16", "fp32"), default=["mixed", "fp16", "fp32"])
+    rc.add_argument("--objects", type=int, default=16, help="objects compared")
+    rc.set_defaults(fn=cmd_pose_radio_check, default_precision="fp32")
 
     r = sub.add_parser("report", help="statistics, comparison and figures")
     r.add_argument("--baseline", help="tag used as reference for speed-up / energy reduction")
