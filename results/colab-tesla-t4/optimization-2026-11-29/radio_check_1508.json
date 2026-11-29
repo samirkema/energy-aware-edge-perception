@@ -1,0 +1,138 @@
+{
+ "objects": 16,
+ "min_cosine": 0.99,
+ "rows": [
+  {
+   "variant": "pytorch-fp32",
+   "ms": 88.73458584994296,
+   "check": null
+  },
+  {
+   "variant": "pytorch-fp16-autocast",
+   "ms": 27.353263599979982,
+   "check": {
+    "layer8": {
+     "cosine_min": 1.0000026226043701,
+     "cosine_mean": 1.0000052601099014,
+     "max_abs_err": 0.02512005716562271,
+     "rel_err": 0.012332386984792564,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 0.9999975562095642,
+     "cosine_mean": 1.0000038035213947,
+     "max_abs_err": 0.13764959573745728,
+     "rel_err": 0.03658118595060645,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 1.0000044107437134,
+     "cosine_mean": 1.000006027519703,
+     "max_abs_err": 0.09958159923553467,
+     "rel_err": 0.014800474918651082,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "ok"
+  },
+  {
+   "variant": "tensorrt-mixed",
+   "ms": 17.640241850040184,
+   "engine": "radio-v2.5-l_336_mixed_b1_tesla-t4_trt10.3.0.engine",
+   "check": {
+    "layer8": {
+     "cosine_min": 0.7480225563049316,
+     "cosine_mean": 0.7575793787837029,
+     "max_abs_err": 0.8580174446105957,
+     "rel_err": 0.4212332438925156,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 0.47837990522384644,
+     "cosine_mean": 0.5253542438149452,
+     "max_abs_err": 3.063772201538086,
+     "rel_err": 0.8142153997206788,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 0.44629308581352234,
+     "cosine_mean": 0.5172071307897568,
+     "max_abs_err": 10.535859107971191,
+     "rel_err": 1.5659089597983191,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "WRONG"
+  },
+  {
+   "variant": "tensorrt-fp16",
+   "ms": 17.290023200075666,
+   "engine": "radio-v2.5-l_336_fp16_b1_tesla-t4_trt10.3.0.engine",
+   "check": {
+    "layer8": {
+     "cosine_min": 0.7480031847953796,
+     "cosine_mean": 0.7575008980929852,
+     "max_abs_err": 0.8571629524230957,
+     "rel_err": 0.4208137413307876,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 0.4783322811126709,
+     "cosine_mean": 0.5255888067185879,
+     "max_abs_err": 3.046438217163086,
+     "rel_err": 0.8096087918894708,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 0.44600966572761536,
+     "cosine_mean": 0.5177356824278831,
+     "max_abs_err": 10.426484107971191,
+     "rel_err": 1.5496529249821016,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "WRONG"
+  },
+  {
+   "variant": "tensorrt-fp32",
+   "ms": 86.12937600000805,
+   "engine": "radio-v2.5-l_336_fp32_b1_tesla-t4_trt10.3.0.engine",
+   "check": {
+    "layer8": {
+     "cosine_min": 0.748102068901062,
+     "cosine_mean": 0.7577201798558235,
+     "max_abs_err": 0.853464663028717,
+     "rel_err": 0.4189981110679852,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 0.47872716188430786,
+     "cosine_mean": 0.5256623588502407,
+     "max_abs_err": 3.0283966064453125,
+     "rel_err": 0.8048141282148014,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 0.4462701380252838,
+     "cosine_mean": 0.5178919844329357,
+     "max_abs_err": 10.652321815490723,
+     "rel_err": 1.5832184165135506,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "WRONG"
+  }
+ ]
+}

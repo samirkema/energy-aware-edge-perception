@@ -33,6 +33,20 @@ Amdahl: RADIO is 52 % of the baseline time; its ×6.8 speed-up alone predicts ×
 | FP32, RADIO TensorRT FP16 | 36.18 | **18.37** | 2.27 | 18.98 | **48.5** | 1.41 |
 | FP16, RADIO TensorRT FP16 | 36.27 | 18.43 | 2.30 | 19.04 | 48.3 | 1.41 |
 
-**The TensorRT FP16 RADIO engine degrades accuracy heavily** (AUC50 −11 points, rotation error ×1.8). The FP16 autocast of the rest of the network changes nothing on top of it, so the engine's features are the cause. The speed numbers are not reportable as an optimization until the engine reproduces PyTorch's accuracy. Likely cause, still to confirm: FP16 overflow or precision loss inside the ViT-L (LayerNorm statistics, large activations), which BF16 (used by the published evaluation) avoids thanks to its FP32 range.
+**The TensorRT FP16 RADIO engine degrades accuracy heavily** (AUC50 −11 points, rotation error ×1.8). The FP16 autocast of the rest of the network changes nothing on top of it, so the engine's features are the cause. The speed numbers are not reportable as an optimization until the engine reproduces PyTorch's accuracy. First hypothesis, FP16 overflow inside the ViT-L, was **refuted** by the second session below: the FP32 engine is just as wrong, so the ONNX export is the cause.
 
 The baseline (152.9 ms) is faster than on 2026-11-27 (165.1 ms): a different T4. Compare only within this folder.
+
+## Second session (15:08): RADIO check (`radio_check_1508.json`)
+
+`pose-radio-check` on 16 objects, features compared with PyTorch FP32 (time per object, batch 1):
+
+| Variant | ms | Worst cosine (layer 8 / 16 / 23) | Verdict |
+|---|---|---|---|
+| PyTorch FP32 (reference) | 88.7 | — | — |
+| **PyTorch FP16 autocast** | **27.4** | 1.000 / 1.000 / 1.000 | **ok** |
+| TensorRT mixed | 17.6 | 0.75 / 0.48 / 0.45 | wrong |
+| TensorRT fp16 | 17.3 | 0.75 / 0.48 / 0.45 | wrong |
+| TensorRT fp32 | 86.1 | 0.75 / 0.48 / 0.45 | wrong |
+
+All three TensorRT engines are wrong **in the same way**, FP32 included, and the reference features are small (max |value| 2 / 4 / 7): this is not FP16 overflow but a difference in the ONNX graph itself. The export is now tried in several variants (attention as explicit matmuls or fused, with or without constant folding), each checked with ONNX Runtime before TensorRT builds from it (`bench/pose_trt.py`, `select_onnx`). Meanwhile, **PyTorch FP16 autocast** of RADIO alone is correct and 3.2× faster: `--radio-backend pytorch-fp16`.

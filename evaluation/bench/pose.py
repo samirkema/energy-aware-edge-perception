@@ -95,7 +95,7 @@ def make_tag(precision: str, pose_only: bool = False, tag: str | None = None, pr
              trt_mode: str = "mixed") -> str:
     """-radiotrt-<mode> for a TensorRT RADIO (results of 2026-11-29 tagged plain -radiotrt used the fp16 mode)."""
     return tag or (f"f2g-pose-pytorch-{precision}{'-poseonly' if pose_only else ''}{'-gpuprep' if prep == 'gpu' else ''}"
-                   f"{f'-radiotrt-{trt_mode}' if radio == 'tensorrt' else ''}")
+                   f"{f'-radiotrt-{trt_mode}' if radio == 'tensorrt' else ''}{'-radiofp16' if radio == 'pytorch-fp16' else ''}")
 
 
 def check_observations(samples, image_size: int = 336, n: int = 8) -> list:
@@ -103,6 +103,37 @@ def check_observations(samples, image_size: int = 336, n: int = 8) -> list:
     from f2g_pose.preprocess import prepare
 
     return [prepare(rgb, depth, K, mask, 1.0, seed=seed, image_size=image_size) for rgb, depth, K, mask, seed in list(samples)[:n]]
+
+
+def use_radio_fp16(est, samples=(), min_cosine: float | None = None, observations=None) -> dict:
+    """Run RADIO under FP16 autocast in PyTorch (the rest of F2G-Pose unchanged), checked against FP32 on up to
+    8 samples: stops with an error if the features differ (min cosine below min_cosine, default 0.99).
+
+    On a Tesla T4 (2026-11-29): RADIO 88.7 -> 27.4 ms per object, feature cosine 1.000 vs FP32."""
+    import torch
+
+    from .pose_trt import MIN_COSINE, _compare_features, _features, worst_cosine
+
+    radio = est.model.base_model.radio_encoder
+    original = radio.forward_intermediates
+
+    def forward_fp16(x, indices=None, **kw):
+        with torch.autocast("cuda", dtype=torch.float16):
+            final, feats = original(x, indices=indices, **kw)
+        return final, [f.float() for f in feats]
+
+    obs = observations if observations is not None else check_observations(samples, est.config.get("image_size", 336))
+    info = {"radio_backend": "pytorch-fp16"}
+    if obs:
+        info["check"] = _compare_features(_features(original, obs, est.device), _features(forward_fp16, obs, est.device))
+        worst = worst_cosine(info["check"])
+        limit = MIN_COSINE if min_cosine is None else min_cosine
+        print(f"[radio-fp16] FP16 autocast vs FP32 RADIO features on {len(obs)} objects: min cosine {worst:.5f}")
+        if limit > 0 and worst < limit:
+            raise RuntimeError(f"RADIO FP16 autocast features differ from FP32 (min cosine {worst:.4f} < {limit})")
+    radio.forward_intermediates = forward_fp16
+    est._radio_trt_info = info
+    return info
 
 
 def use_radio_tensorrt(est, samples=(), max_batch: int = 1, mode: str = "mixed", min_cosine: float | None = None) -> dict:
@@ -178,21 +209,24 @@ def evaluate(
         split=split, protocol=protocol, metric_workers=metric_workers,
         manifest=str(manifest) if manifest else None, metadata_exclusions=None, shard_count=1, shard_index=0,
     )
-    if radio_backend == "tensorrt":
-        # F2G-Pose's evaluator builds its own PoseEstimator: hand it one whose RADIO is the TensorRT engine
+    if radio_backend in ("tensorrt", "pytorch-fp16"):
+        # F2G-Pose's evaluator builds its own PoseEstimator: hand it one whose RADIO is swapped
         import f2g_pose.estimator as f2g_estimator
 
         from .pose_trt import MIN_COSINE, enable
 
-        # 8 objects of the same split to check the engine's features before the (long) evaluation
+        # 8 objects of the same split to check the features before the (long) evaluation
         obs = check_observations(preload_samples(split, data_root, manifest, 8, seed))
         original = f2g_estimator.PoseEstimator
 
         class _RadioTRT(original):
             def __init__(self, *a, **k):
                 super().__init__(*a, **k)
-                enable(self, max_batch=max(1, min(batch_size, 32)), check_observations=obs, mode=radio_trt_mode,
-                       min_cosine=MIN_COSINE if radio_min_cosine is None else radio_min_cosine)
+                if radio_backend == "pytorch-fp16":
+                    use_radio_fp16(self, min_cosine=radio_min_cosine, observations=obs)
+                else:
+                    enable(self, max_batch=max(1, min(batch_size, 32)), check_observations=obs, mode=radio_trt_mode,
+                           min_cosine=MIN_COSINE if radio_min_cosine is None else radio_min_cosine)
 
         f2g_estimator.PoseEstimator = _RadioTRT
         try:
@@ -211,7 +245,7 @@ def evaluate(
         "split": split,
         "protocol": protocol,
         "precision": precision,
-        "radio_backend": f"tensorrt-{radio_trt_mode}" if radio_backend == "tensorrt" else radio_backend,
+        "radio_backend": f"tensorrt-{radio_trt_mode}" if radio_backend == "tensorrt" else radio_backend,  # pytorch | pytorch-fp16
         "is_full_test": m["is_full_test"],
         "samples": m["sample_count"],
         "classes": m["occurred_classes"],

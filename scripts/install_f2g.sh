@@ -175,8 +175,9 @@ fi
 if [[ ${F2G_TENSORRT:-0} == 1 ]]; then
   step "4b. TensorRT (for --radio-backend tensorrt)"
   # TensorRT 10.3 matches the PyTorch 2.4 / CUDA 12.4 generation; any 10.x for CUDA 12 also works
-  "$PY" -m pip install -q "tensorrt-cu12>=10.3,<10.4" onnx || "$PY" -m pip install -q "tensorrt-cu12>=10,<11" onnx
-  "$PY" -c "import tensorrt, onnx; print('TensorRT', tensorrt.__version__, '| onnx', onnx.__version__)"
+  # onnxruntime (CPU): checks that the ONNX export of RADIO matches PyTorch before TensorRT builds from it
+  "$PY" -m pip install -q "tensorrt-cu12>=10.3,<10.4" onnx "onnxruntime>=1.20" || "$PY" -m pip install -q "tensorrt-cu12>=10,<11" onnx "onnxruntime>=1.20"
+  "$PY" -c "import tensorrt, onnx, onnxruntime; print('TensorRT', tensorrt.__version__, '| onnx', onnx.__version__, '| onnxruntime', onnxruntime.__version__)"
 fi
 
 # Environment for later shells: source models/F2G-Pose/f2g_env.sh

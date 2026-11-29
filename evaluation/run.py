@@ -170,6 +170,8 @@ def cmd_pose_perf(args):
     est = pose.load_estimator(args.checkpoint, args.radio_repository, args.radio_checkpoint, args.device, args.seed)
     if args.radio_backend == "tensorrt":
         pose.use_radio_tensorrt(est, samples, mode=args.radio_trt_mode, min_cosine=args.radio_min_cosine)
+    elif args.radio_backend == "pytorch-fp16":
+        pose.use_radio_fp16(est, samples, min_cosine=args.radio_min_cosine)
     if args.prep == "gpu":
         from bench.pose_prep import check_equivalence
 
@@ -235,8 +237,9 @@ def pose_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--tag", help="configuration name (default: f2g-pose-pytorch-<precision>[-poseonly])")
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--radio-backend", choices=("pytorch", "tensorrt"), default="pytorch",
-                   help="RADIO backbone: PyTorch (published setting) or a TensorRT engine (adds -radiotrt-<mode> to the tag)")
+    p.add_argument("--radio-backend", choices=("pytorch", "pytorch-fp16", "tensorrt"), default="pytorch",
+                   help="RADIO backbone: PyTorch FP32 (published setting), PyTorch under FP16 autocast (-radiofp16), "
+                        "or a TensorRT engine (-radiotrt-<mode>)")
     p.add_argument("--radio-trt-mode", choices=("mixed", "fp16", "fp32"), default="mixed",
                    help="TensorRT precision: mixed = FP16 with normalisation / softmax / reductions in FP32 (default); "
                         "fp16 = all FP16 (fast but wrong features on RADIO: AUC50 29.6 -> 18.4 on a T4); fp32")

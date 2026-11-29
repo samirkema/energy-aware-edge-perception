@@ -9,7 +9,8 @@ What F2G-Pose calls is radio.forward_intermediates(roi_rgb, indices=[8, 16, 23])
 uses the three spatial maps (B, 1024, 21, 21). Pipeline:
 
   1. export: a wrapper returning just those three maps -> ONNX (opset 17, so LayerNorm stays one
-     op that TensorRT keeps accurate), batch size dynamic, input 3x336x336;
+     op that TensorRT keeps accurate), batch size dynamic, input 3x336x336; several export variants
+     (EXPORT_VARIANTS) are tried and the first whose ONNX Runtime output matches PyTorch is kept;
   2. build: TensorRT engine, cached in models/F2G-Pose/weights/trt/, one per mode, GPU model,
      TensorRT version and maximum batch size (an engine only runs where it was built);
   3. check: TensorRT vs PyTorch features on real objects (cosine similarity, max error); the run
@@ -70,28 +71,119 @@ class RadioIntermediates:
         return _Wrapper(radio).eval()
 
 
-def export_onnx(radio, path: Path, image_size: int = 336, device="cuda:0") -> Path:
+# ONNX export variants, tried in this order; the first whose ONNX Runtime output matches PyTorch is used.
+# On a Tesla T4 (2026-11-29), the engine built from the "sdpa" export (fused scaled-dot-product attention,
+# constant folding) was wrong in every precision, FP32 included (feature cosine 0.75 / 0.52 / 0.45 at layers
+# 8 / 16 / 23): the ONNX graph itself differed from PyTorch, so the export is now validated before TensorRT.
+EXPORT_VARIANTS = {
+    "eager-attn": {"fused_attn": False, "fold": True},          # attention as explicit matmul + softmax
+    "eager-attn-nofold": {"fused_attn": False, "fold": False},
+    "sdpa": {"fused_attn": True, "fold": True},                 # the export used on 2026-11-29
+    "sdpa-nofold": {"fused_attn": True, "fold": False},
+}
+ONNX_DIR = PROJECT_ROOT / "models" / "F2G-Pose" / "weights" / "onnx"   # not copied to Drive (≈ 1.2 GB each)
+ONNX_MIN_COSINE = 0.999   # ONNX Runtime (FP32, CPU) vs PyTorch: should be numerically the same model
+
+
+def _set_fused_attn(radio, value: bool) -> dict:
+    """timm attention modules have a fused_attn flag (F.scaled_dot_product_attention vs explicit matmuls)."""
+    old = {}
+    for name, m in radio.named_modules():
+        if isinstance(getattr(m, "fused_attn", None), bool):
+            old[name] = m.fused_attn
+            m.fused_attn = value
+    return old
+
+
+def export_onnx(radio, path: Path, image_size: int = 336, device="cuda:0", variant: str = "eager-attn") -> Path:
     """RADIO -> ONNX, batch dimension dynamic. Skipped if the file exists."""
+    import inspect
+
     import torch
 
     if path.exists():
         return path
+    v = EXPORT_VARIANTS[variant]
     path.parent.mkdir(parents=True, exist_ok=True)
     wrapper = RadioIntermediates.build(radio)
     dtype = next(radio.parameters()).dtype
     dummy = torch.rand(1, 3, image_size, image_size, device=device, dtype=dtype)
     tmp = path.with_suffix(".tmp.onnx")
-    import inspect
-
     extra = {"dynamo": False} if "dynamo" in inspect.signature(torch.onnx.export).parameters else {}  # TorchScript exporter
-    with torch.no_grad():  # not inference_mode: the ONNX exporter cannot trace inference tensors
-        torch.onnx.export(
-            wrapper, (dummy,), str(tmp), opset_version=17, do_constant_folding=True,
-            input_names=[INPUT], output_names=list(OUTPUTS),
-            dynamic_axes={INPUT: {0: "batch"}, **{o: {0: "batch"} for o in OUTPUTS}}, **extra,
-        )
+    old = _set_fused_attn(radio, v["fused_attn"])
+    try:
+        with torch.no_grad():  # not inference_mode: the ONNX exporter cannot trace inference tensors
+            torch.onnx.export(
+                wrapper, (dummy,), str(tmp), opset_version=17, do_constant_folding=v["fold"],
+                input_names=[INPUT], output_names=list(OUTPUTS),
+                dynamic_axes={INPUT: {0: "batch"}, **{o: {0: "batch"} for o in OUTPUTS}}, **extra,
+            )
+    finally:
+        modules = dict(radio.named_modules())
+        for name, value in old.items():
+            modules[name].fused_attn = value
     tmp.rename(path)
+    print(f"[radio-trt] exported {path.name} ({variant})")
     return path
+
+
+def check_onnx(path: Path, radio, observations, device, n: int = 4) -> dict:
+    """ONNX Runtime (CPU, FP32) vs PyTorch features on n objects."""
+    import onnxruntime as ort
+    import torch
+
+    sess = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+    obs = list(observations)[:n]
+    ref = _features(radio.forward_intermediates, obs, device)
+    got = []
+    for o in obs:
+        outs = sess.run(list(OUTPUTS), {INPUT: np.ascontiguousarray(o.rgb, dtype=np.float32)[None]})
+        got.append([torch.from_numpy(a) for a in outs])
+    return _compare_features(ref, got)
+
+
+def select_onnx(radio, image_size: int, device, observations=None, variants=None) -> tuple[Path, str, dict]:
+    """Export RADIO with each variant in turn until ONNX Runtime reproduces PyTorch's features.
+
+    Returns (onnx path, variant, report). Without observations or onnxruntime, the first variant is used unchecked.
+    The choice is remembered in ONNX_DIR/selected.json."""
+    import json
+
+    variants = list(variants or EXPORT_VARIANTS)
+    memo = ONNX_DIR / "selected.json"
+    report = {}
+    if memo.exists():
+        chosen = json.loads(memo.read_text()).get(str(image_size))
+        if chosen in variants and (ONNX_DIR / f"radio-v2.5-l_{image_size}_{chosen}.onnx").exists():
+            return ONNX_DIR / f"radio-v2.5-l_{image_size}_{chosen}.onnx", chosen, {"from": str(memo)}
+    try:
+        import onnxruntime  # noqa: F401
+    except ImportError:
+        observations = None
+        print("[radio-trt] WARNING: onnxruntime not installed, the ONNX export is not checked (pip install onnxruntime)")
+    for variant in variants:
+        path = ONNX_DIR / f"radio-v2.5-l_{image_size}_{variant}.onnx"
+        try:
+            export_onnx(radio, path, image_size, device, variant)
+        except Exception as e:
+            report[variant] = {"error": f"{type(e).__name__}: {e}"}
+            print(f"[radio-trt] export {variant} failed: {report[variant]['error'][:200]}")
+            continue
+        if not observations:
+            return path, variant, {variant: "unchecked"}
+        check = check_onnx(path, radio, observations, device)
+        report[variant] = check
+        w = worst_cosine(check)
+        print(f"[radio-trt] ONNX {variant} vs PyTorch: min cosine {w:.5f}, "
+              + ", ".join(f"{k} rel. err {c['rel_err']:.2%}" for k, c in check.items()))
+        if w >= ONNX_MIN_COSINE:
+            ONNX_DIR.mkdir(parents=True, exist_ok=True)
+            data = json.loads(memo.read_text()) if memo.exists() else {}
+            data[str(image_size)] = variant
+            memo.write_text(json.dumps(data))
+            return path, variant, report
+        path.unlink()  # wrong: do not keep 1.2 GB around
+    raise RuntimeError(f"no ONNX export of RADIO reproduces PyTorch's features: {report}")
 
 
 def _keep_fp32(network, trt) -> dict:
@@ -238,15 +330,13 @@ def worst_cosine(check: dict) -> float:
     return min(v["cosine_min"] for v in check.values())
 
 
-def _paths(est, mode: str, max_batch: int):
+def _engine_path(est, variant: str, mode: str, max_batch: int) -> Path:
     import tensorrt as trt
     import torch
 
     image_size = est.config.get("image_size", 336)
     gpu = _slug(torch.cuda.get_device_name(est.device))
-    onnx_path = TRT_DIR / f"radio-v2.5-l_{image_size}.onnx"
-    engine_path = TRT_DIR / f"radio-v2.5-l_{image_size}_{mode}_b{max_batch}_{gpu}_trt{trt.__version__}.engine"
-    return image_size, onnx_path, engine_path
+    return TRT_DIR / f"radio-v2.5-l_{image_size}_{variant}_{mode}_b{max_batch}_{gpu}_trt{trt.__version__}.engine"
 
 
 def enable(est, max_batch: int = 1, check_observations=None, workspace_gb: float = 4.0, mode: str = "mixed",
@@ -259,13 +349,14 @@ def enable(est, max_batch: int = 1, check_observations=None, workspace_gb: float
     import torch
 
     radio = est.model.base_model.radio_encoder
-    image_size, onnx_path, engine_path = _paths(est, mode, max_batch)
+    image_size = est.config.get("image_size", 336)
     t0 = time.perf_counter()
-    export_onnx(radio, onnx_path, image_size, est.device)
+    onnx_path, variant, onnx_report = select_onnx(radio, image_size, est.device, check_observations)
+    engine_path = _engine_path(est, variant, mode, max_batch)
     build_engine(onnx_path, engine_path, image_size, max_batch, workspace_gb, mode)
     runner = TRTRadio(engine_path, est.device)
     info = {"radio_backend": f"tensorrt-{mode}", "engine": engine_path.name, "tensorrt": trt.__version__,
-            "engine_ready_s": round(time.perf_counter() - t0, 1)}
+            "onnx_variant": variant, "onnx_check": onnx_report, "engine_ready_s": round(time.perf_counter() - t0, 1)}
     if check_observations:
         info["check"] = compare(radio, runner, check_observations, est.device)
         worst = worst_cosine(info["check"])
@@ -313,10 +404,18 @@ def diagnose(est, observations, modes=MODES, workspace_gb: float = 4.0) -> list[
 
     rows.append({"variant": "pytorch-fp16-autocast", "ms": timed(autocast16),
                  "check": _compare_features(ref, _features(autocast16, observations, device))})
+    image_size = est.config.get("image_size", 336)
+    try:
+        onnx_path, variant, report = select_onnx(radio, image_size, device, observations)
+    except RuntimeError as e:
+        rows.append({"variant": "onnx-export", "ms": math.nan, "error": str(e), "check": None})
+        return rows
+    for v, c in report.items():
+        if isinstance(c, dict) and "layer8" in c:
+            rows.append({"variant": f"onnxruntime-{v}", "ms": math.nan, "check": c, "untimed": True})
     for mode in modes:
-        image_size, onnx_path, engine_path = _paths(est, mode, 1)
+        engine_path = _engine_path(est, variant, mode, 1)
         try:
-            export_onnx(radio, onnx_path, image_size, device)
             build_engine(onnx_path, engine_path, image_size, 1, workspace_gb, mode)
             runner = TRTRadio(engine_path, device)
             rows.append({"variant": f"tensorrt-{mode}", "ms": timed(runner.forward_intermediates), "engine": engine_path.name,
