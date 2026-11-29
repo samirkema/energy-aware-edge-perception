@@ -156,6 +156,18 @@ The YOLO detectors are evaluated on the NVIDIA laptop. F2G-Pose, which needs Lin
 
 Results go to `MyDrive/edge-perception/results-f2g-<gpu>/session-<date>/`, one folder per GPU and per session, since Colab gives a different machine each time (the same baseline took 165 ms one day and 176 ms the next), so runs from different machines never mix in one CSV, and every row has `power_mode = colab-<gpu>`. Use them for accuracy, the time split between stages and relative gains; they are not laptop or drone numbers.
 
+### Testing the optimization: `notebooks/colab_f2g_optimization.ipynb`
+
+A shorter notebook for one question: is the optimized F2G-Pose faster and more frugal, at the same accuracy? It reuses the main notebook's Drive caches (environment, weights, `rope_10scenes.tar`, TensorRT engines), adds TensorRT to a cached environment that lacks it, and compares, in one session:
+
+| Name | Configuration |
+|---|---|
+| `baseline` | FP32, original pre-processing, RADIO in PyTorch |
+| `optimized` | FP32, outlier filter on the GPU, RADIO as a TensorRT FP16 engine |
+| `optimized-fp16` | the same + FP16 autocast for DGCNN, the MoE transformer and the heads |
+
+It first runs a smoke test (engine build, TensorRT vs PyTorch feature cosine on 8 objects, 20 timed objects) so a broken engine costs minutes, not the quota; then `pose-accuracy` per configuration; then `pose-perf` **interleaved**: `ROUNDS` rounds in which each configuration does `RUNS_PER_ROUND` runs in turn (3 × 2 by default), with a cooldown, so GPU heating and Colab noise affect all configurations alike (in the main notebook the baseline ran first, on a cold GPU). The last cell gives, per configuration, mean ± std over runs, change vs the baseline with a Welch t-test, the time per stage, and the Amdahl prediction from the RADIO speed-up vs the measured end-to-end speed-up. Results go to `MyDrive/edge-perception/results-f2g-<gpu>/optimization-<date>/`, tags `f2g-baseline`, `f2g-optimized`, `f2g-optimized-fp16`.
+
 ## Plugging in a pipeline that overlaps frames (multi-stream, adaptive controller)
 
 ```python
@@ -236,5 +248,6 @@ python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 - The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
 - For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.
 - `notebooks/colab_f2g_pose.ipynb` has not been run on Colab yet: its cells were only checked on the Mac (syntax, CLI flags, ROPE folder / archive / fallback logic, the download logic with stubbed files, and the official link format with two real small files).
+- `notebooks/colab_f2g_optimization.ipynb` has not been run on Colab yet: its comparison cell was checked on the Mac against the 2026-11-27 Colab CSVs (it gives back the published −6.3 %, p = 4e-6).
 - `--radio-backend tensorrt` has only been tested on the Mac: ONNX export and integration with a timm-style stand-in ViT and a fake engine. Building and running the real engine needs an NVIDIA GPU (Colab or the laptop).
 - `pose-accuracy` and `pose-perf` have only been tested on the Mac with a stand-in network (real ROPE sample, real pre-processing and cutoop metrics), and `scripts/install_f2g.sh` has not been run yet on a Linux + NVIDIA machine. Both need a first run on Colab or the RTX laptop.
