@@ -26,7 +26,7 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 │   └── analyze_runs.py
 ├── scheduling/                baseline schedulers (FIFO, EDF, fixed batching) + trace replay
 ├── scripts/                   data download, video rebuild, F2G-Pose install
-├── notebooks/                 Google Colab notebooks for F2G-Pose (full study; optimization test)
+├── notebooks/                 F2G-Pose notebooks: Colab (full study; optimization test) and Kaggle (optimization test)
 ├── models/weights/            YOLO26n / YOLO11n COCO weights
 │                              (models/F2G-Pose and models/ultralytics are local clones, ignored by Git)
 ├── results/                   CSV, report.md, figures (written by evaluation/run.py)
@@ -39,7 +39,7 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 | Part | Where to start |
 |---|---|
 | Detection (YOLO, TensorRT, pipelines, energy) | [evaluation/README.md](evaluation/README.md) |
-| 6D pose: running and measuring F2G-Pose | [evaluation/README.md](evaluation/README.md) (`pose-accuracy`, `pose-perf`), [notebooks/colab_f2g_pose.ipynb](notebooks/colab_f2g_pose.ipynb), [notebooks/colab_f2g_optimization.ipynb](notebooks/colab_f2g_optimization.ipynb), [scripts/install_f2g.sh](scripts/install_f2g.sh) |
+| 6D pose: running and measuring F2G-Pose | [evaluation/README.md](evaluation/README.md) (`pose-accuracy`, `pose-perf`), [notebooks/colab_f2g_pose.ipynb](notebooks/colab_f2g_pose.ipynb), [notebooks/colab_f2g_optimization.ipynb](notebooks/colab_f2g_optimization.ipynb), [notebooks/kaggle_f2g_optimization.ipynb](notebooks/kaggle_f2g_optimization.ipynb), [scripts/install_f2g.sh](scripts/install_f2g.sh) |
 | 6D pose: preparing and checking inputs (CPU) | [pose_inputs/README.md](pose_inputs/README.md) |
 | Analysis of runs (statistics, deduplication) | [tools/README.md](tools/README.md) |
 | Scheduling baselines and replay | [scheduling/README.md](scheduling/README.md), [docs/PRIOR_ART.md](docs/PRIOR_ART.md) |

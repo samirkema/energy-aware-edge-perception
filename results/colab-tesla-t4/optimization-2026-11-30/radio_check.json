@@ -1,0 +1,170 @@
+{
+ "objects": 16,
+ "min_cosine": 0.99,
+ "rows": [
+  {
+   "variant": "pytorch-fp32",
+   "ms": 85.38575480000645,
+   "check": null
+  },
+  {
+   "variant": "pytorch-fp16-autocast",
+   "ms": 26.455875450005806,
+   "check": {
+    "layer8": {
+     "cosine_min": 1.0000026226043701,
+     "cosine_mean": 1.0000052601099014,
+     "max_abs_err": 0.02512005716562271,
+     "rel_err": 0.012332386984792564,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 0.9999975562095642,
+     "cosine_mean": 1.0000038035213947,
+     "max_abs_err": 0.13764959573745728,
+     "rel_err": 0.03658118595060645,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 1.0000044107437134,
+     "cosine_mean": 1.000006027519703,
+     "max_abs_err": 0.09958159923553467,
+     "rel_err": 0.014800474918651082,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "ok"
+  },
+  {
+   "variant": "onnxruntime-eager-attn",
+   "ms": NaN,
+   "check": {
+    "layer8": {
+     "cosine_min": 1.0000035762786865,
+     "cosine_mean": 1.000006765127182,
+     "max_abs_err": 1.8052756786346436e-05,
+     "rel_err": 8.862781695267908e-06,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 1.0000057220458984,
+     "cosine_mean": 1.0000076293945312,
+     "max_abs_err": 5.3763389587402344e-05,
+     "rel_err": 1.4742335358513983e-05,
+     "ref_max_abs": 3.6468706130981445,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 1.0000063180923462,
+     "cosine_mean": 1.0000077188014984,
+     "max_abs_err": 3.731250762939453e-05,
+     "rel_err": 5.545631296949173e-06,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "untimed": true,
+   "verdict": "ok"
+  },
+  {
+   "variant": "tensorrt-mixed",
+   "ms": 19.51876535000565,
+   "engine": "radio-v2.5-l_336_eager-attn_mixed_b1_tesla-t4_trt10.3.0.engine",
+   "check": {
+    "layer8": {
+     "cosine_min": 0.9997408390045166,
+     "cosine_mean": 0.9999236278235912,
+     "max_abs_err": 0.27984631061553955,
+     "rel_err": 0.13738714749026507,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 0.999703049659729,
+     "cosine_mean": 0.9998992159962654,
+     "max_abs_err": 1.1077543497085571,
+     "rel_err": 0.2943922038940992,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 0.999904215335846,
+     "cosine_mean": 0.9999449774622917,
+     "max_abs_err": 0.8536076545715332,
+     "rel_err": 0.12686880687638438,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "ok"
+  },
+  {
+   "variant": "tensorrt-fp16",
+   "ms": 16.57858139999462,
+   "engine": "radio-v2.5-l_336_eager-attn_fp16_b1_tesla-t4_trt10.3.0.engine",
+   "check": {
+    "layer8": {
+     "cosine_min": 0.9996495842933655,
+     "cosine_mean": 0.9999283738434315,
+     "max_abs_err": 0.2839857041835785,
+     "rel_err": 0.1394193324899584,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 0.9997962117195129,
+     "cosine_mean": 0.9999280162155628,
+     "max_abs_err": 0.8206449747085571,
+     "rel_err": 0.21809120657718975,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 0.9999302625656128,
+     "cosine_mean": 0.9999581687152386,
+     "max_abs_err": 0.6534123420715332,
+     "rel_err": 0.0971144574359864,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "ok"
+  },
+  {
+   "variant": "tensorrt-fp32",
+   "ms": 91.72099429999889,
+   "engine": "radio-v2.5-l_336_eager-attn_fp32_b1_tesla-t4_trt10.3.0.engine",
+   "check": {
+    "layer8": {
+     "cosine_min": 1.000003695487976,
+     "cosine_mean": 1.000007376074791,
+     "max_abs_err": 1.774728298187256e-05,
+     "rel_err": 8.712813040911332e-06,
+     "ref_max_abs": 2.0369176864624023,
+     "finite": true
+    },
+    "layer16": {
+     "cosine_min": 1.0000042915344238,
+     "cosine_mean": 1.000007025897503,
+     "max_abs_err": 2.911686897277832e-05,
+     "rel_err": 7.737978397148344e-06,
+     "ref_max_abs": 3.762852191925049,
+     "finite": true
+    },
+    "layer23": {
+     "cosine_min": 1.0000057220458984,
+     "cosine_mean": 1.0000079944729805,
+     "max_abs_err": 1.9550323486328125e-05,
+     "rel_err": 2.9056981875388636e-06,
+     "ref_max_abs": 6.728270530700684,
+     "finite": true
+    }
+   },
+   "verdict": "ok"
+  }
+ ]
+}

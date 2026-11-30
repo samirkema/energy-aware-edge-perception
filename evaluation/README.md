@@ -168,6 +168,14 @@ It first runs `pose-radio-check` and uses, for `optimized`, the fastest RADIO va
 
 First run (2026-11-29, all-FP16 engine, `results/colab-tesla-t4/optimization-2026-11-29/`): ×2.28 end to end and −60 % GPU energy per object, but AUC50 29.6 → 18.4, hence the precision modes and the check.
 
+### The same test on Kaggle: `notebooks/kaggle_f2g_optimization.ipynb`
+
+For when the Colab GPU quota is used up. Same experiment and same sections 6–9 (generated from the same source); only the platform parts differ:
+- **GPU**: *Settings → Accelerator → GPU T4 ×2* (only the first GPU is measured, `CUDA_VISIBLE_DEVICES=0`). The P100 is refused: Pascal, no Tensor Cores, not supported by recent TensorRT.
+- **Internet on** (phone-verified account), and **`GITHUB_TOKEN` in *Add-ons → Secrets***, read with `kaggle_secrets`.
+- **No Drive**: results in `/kaggle/working/results-f2g-<gpu>/optimization-<date>/` plus a `.zip`, to download from the *Output* panel. With `SAVE_CACHE`, weights, the ROPE archive and the TensorRT engines go to `/kaggle/working/cache` (≈ 8 GB; `SAVE_ENV` adds the built environment, ≈ 7 GB). In a later session, add that output as an input: the notebook finds `/kaggle/input/*/cache` and skips the downloads and the engine builds.
+- **Save & Run All (Commit)** runs the whole notebook in the background (up to 12 h), with the tab closed.
+
 ## Plugging in a pipeline that overlaps frames (multi-stream, adaptive controller)
 
 ```python
