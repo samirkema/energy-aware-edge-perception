@@ -36,3 +36,9 @@ coco-dataset.xpynb
 
 # Test caches
 .pytest_cache/
+
+# YOLO11n TensorRT work: raw results (≈ 300 MB: COCO predictions, engines, trtexec traces)
+# and the separate yolo_tensorRT_test repository (has its own .git).
+# The figures and summary CSVs used by the paper are copied to "paper submissions/figures/yolo/".
+results yolo/
+yolo_tensorRT_test/
