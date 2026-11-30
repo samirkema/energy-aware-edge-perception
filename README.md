@@ -9,7 +9,8 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 .
 ├── README.md                  this file
 ├── docs/                      proposal, dataset choices (DATASETS.md), prior art (PRIOR_ART.md),
-│                              F2G-Pose MoE optimization task (MOE_TASK.md)
+│                              F2G-Pose MoE optimization task (MOE_TASK.md),
+│                              next F2G-Pose optimizations: per-frame batching, CPU/GPU pipeline (NEXT_OPTIMIZATIONS.md)
 ├── evaluation/                measurement harness: mAP, latency, FPS, energy, report
 │   ├── run.py                 single entry point (info, accuracy, perf, stream, pose-*, report)
 │   └── bench/                 datasets, detectors, pipelines, timing, energy, F2G-Pose runner
