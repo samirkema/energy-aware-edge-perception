@@ -86,7 +86,7 @@ def run(
             per_frame.append({"frame": i, "wall_ms": wall, "cuda_ms": evt, "n_det": len(det), **det.stages_ms})
         timer.sync()
         total_s = time.perf_counter() - t0
-        e = energy.stop()
+        e = energy.stop(run_dir / f"power_{r:02d}.csv")
 
         with (run_dir / f"run_{r:02d}.csv").open("w", newline="") as f:
             wr = csv.DictWriter(f, fieldnames=list(per_frame[0]))

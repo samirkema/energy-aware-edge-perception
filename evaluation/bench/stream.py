@@ -135,7 +135,7 @@ def run_stream(
             ids = range(frames)
             energy.start()
             arrival, dropped = _feed(sdet, col, imgs, ids, fps, max_inflight)
-            e = energy.stop()
+            e = energy.stop(run_dir / f"power_{r:02d}.csv")
 
             per_frame = []
             for fid in ids:

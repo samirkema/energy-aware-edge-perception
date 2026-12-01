@@ -61,7 +61,7 @@ python3 evaluation/run.py perf --weights models/weights/yolo26n.pt --dataset vis
 For each run:
 1. `--warmup` frames (100 by default) are processed and **discarded**;
 2. `--frames` frames are timed one by one, while the energy counters cover exactly this window;
-3. one row is written to `results/perf_summary.csv` and the per-frame details to `results/perf/<tag>/<dataset>/run_XX.csv`.
+3. one row is written to `results/perf_summary.csv` and the per-frame details to `results/perf/<tag>/<dataset>/run_XX.csv`. The GPU power trace of the run is saved next to it, in `power_XX.csv` (`t_s`, `power_W`, `query_ms`).
 
 Important points:
 - **Images are loaded into RAM before the measurement** (`--preload`, 300 images by default, reused in a loop). So we measure the model (pre-processing + inference + post-processing), not disk reads. The capture stage is part of the parallel pipeline and is measured separately.
@@ -69,6 +69,14 @@ Important points:
 - `--power-mode` is just a label stored in the results (`AC`, `battery`, `cap-60W`...). The setting itself is applied before launching, for example `sudo nvidia-smi -pl 60`.
 - `--cooldown 30` adds a pause between two runs, to limit the effect of heating.
 - Main columns: `latency_mean_ms`, `latency_p95_ms`, `cuda_event_mean_ms`, `pre/infer/post_mean_ms`, `fps`, `energy_gpu_J_per_frame`, `energy_cpu_J_per_frame`, `energy_total_J_per_frame`, `gpu_power_avg_W` and the GPU temperature at the start and end.
+
+### How GPU energy is measured (since 2026-12-01)
+
+- **GPU energy = integral of the NVML power samples** over the measurement window (trapezoidal rule, one sample every 20 ms; the instantaneous power is used when the driver exposes it, `gpu_power_source = instant`, else the averaged power, `average`). `gpu_power_avg_W` is this energy divided by the window.
+- **The NVML cumulative energy counter is only a cross-check**, never the reported value: on the RTX 5060 laptop under WSL2 its deltas implied 78–6,177 W on a 92 W GPU (`results yolo/`, 2026-11-28), which made the first YOLO11n energy numbers unusable. It is stored in `gpu_energy_counter_J` and `gpu_energy_counter_ratio` (counter / integral).
+- **`gpu_energy_check`** says whether a value can be used: `ok` (counter within 20 % of the integral), `no_counter`, `counter_disagrees` (integral kept, counter not trusted: say so in the paper), or `trace_invalid:<reason>`, in which case the energy is **NaN**. A trace is invalid with fewer than 10 samples, a gap over 1 s, a query slower than 100 ms, a query error, or a sample above 1.5 × the power limit.
+- Use runs of **at least 10 s** (a warning is printed below): the averaged NVML power blurs about one second at each edge of the window. 1,000 frames of TensorRT YOLO11n last only about 3 s; use `--frames 10000` or more for it.
+- Results measured before this change (`gpu_energy_source = nvml_counter`) used the counter and must not be mixed with the new ones (`nvml_power_integral`).
 
 ## 3. Pipelines and video streams: `stream`
 
@@ -251,7 +259,7 @@ python3 evaluation/run.py report --baseline yolo26n-pytorch-fp32-640
 ## Known limitations
 
 - **Mac (Apple Silicon)**: no energy counter, so energy shows up as NaN. There are no CUDA events either: latency is measured with the wall clock and `torch.mps.synchronize()`. The Mac is used to develop and test the workflow. **The numbers in the final report must come from the NVIDIA laptop.**
-- NVML energy covers **the whole card** during the measurement window, idle consumption included. To compare configurations, keep the same conditions: same power mode, cooled-down GPU, no other heavy program running in parallel.
+- NVML power covers **the whole card** during the measurement window, idle consumption included. To compare configurations, keep the same conditions: same power mode, cooled-down GPU, no other heavy program running in parallel.
 - The VisDrone and MOT17 mAPs are for **comparing configurations with each other**. Because of the class mapping, they are not comparable to the official leaderboards of these benchmarks.
 - The `threaded` pipeline has only been tested on the Mac (MPS). Its CUDA code (pinned memory, dedicated stream, completion event) still needs to be validated on the NVIDIA laptop.
 - For INT8 calibration, use images from **COCO train2017** and never val2017, otherwise the mAP is biased.

@@ -22,7 +22,7 @@ python3 -m pytest tools/tests -q          # 11 fixture tests
 - **Video check:** `processing_fps` must equal `frames / runtime_seconds`, within 0.1 % to allow rounding.
 - **Unit of analysis = run:** `median`, `mean`, `std` and the **95 % Student-t interval of the mean over runs** (n−1 degrees of freedom). One run gives no interval.
 - **p95:** `latency_p95_ms` is the per-run p95, summarised across runs. `latency_p95_ms_pooled` pools all frames, but only from per-frame files that **reconcile** with their summary row (same row count, mean and p95). It has no interval, because frames are not independent.
-- **Energy:** missing energy stays missing (`n_available = 0`, NaN). Only `energy_gpu_J_per_frame` is reported, with `gpu_energy_source`. `energy_total_J_per_frame` is never reported.
+- **Energy:** missing energy stays missing (`n_available = 0`, NaN). Only `energy_gpu_J_per_frame` is reported, with `gpu_energy_source` (`nvml_power_integral` since 2026-12-01, `nvml_counter` before: never pool the two; with the integral, keep only runs whose `gpu_energy_check` is not `trace_invalid:*`). `energy_total_J_per_frame` is never reported.
 - **Groups:** groups are never mixed across session, device, power mode, dataset or timing scope. Each summary row carries its `scope`.
 
 ## Outputs (`results/analysis/`)
