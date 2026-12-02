@@ -38,6 +38,6 @@ for ax, (col, lab) in zip(axes, panels):
     ax.set_xlabel("Objects per batch")
     ax.set_ylabel(lab)
     ax.yaxis.grid(True, color=GRID, lw=0.6)
-axes[0].legend(frameon=False, fontsize=7)
+axes[0].legend(frameon=False, fontsize=8)
 fig.tight_layout()
 fig.savefig(os.path.join(HERE, "fig3_scalability.pdf"), bbox_inches="tight")

@@ -1,0 +1,25 @@
+\section{Introduction}
+
+Autonomous drones increasingly rely on on-board perception: detecting obstacles and targets, and, for inspection, landing or aerial manipulation, estimating the 3D pose and size of nearby objects. Perception must run on the vehicle, because off-loading to the cloud adds unpredictable delay and depends on connectivity, and it must fit two budgets. The latency budget follows from speed: at 10\,m/s a drone moves 1\,m during 100\,ms of processing \refx{citable source}. The power budget follows from the battery: embedded accelerators typically offer 5--15\,W \refx{citable source}.
+
+For 2D detection, the community has a well-established deployment recipe: compact one-stage detectors, compiled into FP16 or INT8 engines with TensorRT on embedded GPUs, with capture, inference and post-processing overlapped in a pipeline \refx{drone detection deployment works}. Richer perception is far heavier. Recent category-level 6D pose estimators reach their accuracy by lifting features of a frozen vision foundation model onto the observed point cloud and decoding them with a Mixture-of-Experts (MoE) transformer; F2G-Pose~\cite{f2gpose}, for example, combines a ViT-L backbone (RADIO v2.5-L~\cite{radio25}), a DGCNN tokenizer~\cite{dgcnn} with custom CUDA operators and an eight-block MoE transformer, and was only evaluated on a desktop RTX~4090.
+
+This paper asks whether, and how far, the drone deployment recipe transfers to such a model: which parallelization techniques apply to which stage, what they gain in latency, throughput and energy, what they cost in accuracy, and whether a detection-plus-pose chain can fit a drone budget. We answer with measurements on a real GPU and repeated, balanced runs. Figure~\ref{fig:overview} gives an overview. Our contributions are:
+
+\begin{itemize}
+\item A stage-level profile of F2G-Pose and a profiling-guided parallelization: the backbone, the largest stage (72.3 of 120.8\,ms per object on an RTX~5060 laptop GPU), is compiled into a TensorRT engine; the MoE layers are batched; the k-nearest-neighbour search of the pre-processing is moved to the GPU; the objects of a frame are processed together. The compiled backbone (FP32) and the batched MoE make F2G-Pose 1.80\x{} faster (120.8 $\rightarrow$ 67.1\,ms per object) \tbd{final cumulative speed-up with GPU pre-processing and batching, energy and AUC50}.
+\item A correctness gate for compiled reduced precision: the exported graph is validated with ONNX Runtime and the engine's features and outputs are compared with the original model before any timing. During development, it showed that an 11-point accuracy loss we first attributed to FP16 came from a fused-attention export; on the RTX~5060, the output-level check rejects the FP16 engine (1.008\,mm shape error against a 1\,mm limit), so we use FP32.
+\item A synchronization-free batched implementation of the MoE layers, numerically equivalent to the original, that removes 64 GPU-to-CPU synchronizations per object: the MoE transformer becomes 4.4\x{} faster (17.8 $\rightarrow$ 4.0\,ms) and F2G-Pose 1.13\x{} faster end to end, for 256\,MiB of packed expert weights.
+\item A scalability study of object-level data parallelism: throughput as a function of the number of objects processed per batch \tbd{result of the scalability experiment}.
+\item A detector baseline and drone-budget analysis: TensorRT FP16 makes YOLO11n 3.1\x{} faster with 68\,\% less GPU energy and unchanged mAP, INT8 adds nothing; we estimate the frame rate of the full chain on one GPU.
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} presents the profiling and the parallelization strategy, Section~\ref{sec:exp} reports the experiments and Section~\ref{sec:concl} concludes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
+\caption{Perception chain and where each optimization applies. Colours show where each stage runs; notes under the boxes name the optimization.}
+\Description{Block diagram: RGB-D frame, YOLO11n detector in TensorRT FP16, then per object CPU pre-processing, RADIO backbone in TensorRT FP32, lifting and DGCNN, batched MoE transformer and heads in PyTorch on the GPU.}
+\label{fig:overview}
+\end{figure*}

@@ -25,7 +25,8 @@ In `main.tex`, red `[TBD: â€¦]` marks a measurement still to fill, red `[REF: â€
 - Fig. 3: after A2, run `python3 figures/plot_scalability.py scalability.csv` (columns in the script header).
 - Fig. 5: done (`figures/fig5_yolo_energy.pdf`).
 - Fig. 6: done (`figures/fig6_budget.pdf`); add the batched configuration once measured.
-- Fig. 4 is done (`figures/speed_accuracy_v1.pdf`).
+- Fig. 4: done, redrawn at column width (`figures/fig4_yolo_speed_accuracy.pdf`).
+- All figures: text is 8 pt or more at printed size (template rule). Regenerate with `python3 figures/make_figures.py`.
 
 ## References (person B)
 
@@ -34,10 +35,14 @@ In `main.tex`, red `[TBD: â€¦]` marks a measurement still to fill, red `[REF: â€
 - 1â€“2 MoE inference systems.
 - F2G-Pose: full reference, and verify 28 FPS on RTX 4090 and AUC50 28.19 in the paper.
 - Verify every entry in `references.bib` (all are marked TO VERIFY or TO COMPLETE).
+- Template rule: every reference lists all authors (no "and others"), a year and a venue; a URL or DOI alone is not enough. `yolo11` and `tensorrt` are URL-only today, and `f2gpose` is a placeholder.
 
 ## Submission
 
-- Replace the `\documentclass` line with the official PPoPP 2026 template if it differs; keep anonymous mode with line numbers.
+- Done: the paper uses the course template (`acmart` v2.20, sigplan, 10pt, `sections/*.tex`). The `review` option is added because the course requires visible line numbers.
+- Appendix: the course allows one, PPoPP does not. It is kept (`sections/appendix.tex`); remove the two lines at the end of `main.tex` if the course asks for strict PPoPP rules.
+- Confirm the generative-AI disclosure in the acknowledgments (hidden in the anonymous version, shown in the camera-ready).
+- Check that the PDF metadata has no author name.
 - Check the 10-page limit for the main content once the figures are in.
 - Anonymity pass: no names, repository links or identifying paths.
 - OpenReview fields: title, keywords, TL;DR, abstract, PDF.

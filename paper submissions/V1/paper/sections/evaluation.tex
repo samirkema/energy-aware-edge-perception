@@ -1,0 +1,191 @@
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Setup}
+
+\begin{table}[t]
+\caption{Platform. All reported results come from this GPU.}
+\label{tab:platform}
+\small
+\begin{tabular}{p{0.3\linewidth}p{0.62\linewidth}}
+\toprule
+GPU & NVIDIA GeForce RTX 5060 Laptop GPU (8\,GB, 91.8\,W limit), Ubuntu 22.04 on WSL2 \\
+F2G-Pose & PyTorch 2.7.1 + CUDA 12.8, TensorRT 10.9.0.34; FP32, TF32 off \\
+YOLO11n & PyTorch 2.14.1 + CUDA 13.0, Ultralytics 8.4.218, TensorRT 10.9, driver 591.91 \\
+Energy & NVML power $\times$ time (counter invalid); F2G-Pose energy \tbd{measure} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Data:} ROPE (Omni6DPose real test)~\cite{omni6dpose}, 10 of 363 scenes, every 50th frame: 872 objects, 39 categories, 185 frames; COCO val2017~\cite{coco} (5,000 images) for detection accuracy and speed.
+\item \textbf{F2G-Pose protocol:} batch 1; one ROPE object; four variants in 4 balanced rounds of 30 warm-up and 100 timed predictions each; speed-up = median of the 4 paired ratios; stage times from separate CUDA-event passes; outputs checked against the original for 3 sampling seeds before timing.
+\item \textbf{YOLO11n protocol:} 300 COCO images preloaded, 100 warm-up, 1,000 timed predictions per run; 5 runs per configuration in rotated order; accuracy once on 5,000 images (conf 0.001).
+\item \textbf{Accuracy of F2G-Pose:} its own evaluator, AUC of 3D IoU at 25/50/75\,\%, rotation and translation error.
+\end{itemize}
+
+\subsection{F2G-Pose: speed-up, profile and accuracy}
+\label{sec:f2g}
+
+\begin{table}[t]
+\caption{F2G-Pose end to end on the RTX 5060, four variants in 4 balanced rounds of 100 timed predictions (RADIO in TensorRT FP32; rest PyTorch FP32). Provisional timings (Section 3.8).}
+\label{tab:e2e}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Variant & ms/obj. & Speed-up & Range & Mem. (MiB)$^*$ \\
+\midrule
+Original & 120.8 & 1.00\x & -- & 1641 \\
+Batched MoE & 106.5 & 1.13\x & 1.13--1.14 & 1900 \\
+TensorRT RADIO FP32 & 81.7 & 1.48\x & 1.45--1.50 & 420$^*$ \\
+Both & 67.1 & 1.80\x & 1.77--1.83 & 676$^*$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^*$PyTorch peak allocation only; TensorRT engine memory is not included. Speed-up = median of 4 paired ratios; range = per-round ratios. GPU energy per object: \tbd{measure}.
+\end{table}
+
+\begin{table}[t]
+\caption{Component times (ms, separate CUDA-event passes, including stream gaps; CPU pre-processing excluded).}
+\label{tab:stages}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Component & Original & MoE & RADIO & Both \\
+\midrule
+RADIO v2.5-L backbone & 72.3 & 72.4 & 31.9 & 32.0 \\
+Feature lifting & 1.3 & 1.3 & 1.4 & 1.4 \\
+DGCNN tokenizer & 2.8 & 2.8 & 3.1 & 3.0 \\
+Transformer excl.\ MoE & 3.6 & 2.4 & 3.5 & 2.4 \\
+MoE & 17.8 & 4.0 & 17.8 & 4.2 \\
+Decoders & 0.9 & 0.8 & 0.9 & 0.9 \\
+Other model work & 2.1 & 2.2 & 2.3 & 2.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two optimizations compose: together they make F2G-Pose 1.80\x{} faster (120.8 $\rightarrow$ 67.1\,ms per object, Table~\ref{tab:e2e}), more than either alone (1.48\x{} and 1.13\x); adding the MoE to RADIO gives 1.23\x, adding RADIO to the MoE 1.60\x. The backbone remains the largest component even after compilation in FP32 (72.3 $\rightarrow$ 32.0\,ms, 2.26\x, Table~\ref{tab:stages}). The batched MoE is 4.4\x{} faster as a component (17.8 $\rightarrow$ 4.0\,ms) but saves only 14\,ms end to end, because the MoE is about 15\,\% of the baseline time; it costs 256\,MiB of packed expert weights. These timings are provisional: the WSL2 host clocks disagree and 6 of 16 timing passes are flagged; all passes are kept, and an earlier run the same evening (1.85\x) is not preferred (Appendix~\ref{app:rtx}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_stages.pdf}
+\caption{Where the time goes, per variant (RTX 5060). Bars: network components from separate CUDA-event passes (Table~\ref{tab:stages}); tick: end-to-end latency including CPU pre-processing (Table~\ref{tab:e2e}). \tbd{add GPU pre-processing and batching}}
+\Description{Horizontal stacked bars of backbone, MoE and other network time for four variants, with end-to-end latency falling from 120.8 to 67.1 ms.}
+\label{fig:stages}
+\end{figure}
+
+\begin{table}[t]
+\caption{Cumulative ablation: each optimization added to the previous one (RTX 5060).}
+\label{tab:ablation}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & ms/obj. & obj./s & GPU J/obj. & AUC50 \\
+\midrule
+Baseline & 120.8 & \tbdc{} & \tbdc{} & \tbdc{} \\
++ TensorRT RADIO FP32 & 81.7 & \tbdc{} & \tbdc{} & \tbdc{} \\
++ batched MoE & 67.1 & \tbdc{} & \tbdc{} & \tbdc{} \\
++ GPU outlier filter & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} \\
++ per-frame batching & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize \tbd{complete in one interleaved series, 6 runs per configuration, power traces saved}
+\end{table}
+
+\begin{table}[t]
+\caption{Accuracy on ROPE (872 objects).}
+\label{tab:acc}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Configuration & AUC25 & AUC50 & AUC75 & Rot.\,(\textdegree) & Trans.\,(cm) \\
+\midrule
+Original (FP32) & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} \\
+RADIO FP32 + MoE & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} \\
+Final config. & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} & \tbdc{} \\
+Published (full test) & 46.75 & 28.19 & 6.17 & 26.99 & 1.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before timing, the outputs of every variant are compared with the original on one object for three sampling seeds (batched MoE at rtol 1e-4, atol 1e-5; shape within 1\,mm matched RMS); all pass. This is a numerical check, not a dataset accuracy measurement (Table~\ref{tab:acc}).
+
+\subsection{Scalability}
+\label{sec:scal}
+\tbd{to run} Throughput (objects/s), latency per frame and GPU energy per object versus the number of objects processed per batch (1, 2, 4, 8, 16), on the final configuration, with and without the batched MoE (Fig.~\ref{fig:scal}). Expected: near-linear throughput growth while kernels are launch-bound, then saturation once they become compute-bound; we report the batch at which it saturates.
+
+\begin{figure}[t]
+\centering
+\figbox{4cm}{Fig.~3 -- objects/s, latency per frame and J/object vs batch size 1, 2, 4, 8, 16 \tbd{after the scalability run}.}
+\caption{Scalability of object-level data parallelism.}
+\Description{Placeholder for the scalability figure.}
+\label{fig:scal}
+\end{figure}
+
+\subsection{Detector stage (YOLO11n)}
+
+\begin{table*}[t]
+\caption{YOLO11n on the RTX 5060, 640$^2$, batch 1, 5 runs per configuration; energy = mean GPU power $\times$ time.}
+\label{tab:yolo}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Runtime & FPS & Speed-up & Latency (ms) & p95 (ms) & mAP@0.5:0.95 & GPU power (W) & GPU energy (J/frame) \\
+\midrule
+PyTorch FP32 & 100.7 $\pm$ 7.8 & 1.00\x & 9.95 & 15.8 & 38.75 & 37.2 & 0.370 $\pm$ 0.019 \\
+PyTorch FP16 & 91.0 $\pm$ 7.5 & 0.90\x{} (p = 0.08) & 11.03 & 17.3 & 38.73 & 31.3 & 0.346 $\pm$ 0.019 (n.s.) \\
+TensorRT FP16 & 314.1 $\pm$ 9.2 & 3.12\x{} (p = 3e-10) & 3.16 & 4.35 & 38.72 & 37.2 & 0.119 $\pm$ 0.002 ($-$68\,\%, p = 6e-6) \\
+TensorRT INT8 & 291.1 $\pm$ 19.0 & 2.89\x{} (p = 3e-6) & 3.42 & 4.78 & 37.96 & 33.5 & 0.115 $\pm$ 0.007 (= FP16, p = 0.35) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_yolo_speed_accuracy.pdf}
+\caption{YOLO11n throughput (mean $\pm$ SD, 5 runs) and COCO mAP@0.5:0.95.}
+\Description{YOLO11n throughput and COCO mAP for four runtimes.}
+\label{fig:yolo}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_yolo_energy.pdf}
+\caption{YOLO11n GPU energy per frame on the RTX 5060 (mean NVML power $\times$ time, mean $\pm$ SD over 5 runs).}
+\Description{Bar chart of YOLO11n GPU energy per frame: 0.370, 0.346, 0.119 and 0.115 J for PyTorch FP32, PyTorch FP16, TensorRT FP16 and INT8.}
+\label{fig:yoloenergy}
+\end{figure}
+
+Compilation, not precision alone, is the lever for a small detector: TensorRT FP16 is 3.12\x{} faster than PyTorch FP32 with unchanged mAP (38.72 vs 38.75) and 68\,\% less GPU energy per frame at the same power (37.2\,W) (Table~\ref{tab:yolo}, Figs.~\ref{fig:yolo} and~\ref{fig:yoloenergy}); PyTorch FP16 gives no gain, and INT8 neither speeds up the engine (raw GPU compute 1.59 vs 1.57\,ms) nor saves energy, and costs 0.8 points of mAP. Energy savings come from time, not from power.
+
+\subsection{Does the chain fit a drone budget?}
+
+\begin{table}[t]
+\caption{Back-of-the-envelope frame rate of detection + F2G-Pose on the RTX 5060 (sum of latencies measured separately), $\approx$\,4.7 objects per frame.}
+\label{tab:chain}
+\small
+\begin{tabular}{p{0.3\linewidth}p{0.17\linewidth}p{0.17\linewidth}p{0.2\linewidth}}
+\toprule
+ & Baseline & Optimized (current) & + GPU prep + batching \\
+\midrule
+Detector (YOLO11n) & 9.95\,ms (PyTorch FP32) & 3.16\,ms (TensorRT FP16) & 3.16\,ms \\
+F2G-Pose, all objects, sequential & 4.7\,$\times$\,120.8 = 568\,ms & 4.7\,$\times$\,67.1 = 315\,ms & \tbdc{} \\
+Frames per second & $\approx$\,1.7 & $\approx$\,3.1 & \tbdc{} \\
+Distance per frame at 10\,m/s & $\approx$\,5.8\,m & $\approx$\,3.2\,m & \tbdc{} \\
+One tracked object only & 131\,ms $\rightarrow$ 7.6\,Hz & 70\,ms $\rightarrow$ 14.2\,Hz & \tbdc{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_budget.pdf}
+\caption{Drone budget of the detection + pose chain on the RTX 5060: frames per second when the objects of a frame are processed one after the other (sum of measured latencies). \tbd{add the batched configuration}}
+\Description{Frames per second versus objects per frame for the baseline and optimized chains, with a 10 Hz requirement line; at 4.7 objects the chains reach 1.7 and 3.1 fps.}
+\label{fig:budget}
+\end{figure}
+
+With all $\approx$\,4.7 objects of a frame, the current chain reaches about 3 frames per second, i.e.\ about 3\,m flown per frame at 10\,m/s: not enough for obstacle avoidance, but tracking one target object (landing pad, grasp target) already runs at about 14\,Hz, 0.7\,m per update (Table~\ref{tab:chain}, Fig.~\ref{fig:budget}). \tbd{with GPU pre-processing and batching} The laptop GPU draws more than the 5--15\,W of embedded boards: these numbers are an upper bound of what a Jetson-class device would reach.
