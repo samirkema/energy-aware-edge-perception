@@ -42,3 +42,6 @@ coco-dataset.xpynb
 # The figures and summary CSVs used by the paper are copied to "paper submissions/figures/yolo/".
 results yolo/
 yolo_tensorRT_test/
+
+# F2G-Pose RADIO + MoE benchmark is its own GitHub repository, cloned locally
+F2G_Pose_Accelerate/
