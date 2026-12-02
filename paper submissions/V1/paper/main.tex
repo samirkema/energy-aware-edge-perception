@@ -54,12 +54,12 @@ This paper asks whether, and how far, the drone deployment recipe transfers to s
 
 Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} presents the profiling and the parallelization strategy, Section~\ref{sec:exp} reports the experiments and Section~\ref{sec:concl} concludes.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\figbox{4.2cm}{Fig.~1 -- system overview (to draw): drone chain RGB-D frame $\rightarrow$ detector $\rightarrow$ per-object F2G-Pose (pre-processing, RADIO, lifting, DGCNN, MoE transformer, heads); colours: CPU / PyTorch GPU / TensorRT.}
-\caption{Perception chain and where each optimization applies.}
+\includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
+\caption{Perception chain and where each optimization applies. Colours show where each stage runs; notes under the boxes name the optimization.}
 \label{fig:overview}
-\end{figure}
+\end{figure*}
 
 %% =====================================================================
 \section{Related Work}
@@ -175,8 +175,8 @@ The two optimizations compose: together they make F2G-Pose 1.80\x{} faster (120.
 
 \begin{figure}[t]
 \centering
-\figbox{4cm}{Fig.~2 -- stacked stage bars per variant (Original, MoE, RADIO, Both) from Table~\ref{tab:stages} \tbd{add GPU pre-processing and batching}.}
-\caption{Where the time goes, per variant.}
+\includegraphics[width=\linewidth]{figures/fig2_stages.pdf}
+\caption{Where the time goes, per variant (RTX 5060). Bars: network components from separate CUDA-event passes (Table~\ref{tab:stages}); tick: end-to-end latency including CPU pre-processing (Table~\ref{tab:e2e}). \tbd{add GPU pre-processing and batching}}
 \label{fig:stages}
 \end{figure}
 
@@ -256,8 +256,8 @@ TensorRT INT8 & 291.1 $\pm$ 19.0 & 2.89\x{} (p = 3e-6) & 3.42 & 4.78 & 37.96 & 3
 
 \begin{figure}[t]
 \centering
-\figbox{3.5cm}{Fig.~5 -- YOLO11n GPU energy per frame: re-plot panel B (mean power $\times$ time) of energy\_usage\_v1.pdf alone, without the ``preliminary'' banner.}
-\caption{YOLO11n GPU energy per frame.}
+\includegraphics[width=\linewidth]{figures/fig5_yolo_energy.pdf}
+\caption{YOLO11n GPU energy per frame on the RTX 5060 (mean NVML power $\times$ time, mean $\pm$ SD over 5 runs).}
 \label{fig:yoloenergy}
 \end{figure}
 
@@ -284,8 +284,8 @@ One tracked object only & 131\,ms $\rightarrow$ 7.6\,Hz & 70\,ms $\rightarrow$ 1
 
 \begin{figure}[t]
 \centering
-\figbox{3.5cm}{Fig.~6 -- drone budget: frames/s vs objects per frame, with the 10\,Hz (100\,ms) requirement line \tbd{plot}.}
-\caption{Drone budget of the detection + pose chain.}
+\includegraphics[width=\linewidth]{figures/fig6_budget.pdf}
+\caption{Drone budget of the detection + pose chain on the RTX 5060: frames per second when the objects of a frame are processed one after the other (sum of measured latencies). \tbd{add the batched configuration}}
 \label{fig:budget}
 \end{figure}
 

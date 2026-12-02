@@ -20,11 +20,11 @@ In `main.tex`, red `[TBD: â€¦]` marks a measurement still to fill, red `[REF: â€
 
 ## Figures (person B)
 
-- Fig. 1: system overview.
-- Fig. 2: stacked stage bars. The data is in Table 3; add GPU pre-processing and batching once measured.
-- Fig. 3: scalability, after A2.
-- Fig. 5: re-plot panel B of `energy_usage_v1.pdf` alone, without the "preliminary" banner.
-- Fig. 6: drone budget, frames/s vs objects per frame, with the 100 ms line.
+- Fig. 1: done (`figures/fig1_overview.pdf`).
+- Fig. 2: done (`figures/fig2_stages.pdf`); add GPU pre-processing and batching once measured.
+- Fig. 3: after A2, run `python3 figures/plot_scalability.py scalability.csv` (columns in the script header).
+- Fig. 5: done (`figures/fig5_yolo_energy.pdf`).
+- Fig. 6: done (`figures/fig6_budget.pdf`); add the batched configuration once measured.
 - Fig. 4 is done (`figures/speed_accuracy_v1.pdf`).
 
 ## References (person B)
