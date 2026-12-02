@@ -60,6 +60,7 @@
 \usepackage{subcaption}   % 子圖
 \usepackage{listings}     % 程式碼
 \usepackage{xspace}
+\usepackage{array}      % >{\raggedright} column specifiers
 \graphicspath{{figures/}}
 
 \lstset{
@@ -82,6 +83,10 @@
 \newcommand{\refx}[1]{\textcolor{red}{[REF: #1]}}
 \newcommand{\figbox}[2]{\fbox{\parbox[c][#1][c]{0.92\linewidth}{\centering\small\textcolor{gray}{#2}}}}
 \newcommand{\x}{$\times$}
+%% Two-line table header cell, aligned like its column (r by default).
+\newcommand{\twoline}[3][r]{\begin{tabular}[b]{@{}#1@{}}#2\\#3\end{tabular}}
+%% Short TBD marker for table cells.
+\newcommand{\tbdt}{\textcolor{red}{TBD}}
 
 \bibliographystyle{ACM-Reference-Format}
 %\citestyle{acmauthoryear}   % 若要改用 author-year 引用格式

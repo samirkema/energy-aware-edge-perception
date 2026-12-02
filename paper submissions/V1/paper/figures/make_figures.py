@@ -172,8 +172,8 @@ def fig1():
         ("CPU pre-\nprocessing", "CPU", "k-NN filter\non GPU"),
         ("RADIO\nbackbone", "TensorRT (GPU)", "FP32"),
         ("Lifting +\nDGCNN", "PyTorch (GPU)", ""),
-        ("MoE\ntransformer", "PyTorch (GPU)", "batched\nexperts"),
-        ("Pose, size,\nshape heads", "PyTorch (GPU)", ""),
+        ("MoE\nlayers", "PyTorch (GPU)", "batched\nexperts"),
+        ("Output\nheads", "PyTorch (GPU)", ""),
     ]
     fig, ax = plt.subplots(figsize=(7.0, 1.75))
     ax.set_xlim(0, 7.0)

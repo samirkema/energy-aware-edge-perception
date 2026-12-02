@@ -21,7 +21,7 @@ The original MoE layer loops over its 8 experts and, for each, tests on the host
 A frame contains several objects (4.7 on average on our ROPE subset: 872 objects in 185 frames). Instead of one network call per object, all objects of a frame are pre-processed, stacked (fixed shapes: 1,024 points, 336\,$\times$\,336 crop, no padding) and processed in one call, which turns launch-bound batch-1 kernels into larger ones. Scalability is measured as throughput versus objects per batch (Section~\ref{sec:scal}). \tbd{implement and measure}
 
 \subsection{Pipeline parallelism between CPU and GPU}
-For F2G-Pose, CPU pre-processing of object $n+1$ can overlap the network on object $n$, bounding throughput by $\max(\mathrm{CPU},\mathrm{GPU})$ instead of their sum. \tbd{optional: implement and measure, otherwise drop this subsection}
+For F2G-Pose, CPU pre-processing of object $n+1$ can overlap the network on object $n$, so throughput is bounded by the slower of the two stages instead of their sum. \tbd{optional: implement and measure, otherwise drop this subsection}
 
 \subsection{Detector engines}
 YOLO11n~\cite{yolo11} (2.6\,M parameters) runs in PyTorch FP32 and FP16 and as TensorRT~\cite{tensorrt} FP16 and INT8 engines (ONNX opset 17, static 640\,$\times$\,640, batch~1, NMS outside the engine; INT8 by post-training calibration on 512 frames).
