@@ -448,7 +448,7 @@ Because the laptop GPU draws substantially more power than 5--15 W embedded modu
   legend style={at={(0.5,1.03)}, anchor=south, draw=none, legend cell align=left}]
 \addplot[domain=1:10, samples=60, thick, sone] {1000/(9.95+118.979*x)};
 \addplot[domain=1:10, samples=60, thick, stwo] {1000/(3.16+65.071*x)};
-\legend{Baseline (PyTorch detector\, original F2G-Pose), Optimized (TensorRT detector\, RADIO FP32\, batched MoE)}
+\legend{Baseline (PyTorch detector{,} original F2G-Pose), Optimized (TensorRT detector{,} RADIO FP32{,} batched MoE)}
 \draw[dashed, gray] (axis cs:1,10) -- (axis cs:10,10);
 \node[font=\footnotesize, gray, anchor=south east] at (axis cs:10,10.2) {10 Hz requirement};
 \draw[dotted, gray] (axis cs:4.7,0) -- (axis cs:4.7,16);
@@ -456,7 +456,7 @@ Because the laptop GPU draws substantially more power than 5--15 W embedded modu
 \node[font=\footnotesize, anchor=south west] at (axis cs:4.8,3.3) {3.2 fps};
 \node[font=\footnotesize, anchor=north west] at (axis cs:4.8,1.6) {1.8 fps};
 \addplot[only marks, sthree, mark=*, mark size=2pt, forget plot] coordinates {(4.7,3.65)};
-\node[font=\footnotesize, sthree, anchor=south east] at (axis cs:4.65,3.7) {3.6 fps, batched};
+\node[font=\footnotesize, sthree, anchor=south west] at (axis cs:4.8,4.5) {3.6 fps, batched};
 \end{axis}
 \end{tikzpicture}
 \caption{Drone budget of the detection + pose chain on the RTX 5060: frames per second when objects in a frame are processed sequentially (sum of measured latencies). Dashed line shows the 10 Hz (100 ms) requirement. The green dot adds whole-frame batching at 4.7 objects (Table~\ref{tab:budget}).}
