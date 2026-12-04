@@ -1,0 +1,574 @@
+\documentclass[sigplan,10pt,review,anonymous]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,decorations.pathreplacing,arrows.meta}
+
+%% Submission settings of the course template: page numbers, no CCS, no ACM
+%% reference block, no copyright/ISBN/DOI footer.
+\settopmatter{printfolios=true,printccs=false,printacmref=false}
+\setcopyright{none}
+\acmYear{2027}
+\acmConference[PPoPP '27]{The 32nd ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming}{March 20--24, 2027}{Salt Lake City, UT, USA}
+\acmISBN{}
+\acmDOI{}
+
+%% Markers: everything still to measure or verify prints in red.
+\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\refx}[1]{\textcolor{red}{[REF: #1]}}
+\newcommand{\tbdt}{\textcolor{red}{TBD}}
+%% Two-line table header cell.
+\newcommand{\twoline}[3][c]{\begin{tabular}[b]{@{}#1@{}}#2\\#3\end{tabular}}
+%% Figure palette (same as the matplotlib figures).
+\definecolor{sone}{HTML}{257DE0}
+\definecolor{stwo}{HTML}{F47230}
+\definecolor{sthree}{HTML}{00B894}
+\pgfplotsset{every axis/.append style={
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize}}}
+
+\begin{document}
+
+\title[Toward On-Board Drone Perception]{Toward On-Board Drone Perception: Profiling-Guided Parallelization of a Foundation-Model 6D Pose Estimator}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{Anonymous}}
+
+\begin{abstract}
+Drones must perceive their surroundings on board within a latency budget set by flight speed and a power budget set by battery capacity. Lightweight 2D detectors can meet this budget once compiled into reduced-precision engines, but richer perception---such as category-level 6D object pose estimation from RGB-D---relies on foundation-model backbones whose compute cost is substantially higher. We study how far profiling-guided parallelization can bring such a model toward a drone budget. Using a stage-level profile of F2G-Pose, we map each bottleneck to a form of parallelism: its frozen RADIO ViT-L backbone is compiled into a TensorRT engine guarded by feature- and output-level correctness checks, its mixture-of-experts (MoE) layers are rewritten as synchronization-free batched kernels, objects within a frame are processed as a batch, and the CPU prepares the next frame while the GPU runs the current one. On a laptop RTX 5060 GPU, compiling the backbone (FP32) and batching the MoE layers make F2G-Pose $1.83\times$ faster end to end ($119.0 \rightarrow 65.1$ ms per object), with outputs matching the original model; the batched MoE lowers GPU energy per object by 4.3\,\% (sampled NVML power; 3.3--5.0\,\% in all four paired rounds), much less than its 13\,\% latency gain because it draws more power, and AUC50 stays unchanged (28.69\,\%) on a 186-object ROPE subset, alone and combined with the compiled backbone. Batching the objects of a frame preserves pose and size outputs for up to six objects per call and leaves AUC50 unchanged within 0.02 points, but with a dynamic-batch backbone engine, near-tied top-2 expert routing amplifies a $6\times10^{-7}$ relative input difference into a 0.47$^\circ$ rotation change on one object. In a single-session ablation over that subset, whole-frame batching adds $1.13\times$ in throughput and CPU prefetch another $1.27\times$, for $2.71\times$ over the original, while each object waits longer for its pose. On the same GPU, TensorRT FP16 accelerates YOLO11n by $3.12\times$ and reduces GPU energy per frame by 68\% without a measurable change in COCO mAP. The detector thus fits a 10 Hz drone budget; the pose estimator, which sustains 4 frames per second at 4--6 objects per frame in a streaming test, does not, and closing that gap requires changing the model, not only its execution.
+\end{abstract}
+
+\keywords{GPU inference, TensorRT, mixed precision, mixture-of-experts, 6D pose estimation, edge computing, drones, energy efficiency}
+
+\maketitle
+
+%% ====================================================================
+\section{Introduction}
+Autonomous drones increasingly rely on on-board perception to detect obstacles and targets and, in inspection, landing, or aerial manipulation, estimate the 3D pose and size of nearby objects. Perception must execute on the vehicle because off-loading to the cloud introduces unpredictable communication delay and depends on network connectivity, and it must satisfy two hardware budgets. The latency budget follows from flight speed: at 10 m/s, a drone moves 1 m during 100 ms of processing, and perception latency directly bounds the safe flight speed~\cite{falanga}. The power budget follows from battery capacity: computation receives only a small share of a drone's power~\cite{hadidi,palossi}, and embedded GPU modules such as Jetson Nano and Jetson Orin Nano run in 5--15 W power modes~\cite{jetsonnano,orinnano}.
+
+For 2D detection, prior UAV systems follow an established deployment recipe: compact one-stage detectors compiled into FP16 or INT8 engines with TensorRT on embedded GPUs, overlapping capture, inference, and post-processing in a pipeline~\cite{vandersteegen,plastiras,tiling,visdrone}. Richer perception is substantially heavier. Recent category-level 6D pose estimators reach their accuracy by lifting features from a frozen vision foundation model onto an observed partial point cloud and decoding them with a mixture-of-experts (MoE) transformer. F2G-Pose~\cite{f2g}, for example, combines a ViT-L backbone (RADIO v2.5-L~\cite{radio}), a DGCNN tokenizer~\cite{dgcnn} with custom CUDA operators, and an eight-block MoE transformer, and was originally evaluated only on a desktop RTX 4090.
+
+This paper asks whether, and how far, the drone deployment recipe transfers to such a model: which parallelization techniques apply to each stage, what they gain in latency, throughput, and GPU energy, what they cost in accuracy, and whether a detection-plus-pose chain can fit a drone budget. We evaluate these questions using repeated, balanced runs on a real GPU. Our answer is negative for now: the detector fits, but the pose estimator does not, because execution-level parallelization removes overhead while most of the remaining cost lies in the model itself, chiefly its compute-bound backbone. Figure~\ref{fig:overview} provides an overview of the chain. Our contributions are:
+\begin{itemize}
+  \item \textbf{Stage-level profile and profiling-guided parallelization of F2G-Pose:} The frozen backbone, the largest stage (72.3 of 119.0 ms per object on an RTX 5060 laptop GPU), is compiled into a TensorRT engine, the MoE layers are batched, and objects within a frame are processed as a batch. Compiling the backbone (FP32) and batching MoE make F2G-Pose $1.83\times$ faster ($119.0 \rightarrow 65.1$ ms per object). In a single-session ablation, batching the objects of a frame raises throughput to $2.13\times$ the original, and overlapping CPU preparation with GPU work (pipeline parallelism) to $2.71\times$.
+  \item \textbf{Correctness gate for compiled reduced precision:} Exported graphs are validated with ONNX Runtime, and engine features and outputs are verified against the original model before timing. During development, this gate revealed that an 11-point AUC50 drop initially attributed to FP16 actually stemmed from exporting PyTorch's fused scaled-dot-product attention. On the RTX 5060, an output-level shape gate rejects the FP16 engine (1.008 mm matched shape RMS against a 1 mm threshold on one of three seeds), so all reported F2G-Pose results use TensorRT FP32.
+  \item \textbf{Synchronization-free batched MoE:} Replaces per-expert host checks and loops with stacked weights and batched tensor contractions, removing the per-expert GPU-to-CPU synchronizations while keeping dense all-expert evaluation numerically equivalent within rtol $=10^{-4}$ (atol $=10^{-5}$). The MoE transformer becomes $4.4\times$ faster ($17.8 \rightarrow 4.0$ ms) and F2G-Pose $1.13\times$ faster end to end with 4.3\,\% less GPU energy per object (a relative estimate from sampled power, consistent in all four paired rounds), requiring 256 MiB of packed expert weights; class-mean AUC50 is unchanged on a 186-object labeled subset (28.69\,\% for the original, the batched MoE, and the batched MoE combined with TensorRT RADIO).
+  \item \textbf{Object-level data parallelism and routing sensitivity:} Batches the objects of a frame (capacities 1, 2, 4, 8, 16). Actual batches of 1--6 objects match per-object outputs within strict tolerances in PyTorch and keep AUC50 unchanged within 0.02 points with a dynamic-batch TensorRT backbone; a stage-level trace shows that near-tied top-2 routing turns tiny engine perturbations into a different expert selection on 1 of 186 objects. Whole-frame batching raises throughput $1.13\times$ and lowers latency per frame from 307 to 271 ms, but each object waits 29\,\% longer, because it completes with its frame; batching gains nothing while the backbone runs in PyTorch.
+  \item \textbf{Detector baseline and drone-budget analysis:} TensorRT FP16 makes YOLO11n $3.12\times$ faster with 68\% less GPU energy per frame and unchanged mAP, while INT8 yields no additional speedup; we analyze the combined detector--pose frame rate against drone latency and power budgets.
+\end{itemize}
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} presents profiling and parallelization strategies, Section~\ref{sec:exp} reports experimental results, and Section~\ref{sec:concl} discusses limitations and conclusions.
+
+%% ====================================================================
+\section{Related Work}\label{sec:related}
+\paragraph{Drone perception on embedded hardware.}
+Prior UAV systems execute compact one-stage detectors on embedded NVIDIA platforms (including Jetson TX2, Xavier/Xavier NX, and Orin-class boards), accelerating inference with TensorRT FP16/INT8 engines, pipelined capture and execution, small-object tiling, and frame skipping with tracking~\cite{vandersteegen,plastiras,tiling,visdrone}. These studies establish embedded 2D detection as a practical baseline; we take their techniques as a starting point and examine how profiling-guided parallelization transfers to an RGB-D category-level 6D pose estimator.
+
+\paragraph{Inference serving, GPU scheduling, and MoE inference.}
+Inference serving and scheduling systems manage DNN workloads on GPUs under latency targets via adaptive batching (Clipper~\cite{clipper}), batch-aware placement (Nexus~\cite{nexus}), predictable bottom-up execution (Clockwork~\cite{clockwork}), model-variant selection (INFaaS~\cite{infaas}), and microsecond-scale kernel preemption (REEF~\cite{reef}). Those systems target multi-tenant servers or clusters for latency and goodput, whereas we optimize a fixed multi-stage workload on a single device for per-inference latency and GPU energy. Furthermore, Mixture-of-Experts inference is typically optimized for large language models via sparse token routing and multi-GPU expert parallelism~\cite{deepspeedmoe,tutel}; we target the opposite regime: a small dense-compute MoE at batch 1 where kernel launch and host synchronization overhead dominate.
+
+\paragraph{Category-level 6D pose estimation.}
+Category-level methods estimate the 3D pose and size of unseen object instances. F2G-Pose~\cite{f2g} lifts frozen RADIO features onto a partial point cloud and decodes them with a DGCNN tokenizer and an MoE transformer, reporting 28 FPS for pose-only inference on an RTX 4090 and AUC50 $= 27.8$ on ROPE~\cite{rope} (28.19 for the released checkpoint). To our knowledge, no prior work profiles or parallelizes such a foundation-model pose estimator for edge budgets or characterizes its GPU energy.
+
+%% ====================================================================
+\section{Profiling and Parallelization Strategy}\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, align=center, font=\footnotesize, inner sep=3pt, text width=1.85cm},
+  cpu/.style={fill=gray!20},
+  torch/.style={fill=sone!20},
+  trt/.style={fill=stwo!20},
+  note/.style={font=\footnotesize\itshape, align=center},
+  arr/.style={-{Stealth[length=2mm]}},
+  node distance=3.5mm]
+  \node[box, fill=white] (frame) {RGB-D\\frame};
+  \node[box, trt, right=of frame] (yolo) {YOLO11n\\detector};
+  \node[box, cpu, right=of yolo] (pre) {CPU pre-\\processing};
+  \node[box, trt, right=of pre] (radio) {RADIO\\backbone};
+  \node[box, torch, right=of radio] (lift) {Lifting +\\DGCNN};
+  \node[box, torch, right=of lift] (moe) {MoE\\layers};
+  \node[box, torch, right=of moe] (heads) {Output\\heads};
+  \foreach \a/\b in {frame/yolo,yolo/pre,pre/radio,radio/lift,lift/moe,moe/heads}
+    \draw[arr] (\a) -- (\b);
+  \node[note, below=1mm of yolo] {FP16};
+  \node[note, below=1mm of radio] {FP32};
+  \node[note, below=1mm of moe] {batched\\experts};
+  \draw[decorate, decoration={brace, amplitude=4pt}] ([yshift=2mm]pre.north west) -- ([yshift=2mm]heads.north east)
+    node[midway, above=5pt, font=\footnotesize] {F2G-Pose: once per object, or once per frame with object batching};
+  % legend
+  \node[draw, fill=gray!20, minimum size=3mm, inner sep=0pt, below=12mm of frame.south west, anchor=north west] (l1) {};
+  \node[font=\footnotesize, right=1mm of l1] (t1) {CPU};
+  \node[draw, fill=sone!20, minimum size=3mm, inner sep=0pt, right=6mm of t1] (l2) {};
+  \node[font=\footnotesize, right=1mm of l2] (t2) {PyTorch (GPU)};
+  \node[draw, fill=stwo!20, minimum size=3mm, inner sep=0pt, right=6mm of t2] (l3) {};
+  \node[font=\footnotesize, right=1mm of l3] {TensorRT (GPU)};
+\end{tikzpicture}
+\caption{Perception chain and where each optimization applies. Colors indicate execution location (CPU, PyTorch GPU, TensorRT GPU), and annotations below each block note the optimization.}
+\Description{Seven boxes from RGB-D frame to output heads: YOLO11n and the RADIO backbone run in TensorRT, pre-processing on the CPU, and lifting, DGCNN, MoE layers and heads in PyTorch on the GPU.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Workload and Profile}
+A perception step takes an RGB-D frame, detects objects in 2D, and runs F2G-Pose for each detected object. The pose path comprises CPU pre-processing (back-projection of masked depth, statistical outlier filtering, point sampling, and image cropping), host-to-device upload, RADIO v2.5-L (ViT-L, 336 px; feature maps from layers 8, 16, and 23), feature fusion and lifting onto 1{,}024 points, a DGCNN tokenizer (custom CUDA operators), an eight-block MoE transformer (8 experts, top-2 routing, 128 tokens of width 512), and pose, size, and shape heads. GPU stages are timed with CUDA events and CPU stages with wall-clock timing. An initial development profile (Appendix~\ref{app:t4}) determined optimization order. On the RTX 5060, RADIO takes 72.3 ms and MoE takes 17.8 ms out of 119.0 ms per object (Table~\ref{tab:components}); CPU pre-processing takes 13.6 ms per object on this machine, and the exact $k$-d tree query of the outlier filter is 49.9\,\% of it (6.8 ms; separate component and \texttt{cProfile} passes of the combined configuration). We do not optimize this stage on the RTX 5060: an exact GPU version of the filter was validated only on the development T4 (Appendix~\ref{app:t4}).
+
+\subsection{Accelerator Parallelism: Compiling the Backbone with TensorRT}
+\paragraph{Decomposition and stream execution.}
+Only the frozen backbone is a static graph. It is wrapped to return the three feature maps consumed by F2G-Pose, exported to ONNX (opset 17, dynamic batch), and compiled into a TensorRT engine (profile tuned for batch 1, cached per GPU and TensorRT version). The DGCNN (custom CUDA operators) and MoE transformer (data-dependent routing) remain in PyTorch.
+
+\begin{table}[t]
+\caption{Platform configuration. All reported results come from this GPU.}
+\label{tab:platform}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\toprule
+Component & Specification \\
+\midrule
+GPU & NVIDIA GeForce RTX 5060 Laptop GPU (8 GB, 8,151 MiB reported; 91.8 W limit) \\
+OS & Ubuntu 22.04 on WSL2 (kernel 6.6.87.2); Python 3.10.12 \\
+F2G-Pose & PyTorch 2.7.1, CUDA 12.8, TensorRT 10.9.0.34; FP32, TF32 off \\
+YOLO11n & PyTorch 2.14.1, CUDA 13.0, Ultralytics 8.4.218, TensorRT 10.9, driver 591.91 \\
+Energy & NVML power integrated over time (cumulative counter invalid under WSL2 and native Windows); GPU-only, no external meter (Section~\ref{sec:energy}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The engine is enqueued on PyTorch's current CUDA stream and reads and writes PyTorch tensors directly, adding no host synchronization or memory copy between the backbone and downstream layers while releasing 1.2 GB of PyTorch backbone weights from GPU memory.
+
+\paragraph{Correctness gate for compiled reduced precision.}
+During development, our first FP16 engine ran $6.8\times$ faster but reduced ROPE AUC50 from 29.6 to 18.4. Feature-level comparisons revealed cosine similarities of 0.75/0.48/0.45 (layers 8/16/23) against the original features across every TensorRT precision, FP32 included: the fault was the ONNX export of PyTorch's fused scaled-dot-product attention, not FP16 quantization. Exporting attention as explicit matrix multiplication and softmax restored feature cosine similarity to $\geq 0.9996$ even in FP16 (Appendix~\ref{app:t4}). Every compiled engine is therefore validated with ONNX Runtime and gated by feature cosine similarity ($\geq 0.99$) against PyTorch on real objects before timing. On the RTX 5060, we add an output-level gate comparing predicted pose and shape against the original model (matched shape RMS within 1 mm): the integrated FP16 engine failed this check on one of three sampling seeds (1.008 mm), so all reported results use TensorRT FP32, which passes.
+
+\subsection{Synchronization-Free Batched Mixture-of-Experts}
+The original MoE layer loops over its eight experts and, for each expert, tests on the host whether any token was routed to that expert before running the expert on all 128 tokens. This host-side conditional on a GPU tensor forces a GPU-to-CPU synchronization for each expert in each block and launches 16+ small matrix products per block. Even though routing is top-2, expert computation is dense: every token passes through all eight experts, and routing weights zero out unselected expert contributions.
+
+We stack the eight experts' weights and biases once at load time (outside the timed window) and replace the per-expert loop with batched tensor contractions. Given input $X \in \mathbb{R}^{B\times N\times D}$ and a dense routing tensor $R \in \mathbb{R}^{B\times N\times E}$ containing normalized top-2 weights and zeros elsewhere, the block output is:
+\[
+Y_{bnd} = \sum_{e=1}^{E} R_{bne}\,\bigl[\mathrm{MLP}_e(X_{bn})\bigr]_d .
+\]
+Using three batched einsum contractions removes these per-expert host synchronizations while performing the same expert FLOPs as the original in the common case where every expert receives at least one token. Outputs match the original up to floating-point summation order ($\approx 10^{-6}$ in FP32) and pass pre-timing verification across three sampling seeds at rtol $=10^{-4}$ and atol $=10^{-5}$. The packed weights require 256 MiB of additional GPU memory, accelerate the MoE transformer $4.4\times$ ($17.8 \rightarrow 4.0$ ms), and speed up F2G-Pose by $1.13\times$ end to end (Section~\ref{sec:fexp}).
+
+\paragraph{Implementation scope and memory cost.}
+The batched MoE keeps the original top-2 routing unchanged and still evaluates all eight experts densely for every token; only the host-side per-expert checks and loops are replaced. The packed expert weights add $256.375$~MiB of GPU memory. Per-object pose and size outputs pass the pre-timing checks, and the dataset-level effect on accuracy on a labeled ROPE subset is reported in Section~\ref{sec:moe-accuracy}.
+
+\subsection{Object-Level Data Parallelism}
+Frames contain multiple objects (4.7 on average on our ROPE subset: 872 objects across 185 frames). Instead of one network invocation per object, pre-processed objects of a frame are stacked (fixed shapes: 1{,}024 points, $336\times336$ crop, no padding) and executed in a single batched call, converting launch-bound batch-1 kernels into larger batched kernels. The batch capacity is the maximum number of objects per call; a frame with fewer objects yields a smaller actual batch. Batched execution of the backbone requires a separate dynamic-batch TensorRT engine (optimization profile min/opt/max $=1/4/6$), which is validated against the original model like the batch-1 engine. Section~\ref{sec:scale} evaluates capacities 1, 2, 4, 8 and 16.
+
+\subsection{Pipeline Parallelism: CPU Prefetch}
+CPU preparation of a frame (each object's point cloud and image crop) takes about 65 ms and does not shrink with batching. A worker thread therefore prepares frame $n+1$ while the GPU runs frame $n$, through a bounded queue of one or two prepared frames; a worker process gives the same throughput. The GPU work and its order are unchanged, and predictions are identical to those of the sequential pipeline. Once the GPU is the bottleneck, a deeper queue cannot raise throughput, and prepared frames only wait longer for the GPU.
+
+\subsection{Detector Engines}
+YOLO11n~\cite{yolo} (2.6 M parameters) is evaluated in PyTorch FP32 and FP16 and as TensorRT~\cite{trt} FP16 and INT8 engines (ONNX opset 17, static $640\times640$ batch 1, NMS outside the engine; INT8 produced via post-training calibration on 512 frames).
+
+\subsection{Measurement Protocol}
+Each configuration is warmed up and measured over repeated runs, recording stage times, end-to-end latency, and throughput. GPU energy is estimated by integrating sampled NVML power over the timed interval (or mean GPU power $\times$ elapsed time); under WSL2, the cumulative NVML energy counter is invalid and is not used. CPU energy is unavailable on our platform. F2G-Pose variants (original, batched MoE, TensorRT RADIO, and both) are timed in 4 balanced rounds of 30 warm-up and 100 timed predictions each, reporting the median of the 4 paired speedups and separate CUDA-event passes for component times.
+
+
+%% ====================================================================
+\section{Experiments}\label{sec:exp}
+\subsection{Setup}\label{sec:setup}
+All experiments run on the platform of Table~\ref{tab:platform}.
+\begin{itemize}
+  \item \textbf{Datasets:} ROPE (Omni6DPose real test)~\cite{rope}, 10 of 363 scenes, every 50th frame (872 objects across 39 categories and 185 frames) to count objects per frame, and a labeled two-scene subset (37 frames, 186 objects) for pose accuracy; COCO val2017~\cite{coco} (5{,}000 images) for detection accuracy and speed.
+  \item \textbf{F2G-Pose protocol:} Batch 1 on one ROPE object across four variants in 4 balanced rounds (30 warm-up, 100 timed predictions per round); speedup is the median of the 4 paired ratios; component times come from separate CUDA-event passes; numerical equivalence against the original model is verified on 3 sampling seeds before every timing run.
+  \item \textbf{YOLO11n protocol:} 300 preloaded COCO images, 100 warm-up, and 1{,}000 timed predictions per run across 5 runs in rotated order; accuracy evaluated once on all 5{,}000 images (conf $=0.001$).
+  \item \textbf{Accuracy metrics:} F2G-Pose's native evaluator reports AUC of 3D IoU at 25/50/75\% alongside mean rotation ($^\circ$) and translation (cm) errors.
+\end{itemize}
+
+\subsection{F2G-Pose: Speedup, Profile, and Accuracy}\label{sec:fexp}
+On the RTX 5060, TensorRT RADIO (FP32) and batched MoE compose cleanly: together they make F2G-Pose $1.83\times$ faster ($119.0 \rightarrow 65.1$ ms per object, Table~\ref{tab:latency}, Figure~\ref{fig:breakdown}), exceeding either optimization alone ($1.51\times$ and $1.13\times$); adding batched MoE to TensorRT RADIO yields $1.21\times$, and adding TensorRT RADIO to batched MoE yields $1.61\times$ (ratios of mean latencies). The RADIO backbone remains the dominant stage even after FP32 TensorRT compilation ($72.3 \rightarrow 32.0$ ms, $2.26\times$, Table~\ref{tab:components}). Batched MoE accelerates its stage $4.4\times$ ($17.8 \rightarrow 4.0$ ms) and saves $\approx 14$ ms end to end (since MoE represents $\approx 15\%$ of baseline latency) at the cost of 256 MiB of packed expert weights. Table~\ref{tab:ablation} adds the optimizations one at a time in a single session over the 186-object labeled subset: the same two optimizations give $1.89\times$ in throughput, whole-frame batching brings the total to $2.13\times$, and CPU prefetch to $2.71\times$.
+
+Prior to timing, all variants pass output checks on one object across three seeds (batched MoE at rtol $=10^{-4}$, atol $=10^{-5}$; matched shape RMS within 1 mm); dataset-level ROPE accuracy is tracked in Table~\ref{tab:accuracy}.
+
+\paragraph{Batched MoE preserves accuracy on a labeled subset.}\label{sec:moe-accuracy}
+On a labeled two-scene ROPE subset (37 frames, 186 objects, zero exclusions), the batched MoE leaves class-mean 3D~IoU AUC50 unchanged relative to the original model ($28.6857\%$ for both; Table~\ref{tab:accuracy}, Appendix~\ref{app:d}). Both variants used the same FP32 settings (TF32 off), batch size~1, and seed~0, and per-object pose and size checks pass. The combined configuration (TensorRT RADIO FP32 + batched MoE) also reaches $28.6857\%$ on all 186 objects with zero exclusions and passes the same strict per-object pose and size checks; the backbone engine and all eight MoE modules execute on every object. The evaluator predicts pose and size only (shape reconstruction disabled), so this result does not cover shape quality.
+
+\begin{table}[t]
+\caption{F2G-Pose end-to-end latency and peak PyTorch memory on the RTX 5060 (4 balanced rounds of 100 timed predictions; RADIO in TensorRT FP32, rest PyTorch FP32).}
+\label{tab:latency}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Variant & \twoline[r]{Time}{(ms/obj.)} & Speedup & \twoline[r]{Peak mem.}{(MiB)$^*$} \\
+\midrule
+Original & 119.0 & $1.00\times$ & 1641 \\
+Batched MoE & 104.9 & $1.13\times$ & 1900 \\
+TensorRT RADIO & 79.0 & $1.51\times$ & 420 \\
+Both & 65.1 & $1.83\times$ & 676 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize\raggedright Speedup: median of the 4 paired round ratios. $^*$PyTorch peak allocation only; TensorRT engine memory excluded. GPU energy per object: Section~\ref{sec:energy}.\par}
+\end{table}
+
+\begin{table}[t]
+\caption{F2G-Pose component times (ms, separate CUDA-event passes including stream gaps; CPU pre-processing excluded).}
+\label{tab:components}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Component & Original & MoE & RADIO & Both \\
+\midrule
+RADIO v2.5-L backbone & 72.3 & 72.4 & 31.9 & 32.0 \\
+Feature lifting & 1.3 & 1.3 & 1.4 & 1.4 \\
+DGCNN tokenizer & 2.8 & 2.8 & 3.1 & 3.0 \\
+Transformer excl.\ MoE & 3.6 & 2.4 & 3.5 & 2.4 \\
+MoE & 17.8 & 4.0 & 17.8 & 4.2 \\
+Decoders & 0.9 & 0.8 & 0.9 & 0.9 \\
+Other model work & 2.1 & 2.2 & 2.3 & 2.3 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, width=\columnwidth, height=5.2cm, bar width=9pt,
+  symbolic y coords={Both,TensorRT RADIO,Batched MoE,Original},
+  ytick=data, xmin=0, xmax=160, xtick={0,25,50,75,100,125,150},
+  xlabel={Time per object (ms)},
+  axis x line*=bottom, axis y line*=left, ymajorgrids=false, xmajorgrids, grid style={gray!25},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=-1, draw=none, /tikz/every even column/.append style={column sep=2mm}},
+  enlarge y limits=0.18]
+\addplot[fill=sone, draw=white] coordinates {(32.0,Both) (31.9,TensorRT RADIO) (72.4,Batched MoE) (72.3,Original)};
+\addplot[fill=stwo, draw=white] coordinates {(4.2,Both) (17.8,TensorRT RADIO) (4.0,Batched MoE) (17.8,Original)};
+\addplot[fill=sthree, draw=white] coordinates {(10.0,Both) (11.1,TensorRT RADIO) (9.5,Batched MoE) (10.7,Original)};
+\legend{RADIO backbone, MoE, Other network stages}
+\draw[thick] (axis cs:65.1,Both) ++(0,-6pt) -- ++(0,12pt);
+\node[anchor=west, font=\footnotesize] at (axis cs:65.1,Both) {65.1\,ms};
+\draw[thick] (axis cs:79.0,TensorRT RADIO) ++(0,-6pt) -- ++(0,12pt);
+\node[anchor=west, font=\footnotesize] at (axis cs:79.0,TensorRT RADIO) {79.0\,ms};
+\draw[thick] (axis cs:104.9,Batched MoE) ++(0,-6pt) -- ++(0,12pt);
+\node[anchor=west, font=\footnotesize] at (axis cs:104.9,Batched MoE) {104.9\,ms};
+\draw[thick] (axis cs:119.0,Original) ++(0,-6pt) -- ++(0,12pt);
+\node[anchor=west, font=\footnotesize] at (axis cs:119.0,Original) {119.0\,ms};
+\end{axis}
+\end{tikzpicture}
+\caption{Where the time goes per variant on the RTX 5060. Bars show network components from separate CUDA-event passes (Table~\ref{tab:components}); ticks show end-to-end latency including CPU pre-processing (Table~\ref{tab:latency}).}
+\Description{Horizontal stacked bars of backbone, MoE and other network time for four variants, with end-to-end latency falling from 119.0 to 65.1 ms.}
+\label{fig:breakdown}
+\end{figure}
+
+\subsection{GPU Energy of the Batched MoE}\label{sec:energy}
+We measured GPU energy for the original and batched-MoE models (RADIO in PyTorch, FP32) in four alternating pairs of 400 predictions, with at least 10 s of warm-up per pass. Integrating NVML power gives 8.25 J/object for the original (119.6 ms, 69.0 W) and 7.90 J/object for the batched MoE (103.8 ms, 76.1 W), a median paired reduction of 4.3\,\% (3.3--5.0\,\% in each of the four pairs). The batched MoE finishes 13\,\% sooner (12.5--14.1\,\% per pair) but draws 10\,\% more average power (9.8--11.1\,\%), so its energy gain is much smaller than its latency gain. These values use the same method as the detector energy (Table~\ref{tab:yolo}): sampled NVML power integrated over time, GPU only, with no external power meter. The cumulative NVML energy counter cannot serve as a cross-check under WSL2: it disagrees with the power integral by 71--177$\times$ (it would imply 4,905--12,030 W on a 92 W GPU), whereas the sampled power (69--76 W) stays below the 91.8 W limit. The fault is not specific to WSL2 or to our Python binding: on the same laptop and driver (591.91) under native Windows, direct NVML calls imply a 100.8~kW counter-derived power, and \texttt{nvidia-smi} itself logs 5 of 35 samples above 500~W. These idle probes show that this GPU's telemetry can be invalid but not why. Three observations nevertheless support the reduction as a relative estimate. First, the fault lies in the cumulative counter and in idle probes: under load, all 3{,}519 power samples lie between 8.4 and 100.1~W, without the kW- or MW-scale outliers. Second, both variants are measured with the same sensor, in the same process and in alternation, so a constant scale error of the sensor cancels in their ratio. Third, the ratio decomposes into a 13\,\% time reduction, measured with validated host clocks, and a 10\,\% power increase, and all four pairs agree in sign and size. A sensor error that depends on load would not cancel, so we report the 4.3\,\% as a GPU-only relative estimate, not as a calibrated absolute value; whole-system confirmation requires an external power meter.
+
+\subsection{Scalability}\label{sec:scale}
+We stack the pre-processed objects of a frame and run TensorRT RADIO + batched MoE once per batch, varying the batch size over 1, 2, 4, 8 and 16 objects, and measure throughput (objects/s) and latency per frame (Figure~\ref{fig:scale}). We do not report GPU energy for batched execution: we did not repeat the paired energy protocol of Section~\ref{sec:energy} for these configurations, and given the GPU's telemetry faults we do not infer it from latency alone. The labeled subset holds 18 frames with four objects and 19 with six, so capacities 8 and 16 produce actual batches of at most six objects; we report actual batch sizes rather than capacities.
+
+\paragraph{Correctness of batched execution.} With the backbone in PyTorch, original and batched-MoE models at actual batches 1, 2, 4 and 6 match their per-object outputs on all 186 objects within the strict pose and size tolerances of Section~\ref{sec:fexp}, with matching module call counts and no out-of-memory failure. Peak PyTorch allocation at batch 6 is 1{,}921.6~MiB (original) and 2{,}179.6~MiB (batched MoE). With the dynamic-batch TensorRT backbone, AUC50 is unchanged at 28.69\,\% for capacities 1, 2, 8 and 16 and moves to 28.70\,\% at capacity 4, identically with and without batched MoE (Table~\ref{tab:accuracy}); all 186 objects are evaluated with zero exclusions. The capacity-4 change comes from one flashlight, symmetric about its $y$ axis, whose predicted axis is reversed (179.7$^\circ$ from the ground truth). The symmetry calibration of the official evaluator is then ill-conditioned: a $3.4\times10^{-5}$\,$^\circ$ prediction change becomes a 3.6$^\circ$ change of the calibrated box, and random rotations of $10^{-6}$ rad flip its IoU between 0.672 and 0.683. A control object with the same symmetry but a well-aligned axis stays stable. AUC50 is therefore unchanged within the sensitivity of the metric.
+
+\paragraph{Near-tied routing amplifies engine perturbations.} Two of 186 objects nevertheless fail the strict per-object check. Already at batch 1, the new engine changes one object's rotation by 0.47$^\circ$ (translation 0.008~mm, size 0.037~mm). A stage-level trace explains why: in the fourth MoE block, one token's top-2 selection switches from experts 2+4 to 2+7. The two candidate routing probabilities differ by only $2.5\times10^{-7}$ in the original model ($3.0\times10^{-8}$ with the new engine), so a $6.4\times10^{-7}$ relative difference at the MoE input becomes a 6.6\,\% relative difference at its output, and a later block switches another route. When the batched MoE runs this object in a batch of two, the scores tie exactly and the original experts are selected again. The second object changes by only 0.0016$^\circ$ without any route switch. The trace locates the amplification in top-$k$ routing but does not identify which engine kernel causes the initial perturbation. The lesson for compiled MoE models is that a feature-level gate is not sufficient: discrete routing decisions near ties must be checked at the output, per object.
+
+\paragraph{Throughput and latency.} We time each frame from RGB-D data in memory to decoded poses, CPU preparation included, over four rounds with rotated configuration order (one warm-up and two measured sweeps of all 37 frames per configuration; clocks checked throughout). Figure~\ref{fig:scale} shows the results. Batching pays off only once the backbone is compiled: with RADIO in PyTorch, larger batches are no faster than batch 1 ($0.97\times$ for the original, $0.88\times$ for the batched MoE). With TensorRT RADIO and batched MoE, throughput grows from 16.04 objects/s at capacity 1 to 18.78 objects/s for whole frames ($1.17\times$). The dynamic-batch engine is about 4\,\% slower than the static batch-1 engine (16.69 objects/s) at batch 1, so the net gain of whole-frame batching over the batch-1 configuration is $1.12\times$ (1.120--1.128$\times$ in every round). The single-session ablation (Table~\ref{tab:ablation}) confirms it at $1.13\times$, $2.13\times$ over the original model. There, latency per frame falls by 12\,\% (307 $\rightarrow$ 271 ms), but the mean time until an object's pose is ready rises by 29\,\% (211 $\rightarrow$ 271 ms), because every object now completes with its whole frame. PyTorch's peak allocation grows from 678 to 958~MiB (TensorRT memory excluded). CPU preparation stays at about 65 ms per frame, about a quarter of a batched frame, and batching does not reduce it.
+
+\paragraph{Pipeline parallelism.} Prefetching the next frame on a CPU worker hides this preparation: throughput rises another $1.27\times$ over whole-frame batching (18.71 $\rightarrow$ 23.65 objects/s, $2.72\times$ over the original), and GPU time per frame becomes the limit. Queue depth 1 gives the same throughput as depth 2 ($2.71\times$) with a much shorter frame latency (418 instead of 623 ms). This test feeds frames as fast as possible, so prepared frames wait in the queue for the GPU and frame latency rises; the streaming test of Section~\ref{sec:budget} shows the latency that a camera would see.
+
+\begin{table}[t]
+\caption{Cumulative ablation on the RTX 5060, measured in one session: each optimization added to the previous row (labeled subset, 37 frames, 186 objects; pose and size; FP32, TF32 off; seven rounds in a cyclic Latin-square order, two measured sweeps each). Objects/s and speedups are medians of same-round ratios; latencies are pooled means from RGB-D in memory to decoded poses, CPU preparation included.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Configuration & \twoline[r]{Obj.}{/s} & \twoline[r]{$\times$}{orig.} & \twoline[r]{$\times$}{prev.} & \twoline[r]{Frame}{(ms)} & \twoline[r]{Object}{(ms)} \\
+\midrule
+Original & 8.73 & 1.00 & -- & 575 & 371 \\
++ TensorRT RADIO & 13.60 & 1.55 & 1.55 & 372 & 250 \\
++ Batched MoE & 16.54 & 1.89 & 1.21 & 307 & 211 \\
++ Frame batching$^{*}$ & 18.71 & 2.13 & 1.13 & 271 & 271 \\
++ Prefetch, depth 2 & 23.65 & 2.72 & 1.27 & 623 & 623 \\
++ Prefetch, depth 1$^{\dagger}$ & 23.78 & 2.71 & 1.28 & 418 & 418 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize\raggedright Object: mean time until an object's pose is available. $^{*}$Dynamic-batch engine, whole frames of 4--6 objects. $^{\dagger}$Compared with frame batching, like depth 2. Batched MoE alone (PyTorch RADIO) gives $1.13\times$ over the original in the same session. The $1.83\times$ of Table~\ref{tab:latency} is the per-object latency of one repeated object through the full pipeline; this table measures throughput over the whole subset, pose and size only.\par}
+\end{table}
+
+\begin{table}[t]
+\caption{F2G-Pose pose accuracy (class-mean AUC50 of 3D IoU) on the labeled two-scene ROPE subset (37 frames, 186 objects, zero exclusions; FP32, TF32 off, batch 1 unless noted, seed 0).}
+\label{tab:accuracy}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\toprule
+Variant & AUC50 (\%) \\
+\midrule
+Original & 28.69 \\
+Batched MoE & 28.69 \\
+TensorRT RADIO + batched MoE & 28.69 \\
+Per-frame batching, capacity 1/2/8/16$^\ddagger$ & 28.69 \\
+Per-frame batching, capacity 4$^\ddagger$ & 28.70 \\
+\midrule
+Released model, full test$^\dagger$ & 28.19 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize\raggedright $^\dagger$Released F2G-Pose checkpoint on the full ROPE test set, from the authors' code release (the F2G-Pose paper reports 27.8~\cite{f2g}); not directly comparable with our subset. $^\ddagger$Dynamic-batch TensorRT RADIO, with and without batched MoE (identical AUC50); the $+0.016$-point change at capacity 4 comes from one flashlight whose predicted symmetry axis is almost exactly reversed (179.7$^\circ$); there, the official IoU flips between 0.672 and 0.683 under rotations of $10^{-6}$ rad, so the change is metric sensitivity, not an accuracy gain.\par}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\pgfplotsset{scalestyle/.style={
+  width=\columnwidth, height=3.9cm, xmin=0.7, xmax=4.3,
+  xtick={1,2,3,4}, axis x line*=bottom, axis y line*=left,
+  ymajorgrids, grid style={gray!25}, every axis plot/.append style={thick, mark size=1.8pt}}}
+\begin{axis}[scalestyle, name=top, xticklabels={}, ymin=6, ymax=21, ytick={8,12,16,20},
+  ylabel={Objects/s},
+  legend style={at={(0.5,1.03)}, anchor=south, draw=none, legend columns=3}]
+\addplot[sone, mark=*] coordinates {(1,8.82) (2,8.40) (3,8.64) (4,8.58)};
+\addplot[stwo, mark=square*] coordinates {(1,10.03) (2,8.85) (3,8.91) (4,8.88)};
+\addplot[sthree, mark=triangle*] coordinates {(1,16.04) (2,17.62) (3,18.44) (4,18.78)};
+\addplot[only marks, black, mark=x, mark size=3pt] coordinates {(1,16.69)};
+\legend{Original, Batched MoE, TRT RADIO + MoE, Batch-1 engine}
+\end{axis}
+\begin{axis}[scalestyle, at={(top.south)}, anchor=north, yshift=-0.35cm,
+  xticklabels={1, 2, 4, 8 / 16}, ymin=180, ymax=640, ytick={200,300,400,500,600},
+  xlabel={Batch capacity (actual batches: 1, 2, 2--4, 4--6 objects)}, ylabel={Latency (ms)}]
+\addplot[sone, mark=*] coordinates {(1,569.20) (2,598.43) (3,582.33) (4,586.59)};
+\addplot[stwo, mark=square*] coordinates {(1,501.09) (2,568.11) (3,563.77) (4,566.23)};
+\addplot[sthree, mark=triangle*] coordinates {(1,313.49) (2,285.14) (3,272.42) (4,268.00)};
+\addplot[sthree, dashed, mark=triangle] coordinates {(1,221.04) (2,225.27) (3,247.10) (4,278.97)};
+\node[font=\footnotesize, sthree, anchor=south east] at (axis cs:4,282) {per object};
+\node[font=\footnotesize, sthree, anchor=north east] at (axis cs:4,264) {per frame};
+\end{axis}
+\end{tikzpicture}
+\caption{Scalability of object-level data parallelism on the RTX 5060 (186 objects, 37 frames, FP32; median of four rounds for objects/s, pooled means for latency). Top: throughput. Bottom: latency per frame (solid; RGB-D in memory to decoded poses, CPU preparation included) and mean time until an object's pose is available (dashed). Capacities 8 and 16 coincide, because no frame holds more than six objects. The cross marks the static batch-1 TensorRT engine; the dynamic-batch engine starts about 4\,\% slower.}
+\Description{Two line plots versus batch capacity 1, 2, 4, 8/16. Throughput: original and batched-MoE models stay near 8.4 to 10 objects per second, while TensorRT RADIO plus batched MoE rises from 16.0 to 18.8 objects per second. Latency per frame for the TensorRT configuration falls from 313 to 268 ms while per-object latency rises from 221 to 279 ms.}
+\label{fig:scale}
+\end{figure}
+
+\subsection{Detector Stage (YOLO11n)}
+Compilation, rather than precision reduction alone, drives detector performance: on the RTX 5060, TensorRT FP16 is $3.12\times$ faster than PyTorch FP32 (314.1 vs.\ 100.7 FPS; 3.16 vs.\ 9.95 ms) with unchanged COCO mAP@0.5:0.95 (38.72\% vs.\ 38.75\%) and 68\% lower GPU energy per frame (0.119 vs.\ 0.370 J/frame at 37.2 W mean power; Table~\ref{tab:yolo}, Figures~\ref{fig:yolo-fps} and~\ref{fig:yolo-energy}). PyTorch FP16 yields no latency improvement, while TensorRT INT8 neither beats TensorRT FP16 in raw engine compute (1.59 vs.\ 1.57 ms) nor saves significant energy, and reduces mAP by 0.8 points (37.96\%). Energy savings stem from shorter execution time at nearly constant power draw; values reflect GPU-only energy and exclude CPU energy.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=fps, ybar, width=\columnwidth, height=3.8cm, bar width=14pt,
+  symbolic x coords={a,b,c,d}, xtick=data, xticklabels={,,,},
+  ymin=0, ymax=380, ytick={0,100,200,300}, ylabel={Frames per second},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={gray!25},
+  nodes near coords, nodes near coords style={font=\footnotesize, black, yshift=2pt},
+  every node near coord/.append style={/pgf/number format/.cd, fixed, precision=0}]
+\addplot+[fill=sone, draw=sone, error bars/.cd, y dir=both, y explicit, error bar style={black}] coordinates {(a,100.7) +- (0,7.8) (b,91.0) +- (0,7.5) (c,314.1) +- (0,9.2) (d,291.1) +- (0,19.0)};
+\end{axis}
+\begin{axis}[
+  at={(fps.south west)}, yshift=-0.4cm, anchor=north west,
+  width=\columnwidth, height=3.4cm,
+  symbolic x coords={a,b,c,d}, xtick=data, enlarge x limits=0.15,
+  xticklabels={PyTorch\\FP32,PyTorch\\FP16,TensorRT\\FP16,TensorRT\\INT8},
+  xticklabel style={align=center},
+  ymin=37.5, ymax=39.2, ytick={37.5,38,38.5,39}, ylabel={mAP@0.5:0.95 (\%)},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={gray!25},
+  nodes near coords, nodes near coords style={font=\footnotesize, black, yshift=2pt},
+  every node near coord/.append style={/pgf/number format/.cd, fixed, precision=2}]
+\addplot[only marks, mark=*, sone, mark size=2.5pt] coordinates {(a,38.75) (b,38.73) (c,38.72) (d,37.96)};
+\end{axis}
+\end{tikzpicture}
+\caption{YOLO11n throughput (mean $\pm$ SD, 5 runs) and COCO mAP@0.5:0.95 on the RTX 5060.}
+\Description{Top: YOLO11n frames per second, 101, 91, 314 and 291 for PyTorch FP32, PyTorch FP16, TensorRT FP16 and INT8. Bottom: COCO mAP 38.75, 38.73, 38.72 and 37.96.}
+\label{fig:yolo-fps}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\columnwidth, height=3.8cm, bar width=14pt,
+  symbolic x coords={a,b,c,d}, xtick=data,
+  xticklabels={PyTorch\\FP32,PyTorch\\FP16,TensorRT\\FP16,TensorRT\\INT8},
+  xticklabel style={align=center},
+  ymin=0, ymax=0.45, ytick={0,0.1,0.2,0.3,0.4}, ylabel={GPU energy (J/frame)},
+  yticklabel style={/pgf/number format/.cd, fixed, precision=1},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={gray!25},
+  nodes near coords, nodes near coords style={font=\footnotesize, black, yshift=3pt},
+  every node near coord/.append style={/pgf/number format/.cd, fixed, fixed zerofill, precision=3}]
+\addplot+[fill=sone, draw=sone, error bars/.cd, y dir=both, y explicit, error bar style={black}] coordinates {(a,0.370) +- (0,0.019) (b,0.346) +- (0,0.019) (c,0.119) +- (0,0.002) (d,0.115) +- (0,0.007)};
+\end{axis}
+\end{tikzpicture}
+\caption{YOLO11n GPU energy per frame on the RTX 5060 (mean NVML power $\times$ elapsed time, mean $\pm$ SD over 5 runs). GPU-only; CPU energy is not included.}
+\Description{Bar chart of YOLO11n GPU energy per frame: 0.370, 0.346, 0.119 and 0.115 J for PyTorch FP32, PyTorch FP16, TensorRT FP16 and INT8.}
+\label{fig:yolo-energy}
+\end{figure}
+
+\begin{table*}[t]
+\caption{YOLO11n on the RTX 5060 ($640\times640$ input, batch 1, 5 runs per configuration, mean $\pm$ SD). GPU energy is mean GPU power $\times$ time (GPU-only).}
+\label{tab:yolo}
+\small
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Runtime & FPS & Speedup & \twoline[r]{Latency}{(ms)} & \twoline[r]{p95}{(ms)} & \twoline[r]{mAP}{0.5:0.95} & \twoline[r]{GPU power}{(W)} & \twoline[r]{GPU energy}{(J/frame)} \\
+\midrule
+PyTorch FP32 & $100.7\pm7.8$ & $1.00\times$ & 9.95 & 15.8 & 38.75 & 37.2 & $0.370\pm0.019$ \\
+PyTorch FP16 & $91.0\pm7.5$ & $0.90\times^{a}$ & 11.03 & 17.3 & 38.73 & 31.3 & $0.346\pm0.019$ \\
+TensorRT FP16 & $314.1\pm9.2$ & $3.12\times^{b}$ & 3.16 & 4.35 & 38.72 & 37.2 & $0.119\pm0.002^{c}$ \\
+TensorRT INT8 & $291.1\pm19.0$ & $2.89\times^{d}$ & 3.42 & 4.78 & 37.96 & 33.5 & $0.115\pm0.007^{e}$ \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize\raggedright Welch $t$-tests vs.\ PyTorch FP32: $^{a}p=0.08$, $^{b}p=3\times10^{-10}$, $^{c}p=6\times10^{-6}$ ($-68\,\%$), $^{d}p=3\times10^{-6}$. $^{e}$Not significantly different from TensorRT FP16 ($p=0.35$).\par}
+\end{table*}
+
+\subsection{Does the Chain Fit a Drone Budget?}\label{sec:budget}
+At 10 m/s, a 100 ms (10 Hz) perception interval corresponds to 1 m of travel per frame. Summing sequential latencies on the RTX 5060 across all $\approx 4.7$ objects per frame yields $\approx 3.2$ FPS ($\approx 3.1$ m flown per frame at 10 m/s), which is insufficient for high-speed obstacle avoidance; however, tracking a single target object (such as a landing pad or grasp target) reaches $\approx 14.7$ Hz ($\approx 0.7$ m per update; Table~\ref{tab:budget}, Figure~\ref{fig:budget}). Processing the objects of a frame as one batch shortens the pose stage of a 4.7-object frame from 306 to 271 ms and raises the chain to $\approx 3.6$ FPS ($\approx 2.7$ m per frame), still far from 10 Hz; a single tracked object is a batch of one and gains nothing.
+
+\paragraph{Streaming test.} Summed latencies ignore queueing, so we also feed the 37 labeled frames (4--6 objects each) to F2G-Pose at a fixed camera rate of 1, 2, 3, 3.5, 4 and 4.5 frames per second and measure the time from a frame's arrival to its decoded poses (two rounds of two sweeps; the 3~ms detector is not included). A configuration keeps up when it delivers at least 97\,\% of the offered rate without a growing backlog from the first to the second sweep. Table~\ref{tab:stream} shows the highest rate each configuration sustains. Batching alone lowers latency but not the sustainable rate; prefetch raises it to 4 frames per second with a median latency of 327 ms, close to the 314 ms of batching alone, because CPU preparation now overlaps the GPU work and a frame occupies the GPU for only about 200 ms. At 4.5 frames per second it falls behind. The summed-latency estimate (3.6 FPS) lies between the rates sustained without and with prefetch, and the pose stage remains $2.5\times$ short of 10 Hz.
+
+\begin{table}[t]
+\caption{Streaming test on the RTX 5060: highest camera rate each F2G-Pose configuration sustains, with latency from frame arrival to decoded poses at that rate (37 frames of 4--6 objects; pose and size; detector excluded).}
+\label{tab:stream}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Configuration & \twoline[r]{Sustained}{(fps)} & \twoline[r]{p50}{(ms)} & \twoline[r]{p95}{(ms)} \\
+\midrule
+TensorRT RADIO + batched MoE & 3 & 413 & 796 \\
++ Frame batching & 3 & 314 & 325 \\
++ Prefetch, depth 1 & 4 & 327 & 411 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize\raggedright Next tested rate: 3.5 fps for the first two (not sustained), 4.5 fps for prefetch (not sustained). At 1--2 fps, median latency is 353, 314 and 317--319 ms.\par}
+\end{table}
+
+Because the laptop GPU draws substantially more power than 5--15 W embedded modules, these figures represent an upper bound rather than a validated embedded drone measurement.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=5.2cm, xmin=1, xmax=10, ymin=0, ymax=16,
+  xtick={2,4,6,8,10}, ytick={0,5,10,15},
+  xlabel={Objects per frame (sequential)}, ylabel={Frames per second},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={gray!25},
+  legend style={at={(0.5,1.03)}, anchor=south, draw=none, legend cell align=left}]
+\addplot[domain=1:10, samples=60, thick, sone] {1000/(9.95+118.979*x)};
+\addplot[domain=1:10, samples=60, thick, stwo] {1000/(3.16+65.071*x)};
+\legend{Baseline (PyTorch detector\, original F2G-Pose), Optimized (TensorRT detector\, RADIO FP32\, batched MoE)}
+\draw[dashed, gray] (axis cs:1,10) -- (axis cs:10,10);
+\node[font=\footnotesize, gray, anchor=south east] at (axis cs:10,10.2) {10 Hz requirement};
+\draw[dotted, gray] (axis cs:4.7,0) -- (axis cs:4.7,16);
+\node[font=\footnotesize, gray, anchor=south west] at (axis cs:4.75,12.5) {4.7 objects (ROPE)};
+\node[font=\footnotesize, anchor=south west] at (axis cs:4.8,3.3) {3.2 fps};
+\node[font=\footnotesize, anchor=north west] at (axis cs:4.8,1.6) {1.8 fps};
+\addplot[only marks, sthree, mark=*, mark size=2pt, forget plot] coordinates {(4.7,3.65)};
+\node[font=\footnotesize, sthree, anchor=south east] at (axis cs:4.65,3.7) {3.6 fps, batched};
+\end{axis}
+\end{tikzpicture}
+\caption{Drone budget of the detection + pose chain on the RTX 5060: frames per second when objects in a frame are processed sequentially (sum of measured latencies). Dashed line shows the 10 Hz (100 ms) requirement. The green dot adds whole-frame batching at 4.7 objects (Table~\ref{tab:budget}).}
+\Description{Frames per second versus objects per frame for the baseline and optimized chains, with a 10 Hz requirement line; at 4.7 objects the chains reach 1.8 and 3.2 fps.}
+\label{fig:budget}
+\end{figure}
+
+\begin{table}[t]
+\caption{Back-of-the-envelope frame rate of detection + F2G-Pose on the RTX 5060 (sum of separately measured latencies; $\approx 4.7$ sequential objects/frame; distance at 10 m/s). Baseline: PyTorch FP32 detector and original F2G-Pose; current: TensorRT FP16 detector, TensorRT RADIO FP32 and batched MoE.}
+\label{tab:budget}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Metric & Baseline & Current & + batching \\
+\midrule
+Detector (ms) & 9.95 & 3.16 & 3.16 \\
+F2G-Pose, 4.7 objects (ms) & 559 & 306 & 271 \\
+Frames per second & 1.8 & 3.2 & 3.6 \\
+Distance per frame (m) & 5.7 & 3.1 & 2.7 \\
+One object (ms) & 129 & 68 & 68 \\
+One object (Hz) & 7.8 & 14.7 & 14.7 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+{\footnotesize\raggedright + batching: the objects of a frame form one batch; pose time $=306/1.13$, the measured whole-frame gain (Table~\ref{tab:ablation}). A single object is a batch of one and gains nothing.\par}
+\end{table}
+
+%% ====================================================================
+\section{Limitations, Threats to Validity, and Conclusion}\label{sec:concl}
+\paragraph{Limitations and threats to validity.}
+(i) \emph{Proxy platform:} Measurements use a laptop GPU (31--37 W measured for the detector), not an embedded 5--15 W board; relative gains transfer rather than absolute frame rates. (ii) \emph{One GPU, two software stacks:} Detector and F2G-Pose ran on the same RTX 5060 in separate environments (PyTorch 2.14 vs.\ 2.7), and chain frame rates sum separately measured latencies. (iii) \emph{Repeated object:} the per-object latencies of Table~\ref{tab:latency} derive from one repeated object across 4 rounds, not independent process repetitions; the cumulative ablation and the streaming test cover the 186 objects of the labeled subset in one process each. (iv) \emph{FP16 backbone rejected:} Rejected by our output shape gate (1.008 mm vs.\ 1 mm limit on seed 2), so reported results use FP32. (v) \emph{GPU-only energy:} CPU energy is excluded (no RAPL under WSL2), and all energy values come from NVML power readings that we could not check against an external meter, because the cumulative NVML counter is unusable under WSL2 and also gives implausible values under native Windows, where \texttt{nvidia-smi} occasionally reports power spikes above 500~W. Laptop energy uses mean NVML power $\times$ time; because TensorRT detector runs lasted $\approx 3$ s, the $-68\%$ energy reduction could be $\approx -64\%$ in the worst case. (vi) \emph{Subset accuracy and partial compilation:} Pose accuracy is evaluated on a two-scene ROPE subset (186 objects); only RADIO runs in TensorRT, CPU pre-processing (13.6 ms/object) is overlapped with GPU work but not itself optimized, and INT8 detector calibration used 512 out-of-domain frames. (vii) \emph{Scope of the accuracy result:} the unchanged AUC50 of the batched MoE and the combined configuration was measured on a two-scene subset (186 objects) for pose and size only; frames in this subset hold at most six objects, so capacities above six are not exercised, and the dynamic-batch engine still fails strict per-object agreement on 2 of 186 objects (Section~\ref{sec:scale}).
+
+\paragraph{Conclusion.}
+The recipe that makes 2D detection fit a drone budget does not yet carry a foundation-model 6D pose estimator. The detector fits: TensorRT FP16 runs YOLO11n in 3.16 ms per frame ($3.12\times$ faster, 68\% less GPU energy, unchanged mAP), and INT8 adds no further gain. The pose estimator does not. Profiling-guided parallelization makes F2G-Pose $1.83\times$ faster ($119.0 \rightarrow 65.1$ ms per object), and the batched MoE lowers GPU energy per object by an estimated 4.3\,\% (GPU only, sampled power) with unchanged AUC50 on a labeled subset. Yet with 4.7 objects per frame the chain reaches 3.2 frames per second against a 10 Hz requirement, and only a single tracked object reaches 14.7 Hz, on a laptop GPU that draws several times the power of a 5--15 W embedded module. The combined configuration keeps AUC50 unchanged on the labeled subset. Batching the objects of a frame and prefetching the next frame on the CPU raise throughput to $2.71\times$ the original, and in a streaming test the pose stage sustains 4 frames per second, still $2.5\times$ short of 10 Hz.
+
+Three findings explain the gap. First, the frozen backbone still dominates: even compiled, RADIO takes 32.0 of the 65.1 ms per object, and FP16, the usual next step, failed our 1 mm output gate. Second, execution-level fixes have diminishing returns: batching the MoE removed launch and synchronization overhead ($4.4\times$ on its stage), but energy fell much less than time because the GPU drew more power. Third, compiled execution needs output-level validation: an accuracy loss first blamed on FP16 came from the ONNX export of fused attention, and near-tied top-2 routing turns perturbations of $10^{-7}$ into different expert selections. Closing the remaining gap will take changes to the model itself, such as a smaller backbone, and not only to how it executes.
+
+\paragraph{Future work.}
+The main lever is now the model rather than its execution: a smaller or distilled backbone, or a backbone run once per frame on the full image with features cropped per object instead of once per object, each re-validated for accuracy. Beyond that: validate the full chain on a Jetson-class board with whole-system power measurement; develop a mixed-precision or INT8 backbone that passes the output gate; integrate the GPU outlier filter validated on the T4; apply CUDA Graphs to post-backbone kernels; explore truly sparse top-2 MoE (grouped GEMM); overlap CPU pre-processing with GPU work within a frame, not only across frames; and build an energy-aware controller that selects model, precision, and frame rate from the measured budget.
+
+\begin{acks}
+The authors used a generative AI assistant (a large language model) to help draft and edit the text, analysis scripts and figure code. The authors reviewed and verified all content, and every reported number comes from their own measurements.
+\end{acks}
+
+%% ====================================================================
+\appendix
+\section{Measurement Protocol Details}
+\paragraph{Timing boundaries.}
+F2G-Pose latency spans RGB-D object input to decoded pose, size, and shape output (including CPU pre-processing); YOLO11n latency covers the prediction call (pre-processing, transfers, inference, NMS), excluding asset decoding and loading.
+
+\paragraph{Energy and statistics.}
+NVML power is sampled every 10--20 ms and integrated over the timed window (cumulative counter used only as a cross-check; traces saved per run). Runs are the unit of analysis, sessions are never pooled, Welch's $t$-test is used for independent YOLO runs, and medians of paired ratios are used for balanced F2G-Pose rounds.
+
+\section{Full YOLO11n Results}
+\paragraph{Stage split and accuracy.}
+Stage times (pre-processing, inference, post-processing, in ms): PyTorch FP32 (0.58, 7.38, 1.33), PyTorch FP16 (0.63, 8.28, 1.43), TensorRT FP16 (0.51, 0.85, 1.23), TensorRT INT8 (0.57, 0.87, 1.36). Raw trtexec compute (30 s, no transfers): FP16 1.57 ms (4 valid runs), INT8 1.59 ms (5 runs); the Ultralytics inference-stage time (0.85 ms) is lower than this compute time, a gap we have not explained, so trtexec is used only to compare FP16 with INT8. COCO mAP@0.5 / small-object mAP: FP32 (54.24/19.53), FP16 (54.21/19.61), TensorRT FP16 (54.22/19.59), INT8 (53.36/19.90). The WSL2 NVML energy counter implied 78--6{,}177 W on a 92 W GPU and is therefore excluded.
+
+\section{Reproducibility and Anonymity}
+Code includes a unified evaluation harness, analysis notebooks, TensorRT detector workflow, and F2G-Pose RADIO + MoE benchmarks. Repository links, personal paths, and identifying directory names are omitted for double-blind review and will be released in the camera-ready version.
+
+\section{RTX 5060 Four-Way Comparison Details}\label{app:d}
+\begin{itemize}
+  \item Unrounded timings (original / batched MoE / TensorRT RADIO / both): $118.979$ / $104.854$ / $78.979$ / $65.071$~ms per object, median paired speedups $1.132\times$ / $1.506\times$ / $1.827\times$; original first-to-last drift $-2.5\,\%$.
+  \item Combined-model components in the same run: RADIO 32.89, lifting 1.48, DGCNN 3.23, transformer excluding MoE 2.60, MoE 4.52, decoders 0.85, other 2.35~ms (47.92~ms in total); MoE alone $17.43 \rightarrow 4.28$~ms.
+  \item RADIO TensorRT FP16 output check: matched shape RMS errors of 0.067/0.013/1.008 mm across seeds 0/1/2 against a 1 mm threshold (rejected).
+  \item CPU pre-processing profile (combined configuration): 13.607~ms per object in the component pass; in a separate \texttt{cProfile} capture of 10 calls, the exact $k$-d tree query takes 6.828~ms, 49.9\,\% of pre-processing.
+  \item Two-scene accuracy check: class-mean 3D~IoU AUC50 of $28.6857\%$ for both the original and the batched-MoE model on 37 frames and 186 objects (zero exclusions; FP32, TF32 off, batch~1, seed~0; Table~\ref{tab:accuracy}); the combined TensorRT RADIO + batched MoE configuration gives $28.6856725\%$, a difference of 0.0000 points, with all 186 objects evaluated.
+  \item Per-frame batching: AUC50 $28.6856725\%$ at capacities 1/2/8/16 and $28.7014620\%$ at capacity 4 ($+0.0157895$ points) for both dynamic-batch RADIO and RADIO + batched MoE; original per-object metrics reproduce exactly. Dynamic-batch engine at batch 1, maximum deviation from the original: 0.4701$^\circ$ rotation, 0.00804~mm translation, 0.03711~mm size.
+  \item Routing trace (MoE block index 3, one token): routing-probability gap at the top-2 boundary $2.5332\times10^{-7}$ (original) vs.\ $2.9802\times10^{-8}$ (new engine); MoE input relative $L_2$ difference $6.35\times10^{-7}$, output relative difference $0.06624$. All 20 traced cases pass repeat and hooked-vs-unhooked reproducibility checks.
+\end{itemize}
+
+
+\section{Development on a Cloud T4}\label{app:t4}
+Initial optimizations were prototyped on a cloud NVIDIA T4 (PyTorch 2.4.0, TensorRT 10.3); timings are not mixed with RTX 5060 numbers:
+\begin{itemize}
+  \item First profile shares: backbone 53\%, CPU pre-processing 20\%, MoE transformer 17\% of per-object time, establishing optimization order.
+  \item Fused-attention export: TensorRT engines built from PyTorch's fused scaled-dot-product attention produced feature cosine similarities of 0.75/0.48/0.45 (layers 8/16/23) in every precision (including FP32) and cut ROPE AUC50 from 29.6 to 18.4. Explicit matmul + softmax restored cosine similarity to $\geq 0.9996$ even in FP16, motivating Section~\ref{sec:method}'s feature gate.
+  \item GPU outlier filter: FP64 GPU $k$-NN search matched CPU-selected points bit-for-bit and reduced pre-processing from 32.4 to 19.8 ms on T4; it is not integrated on the RTX 5060.
+  \item Post-backbone FP16 autocast did not alter accuracy but slowed the MoE transformer by 17\% and was omitted.
+\end{itemize}
+
+%% ====================================================================
+% Every entry must be checked against the paper itself before submission.
+\begin{thebibliography}{24}
+\bibitem{clipper} Daniel Crankshaw, Xin Wang, Giulio Zhou, Michael~J. Franklin, Joseph~E. Gonzalez, and Ion Stoica. 2017. Clipper: A Low-Latency Online Prediction Serving System. In \emph{14th USENIX Symposium on Networked Systems Design and Implementation (NSDI~'17)}. 613--627.
+\bibitem{falanga} Davide Falanga, Suseong Kim, and Davide Scaramuzza. 2019. How Fast Is Too Fast? The Role of Perception Latency in High-Speed Sense and Avoid. \emph{IEEE Robotics and Automation Letters} 4, 2 (2019), 1884--1891.
+\bibitem{clockwork} Arpan Gujarati, Reza Karimi, Safya Alzayat, Wei Hao, Antoine Kaufmann, Ymir Vigfusson, and Jonathan Mace. 2020. Serving DNNs like Clockwork: Performance Predictability from the Bottom Up. In \emph{14th USENIX Symposium on Operating Systems Design and Implementation (OSDI~'20)}.
+\bibitem{hadidi} Ramyad Hadidi, Bahar Asgari, Sam Jijina, Adriana Amyette, Nima Shoghi, and Hyesoon Kim. 2021. Quantifying the Design-Space Tradeoffs in Autonomous Drones. In \emph{26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS~'21)}.
+\bibitem{reef} Mingcong Han, Hanze Zhang, Rong Chen, and Haibo Chen. 2022. Microsecond-scale Preemption for Concurrent GPU-accelerated DNN Inferences. In \emph{16th USENIX Symposium on Operating Systems Design and Implementation (OSDI~'22)}.
+\bibitem{radio} Greg Heinrich, Mike Ranzinger, Hongxu Yin, Yao Lu, Jan Kautz, Andrew Tao, Bryan Catanzaro, and Pavlo Molchanov. 2025. RADIOv2.5: Improved Baselines for Agglomerative Vision Foundation Models. In \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR~'25)}. 22487--22497.
+\bibitem{tutel} Changho Hwang, Wei Cui, Yifan Xiong, Ziyue Yang, Ze Liu, Han Hu, Zilong Wang, Rafael Salas, Jithin Jose, Prabhat Ram, Joe Chau, Peng Cheng, Fan Yang, Mao Yang, and Yongqiang Xiong. 2023. Tutel: Adaptive Mixture-of-Experts at Scale. In \emph{Proceedings of Machine Learning and Systems (MLSys~'23)}, Vol.~5.
+\bibitem{yolo} Glenn Jocher and Jing Qiu. 2024. Ultralytics YOLO11, version 11.0.0. Software. Ultralytics. \url{https://github.com/ultralytics/ultralytics}.
+\bibitem{coco} Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Doll\'ar, and C.~Lawrence Zitnick. 2014. Microsoft COCO: Common Objects in Context. In \emph{European Conference on Computer Vision (ECCV~'14)}. 740--755.
+\bibitem{jetsonnano} NVIDIA. 2020. \emph{Jetson Nano System-on-Module Data Sheet}. Technical Report DA-09366-001. NVIDIA Corporation.
+\bibitem{orinnano} NVIDIA. 2023. \emph{Jetson Orin Nano Series Modules Data Sheet}. Technical Report DS-11105-001. NVIDIA Corporation.
+\bibitem{trt} NVIDIA. 2025. TensorRT, version 10.9. Software. NVIDIA Corporation. \url{https://developer.nvidia.com/tensorrt}.
+\bibitem{palossi} Daniele Palossi, Antonio Loquercio, Francesco Conti, Eric Flamand, Davide Scaramuzza, and Luca Benini. 2019. A 64-mW DNN-Based Visual Navigation Engine for Autonomous Nano-Drones. \emph{IEEE Internet of Things Journal} 6, 5 (2019), 8357--8371.
+\bibitem{plastiras} George Plastiras, Christos Kyrkou, and Theocharis Theocharides. 2018. Efficient ConvNet-based Object Detection for Unmanned Aerial Vehicles by Selective Tile Processing. In \emph{12th International Conference on Distributed Smart Cameras (ICDSC~'18)}. ACM.
+\bibitem{deepspeedmoe} Samyam Rajbhandari, Conglong Li, Zhewei Yao, Minjia Zhang, Reza Yazdani Aminabadi, Ammar~Ahmad Awan, Jeff Rasley, and Yuxiong He. 2022. DeepSpeed-MoE: Advancing Mixture-of-Experts Inference and Training to Power Next-Generation AI Scale. In \emph{39th International Conference on Machine Learning (ICML~'22)}, PMLR 162. 18332--18346.
+\bibitem{infaas} Francisco Romero, Qian Li, Neeraja~J. Yadwadkar, and Christos Kozyrakis. 2021. INFaaS: Automated Model-less Inference Serving. In \emph{2021 USENIX Annual Technical Conference (USENIX ATC~'21)}. 397--411.
+\bibitem{nexus} Haichen Shen, Lequn Chen, Yuchen Jin, Liangyu Zhao, Bingyu Kong, Matthai Philipose, Arvind Krishnamurthy, and Ravi Sundaram. 2019. Nexus: A GPU Cluster Engine for Accelerating DNN-Based Video Analysis. In \emph{27th ACM Symposium on Operating Systems Principles (SOSP~'19)}. 322--337.
+\bibitem{tiling} F.~\"Ozge \"Unel, Burak~O. \"Ozkalayc{\i}, and Cevahir \c{C}{\i}\u{g}la. 2019. The Power of Tiling for Small Object Detection. In \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW~'19)}. 582--591.
+\bibitem{vandersteegen} Maarten Vandersteegen, Kristof Van~Beeck, and Toon Goedem\'e. 2019. Super Accurate Low Latency Object Detection on a Surveillance UAV. In \emph{16th International Conference on Machine Vision Applications (MVA~'19)}. 1--6.
+\bibitem{dgcnn} Yue Wang, Yongbin Sun, Ziwei Liu, Sanjay~E. Sarma, Michael~M. Bronstein, and Justin~M. Solomon. 2019. Dynamic Graph CNN for Learning on Point Clouds. \emph{ACM Transactions on Graphics} 38, 5 (2019), 146:1--146:12.
+\bibitem{f2g} Jinyu Zhang, Haitao Lin, Jiashu Hou, Xiangyang Xue, and Yanwei Fu. 2026. F2G-Pose: Geometry-Aware Foundation Feature Lifting for Direct RGB-D Category-Level Object Pose Estimation. In \emph{Advances in Neural Information Processing Systems (NeurIPS~'26)}. arXiv:2610.31623.
+\bibitem{rope} Jiyao Zhang, Weiyao Huang, Bo Peng, Mingdong Wu, Fei Hu, Zijian Chen, Bo Zhao, and Hao Dong. 2024. Omni6DPose: A Benchmark and Model for Universal 6D Object Pose Estimation and Tracking. In \emph{European Conference on Computer Vision (ECCV~'24)}.
+\bibitem{visdrone} Pengfei Zhu, Longyin Wen, Dawei Du, Xiao Bian, Heng Fan, Qinghua Hu, and Haibin Ling. 2022. Detection and Tracking Meet Drones Challenge. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence} 44, 11 (2022), 7380--7399.
+\end{thebibliography}
+
+\end{document}
