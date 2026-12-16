@@ -1,0 +1,41 @@
+{
+  "run": "batch-perf-20261204-121857-624029779",
+  "exit_code": "0",
+  "status": "COMPLETE",
+  "passes": 52,
+  "rounds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "all_pass_clocks_ok": true,
+  "host_clock_report": "host-clock-repeat-20261204T041857-032543Z.json",
+  "host_clock_status": "PASS_RELATIVE",
+  "host_workload_exit": 0,
+  "correctness_all_passed": true,
+  "correctness_configs": 13,
+  "recomputed_from_raw": [
+    "median objects/s",
+    "pass counts and objects/wall",
+    "frame latency means",
+    "prep+gpu=frame partition",
+    "same-round speedup medians"
+  ],
+  "recompute_issues": [],
+  "script_hashes_match_provenance": {
+    "f2g_batch_perf.py": true,
+    "f2g_moe_batched.py": true,
+    "run_f2g_batch_preflight.py": true,
+    "benchmark_f2g_frame_batching.py": true,
+    "f2g_radio_batch.py": true,
+    "f2g_radio_trt.py": true,
+    "f2g_frame_batches.py": true
+  },
+  "scripts_match_workspace": {
+    "benchmark_f2g_frame_batching.py": true,
+    "f2g_batch_perf.py": true
+  },
+  "power": "AC throughout (rerun after battery-affected batch-perf-20261204-103806)",
+  "scope": "Pose/size only; Torch memory excludes TensorRT; no energy; both = numerical REVIEW engine"
+}

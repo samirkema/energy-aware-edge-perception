@@ -1,0 +1,1344 @@
+{
+  "status": "REVIEW",
+  "passes": {
+    "radio-capacity-1": {
+      "capacity": 1,
+      "objects": 186,
+      "frames": 37,
+      "calls": 186,
+      "actual_batch_sizes": {
+        "1": 186
+      },
+      "maximum_actual_batch": 1,
+      "full_capacity_calls": 186,
+      "radio_calls": 186,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 186,
+        "blocks.blocks.1.mlp": 186,
+        "blocks.blocks.2.mlp": 186,
+        "blocks.blocks.3.mlp": 186,
+        "blocks.blocks.4.mlp": 186,
+        "blocks.blocks.5.mlp": 186,
+        "blocks.blocks.6.mlp": 186,
+        "blocks.blocks.7.mlp": 186
+      },
+      "peak_allocated_MiB": 421.93603515625,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981359958648682,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.711134195327759e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981359958648682,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.711134195327759e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "radio-capacity-2": {
+      "capacity": 2,
+      "objects": 186,
+      "frames": 37,
+      "calls": 93,
+      "actual_batch_sizes": {
+        "2": 93
+      },
+      "maximum_actual_batch": 2,
+      "full_capacity_calls": 93,
+      "radio_calls": 93,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 93,
+        "blocks.blocks.1.mlp": 93,
+        "blocks.blocks.2.mlp": 93,
+        "blocks.blocks.3.mlp": 93,
+        "blocks.blocks.4.mlp": 93,
+        "blocks.blocks.5.mlp": 93,
+        "blocks.blocks.6.mlp": 93,
+        "blocks.blocks.7.mlp": 93
+      },
+      "peak_allocated_MiB": 478.95556640625,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981881499290466,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7126243114471436e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.00798119604587555,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.711879253387451e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 3.814697265625e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.1920928955078125e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "radio-capacity-4": {
+      "capacity": 4,
+      "objects": 186,
+      "frames": 37,
+      "calls": 56,
+      "actual_batch_sizes": {
+        "2": 19,
+        "4": 37
+      },
+      "maximum_actual_batch": 4,
+      "full_capacity_calls": 37,
+      "radio_calls": 56,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 56,
+        "blocks.blocks.1.mlp": 56,
+        "blocks.blocks.2.mlp": 56,
+        "blocks.blocks.3.mlp": 56,
+        "blocks.blocks.4.mlp": 56,
+        "blocks.blocks.5.mlp": 56,
+        "blocks.blocks.6.mlp": 56,
+        "blocks.blocks.7.mlp": 56
+      },
+      "peak_allocated_MiB": 588.98291015625,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981434464454651,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.0079803466796875,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 4.76837158203125e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.4901161193847656e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "radio-capacity-8": {
+      "capacity": 8,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "radio_calls": 37,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 699.45751953125,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981434464454651,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.0079803466796875,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 5.364418029785156e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.043081283569336e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "radio-capacity-16": {
+      "capacity": 16,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "radio_calls": 37,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 699.45751953125,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981434464454651,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.0079803466796875,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 5.364418029785156e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.043081283569336e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "both-capacity-1": {
+      "capacity": 1,
+      "objects": 186,
+      "frames": 37,
+      "calls": 186,
+      "actual_batch_sizes": {
+        "1": 186
+      },
+      "maximum_actual_batch": 1,
+      "full_capacity_calls": 186,
+      "radio_calls": 186,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 186,
+        "blocks.blocks.1.mlp": 186,
+        "blocks.blocks.2.mlp": 186,
+        "blocks.blocks.3.mlp": 186,
+        "blocks.blocks.4.mlp": 186,
+        "blocks.blocks.5.mlp": 186,
+        "blocks.blocks.6.mlp": 186,
+        "blocks.blocks.7.mlp": 186
+      },
+      "peak_allocated_MiB": 679.03955078125,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007980942726135254,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.711134195327759e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981076836585999,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.711879253387451e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "moe_vs_radio_same_capacity": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 2.4139881134033203e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 5.960464477539063e-08,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "both-capacity-2": {
+      "capacity": 2,
+      "objects": 186,
+      "frames": 37,
+      "calls": 93,
+      "actual_batch_sizes": {
+        "2": 93
+      },
+      "maximum_actual_batch": 2,
+      "full_capacity_calls": 93,
+      "radio_calls": 93,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 93,
+        "blocks.blocks.1.mlp": 93,
+        "blocks.blocks.2.mlp": 93,
+        "blocks.blocks.3.mlp": 93,
+        "blocks.blocks.4.mlp": 93,
+        "blocks.blocks.5.mlp": 93,
+        "blocks.blocks.6.mlp": 93,
+        "blocks.blocks.7.mlp": 93
+      },
+      "peak_allocated_MiB": 735.38134765625,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.8924474716186523e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.7881393432617188e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 3.0368566513061523e-05,
+            "failed_object_indices": [
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 3.2782554626464844e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.00798104703426361,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.711879253387451e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "moe_vs_radio_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981166243553162,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.711879253387451e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "both-capacity-4": {
+      "capacity": 4,
+      "objects": 186,
+      "frames": 37,
+      "calls": 56,
+      "actual_batch_sizes": {
+        "2": 19,
+        "4": 37
+      },
+      "maximum_actual_batch": 4,
+      "full_capacity_calls": 37,
+      "radio_calls": 56,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 56,
+        "blocks.blocks.1.mlp": 56,
+        "blocks.blocks.2.mlp": 56,
+        "blocks.blocks.3.mlp": 56,
+        "blocks.blocks.4.mlp": 56,
+        "blocks.blocks.5.mlp": 56,
+        "blocks.blocks.6.mlp": 56,
+        "blocks.blocks.7.mlp": 56
+      },
+      "peak_allocated_MiB": 845.68603515625,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981434464454651,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.0079803466796875,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 5.02169132232666e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.341104507446289e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "moe_vs_radio_same_capacity": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 5.662441253662109e-07,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 2.9802322387695312e-08,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "both-capacity-8": {
+      "capacity": 8,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "radio_calls": 37,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 956.76220703125,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981434464454651,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.0079803466796875,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 5.02169132232666e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.4901161193847656e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "moe_vs_radio_same_capacity": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.344650268554688e-07,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 8.940696716308594e-08,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    },
+    "both-capacity-16": {
+      "capacity": 16,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "radio_calls": 37,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 956.38330078125,
+      "memory_scope": "Torch only; excludes TensorRT and is not a warmed performance run",
+      "vs_pytorch_same_capacity": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.007981434464454651,
+            "failed_object_indices": [
+              12
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": false,
+        "fields": {
+          "pred_affine": {
+            "passed": false,
+            "max_abs_difference": 0.0079803466796875,
+            "failed_object_indices": [
+              12,
+              137
+            ]
+          },
+          "pred_size": {
+            "passed": false,
+            "max_abs_difference": 3.7103891372680664e-05,
+            "failed_object_indices": [
+              12
+            ]
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 5.02169132232666e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 1.4901161193847656e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "moe_vs_radio_same_capacity": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.344650268554688e-07,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 8.940696716308594e-08,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": false
+    }
+  },
+  "features": {
+    "1": {
+      "manifest_indices": [
+        0
+      ],
+      "objects": [
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999971378,
+              "relative_l2": 2.392566431736579e-06,
+              "max_abs": 9.879469871520996e-06
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999955899,
+              "relative_l2": 2.969987988128883e-06,
+              "max_abs": 2.0988285541534424e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999968553,
+              "relative_l2": 2.5086910871750357e-06,
+              "max_abs": 1.811981201171875e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        }
+      ],
+      "passed": true
+    },
+    "2": {
+      "manifest_indices": [
+        0,
+        1
+      ],
+      "objects": [
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.999999999990369,
+              "relative_l2": 4.388785183133862e-06,
+              "max_abs": 4.608184099197388e-05
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.999999999993723,
+              "relative_l2": 3.543144176844076e-06,
+              "max_abs": 2.562999725341797e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999961111,
+              "relative_l2": 2.789587406187169e-06,
+              "max_abs": 1.913309097290039e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999962376,
+              "relative_l2": 2.7431234634529235e-06,
+              "max_abs": 5.4836273193359375e-06
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.99999999999315,
+              "relative_l2": 3.7013254562428757e-06,
+              "max_abs": 2.574920654296875e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999952934,
+              "relative_l2": 3.070129470811546e-06,
+              "max_abs": 2.384185791015625e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        }
+      ],
+      "passed": true
+    },
+    "4": {
+      "manifest_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "objects": [
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.999999999990369,
+              "relative_l2": 4.388785183133862e-06,
+              "max_abs": 4.608184099197388e-05
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.999999999993723,
+              "relative_l2": 3.543144176844076e-06,
+              "max_abs": 2.562999725341797e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999961111,
+              "relative_l2": 2.789587406187169e-06,
+              "max_abs": 1.913309097290039e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999962376,
+              "relative_l2": 2.7431234634529235e-06,
+              "max_abs": 5.4836273193359375e-06
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.99999999999315,
+              "relative_l2": 3.7013254562428757e-06,
+              "max_abs": 2.574920654296875e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999952934,
+              "relative_l2": 3.070129470811546e-06,
+              "max_abs": 2.384185791015625e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999959375,
+              "relative_l2": 2.850355869916252e-06,
+              "max_abs": 1.3969838619232178e-05
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999936932,
+              "relative_l2": 3.5516689232677664e-06,
+              "max_abs": 3.445148468017578e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.999999999995871,
+              "relative_l2": 2.874875208505592e-06,
+              "max_abs": 2.4080276489257812e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999964242,
+              "relative_l2": 2.6742298880732228e-06,
+              "max_abs": 5.319714546203613e-06
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999939598,
+              "relative_l2": 3.4755727505027973e-06,
+              "max_abs": 3.902614116668701e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.999999999995795,
+              "relative_l2": 2.9042973160133546e-06,
+              "max_abs": 2.9087066650390625e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        }
+      ],
+      "passed": true
+    },
+    "6": {
+      "manifest_indices": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "objects": [
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999947428,
+              "relative_l2": 3.243015778507042e-06,
+              "max_abs": 2.8245151042938232e-05
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999938608,
+              "relative_l2": 3.5040285090435436e-06,
+              "max_abs": 4.00543212890625e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999960273,
+              "relative_l2": 2.819272912331849e-06,
+              "max_abs": 4.57763671875e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999974387,
+              "relative_l2": 2.2631714018771883e-06,
+              "max_abs": 3.9637088775634766e-06
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999950455,
+              "relative_l2": 3.1521839713333215e-06,
+              "max_abs": 3.5822391510009766e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999970058,
+              "relative_l2": 2.448279222207647e-06,
+              "max_abs": 2.384185791015625e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999920411,
+              "relative_l2": 3.989670326625089e-06,
+              "max_abs": 1.5720725059509277e-05
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999784267,
+              "relative_l2": 6.568761872634023e-06,
+              "max_abs": 0.0001372694969177246
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999888396,
+              "relative_l2": 4.725369861821553e-06,
+              "max_abs": 7.963180541992188e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999941024,
+              "relative_l2": 3.4345166860658243e-06,
+              "max_abs": 1.2218952178955078e-05
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999897993,
+              "relative_l2": 4.516824111625058e-06,
+              "max_abs": 4.875659942626953e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999929352,
+              "relative_l2": 3.7594383963389744e-06,
+              "max_abs": 3.504753112792969e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.999999999996749,
+              "relative_l2": 2.5497804672005098e-06,
+              "max_abs": 8.52346420288086e-06
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999948457,
+              "relative_l2": 3.2123777077952683e-06,
+              "max_abs": 3.057718276977539e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999964332,
+              "relative_l2": 2.671396397202275e-06,
+              "max_abs": 2.6702880859375e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        },
+        {
+          "passed": true,
+          "layers": {
+            "layer8": {
+              "passed": true,
+              "cosine": 0.9999999999952264,
+              "relative_l2": 3.0898418429453896e-06,
+              "max_abs": 2.3487955331802368e-05
+            },
+            "layer16": {
+              "passed": true,
+              "cosine": 0.9999999999950648,
+              "relative_l2": 3.142225829848732e-06,
+              "max_abs": 1.6570091247558594e-05
+            },
+            "layer23": {
+              "passed": true,
+              "cosine": 0.9999999999967735,
+              "relative_l2": 2.540193690655596e-06,
+              "max_abs": 2.3365020751953125e-05
+            }
+          },
+          "min_cosine": 0.999,
+          "max_relative_l2": 0.01
+        }
+      ],
+      "passed": true
+    }
+  },
+  "failures": [
+    "radio-capacity-1",
+    "radio-capacity-2",
+    "radio-capacity-4",
+    "radio-capacity-8",
+    "radio-capacity-16",
+    "both-capacity-1",
+    "both-capacity-2",
+    "both-capacity-4",
+    "both-capacity-8",
+    "both-capacity-16"
+  ],
+  "energy": null,
+  "scope": "Pose/size and RADIO feature validation; no timing, AUC or energy measurement",
+  "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+  "packed_bytes": 268828672,
+  "radio_audit": {
+    "calls": 822,
+    "input_shapes": {
+      "(1, 3, 336, 336)": 373,
+      "(2, 3, 336, 336)": 225,
+      "(4, 3, 336, 336)": 147,
+      "(6, 3, 336, 336)": 77
+    }
+  },
+  "error": "AssertionError('Strict pose/size checks failed; inspect predictions before timing')",
+  "traceback": "Traceback (most recent call last):\n  File \"/path/to/workspace/scripts/check_f2g_radio_batch.py\", line 183, in main\n    raise AssertionError('Strict pose/size checks failed; inspect predictions before timing')\nAssertionError: Strict pose/size checks failed; inspect predictions before timing\n"
+}

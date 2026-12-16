@@ -1,0 +1,113 @@
+{
+  "identity": {
+    "teammate_revision": "0f0df79dba96d814539da94820a08fd34e6ea0c1",
+    "exporter_sha256": "23e48c7d730c7e108215fe9a9c3ab38b568ce685218d4a199691ac71f531d65b",
+    "integration_sha256": "367f23db0384221d1bd6e188184a63ecd04f8b92f75eaf65a1afe9b53c8b4069",
+    "versions": {
+      "tensorrt": "10.9.0.34",
+      "onnx": "1.17.0",
+      "onnxruntime": "1.20.1"
+    },
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "radio_source_sha256": "67c7516d8d3cfa4b473ea4bdfb775ad05a830f789d9a0051b5999c5716d666e8",
+    "weights": {
+      "/home/user/projects/f2g_pose/weights/f2g-pose.pt": "bff06bd58a42fd805d8232f9ab7b4612b8eb833edf6b6cccd23e5040a8c9ca18",
+      "/home/user/projects/f2g_pose/weights/radio-v2.5-l_half.pth.tar": "50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1"
+    },
+    "image_size": 336,
+    "mode": "fp32",
+    "workspace_gb": 2.0,
+    "batch": 1,
+    "tf32": false,
+    "export_variant": "eager-attn"
+  },
+  "source": "/path/to/workspace/f2g-radio-update/0f0df79dba96-HeYYBAbg/source",
+  "cache": "/home/user/projects/f2g_pose/weights/radio-integration-cache/67e3a1644dbb750b59e5896f",
+  "checks": {
+    "0": {
+      "passed": true,
+      "layers": {
+        "layer8": {
+          "passed": true,
+          "cosine": 0.9999999999985466,
+          "relative_l2": 1.70480248467535e-06,
+          "max_abs": 5.4836273193359375e-06
+        },
+        "layer16": {
+          "passed": true,
+          "cosine": 0.9999999999974185,
+          "relative_l2": 2.272462406823707e-06,
+          "max_abs": 2.0802021026611328e-05
+        },
+        "layer23": {
+          "passed": true,
+          "cosine": 0.9999999999981809,
+          "relative_l2": 1.913972364158308e-06,
+          "max_abs": 1.4841556549072266e-05
+        }
+      },
+      "min_cosine": 0.999,
+      "max_relative_l2": 0.01
+    },
+    "1": {
+      "passed": true,
+      "layers": {
+        "layer8": {
+          "passed": true,
+          "cosine": 0.9999999999985466,
+          "relative_l2": 1.70480248467535e-06,
+          "max_abs": 5.4836273193359375e-06
+        },
+        "layer16": {
+          "passed": true,
+          "cosine": 0.9999999999974185,
+          "relative_l2": 2.272462406823707e-06,
+          "max_abs": 2.0802021026611328e-05
+        },
+        "layer23": {
+          "passed": true,
+          "cosine": 0.9999999999981809,
+          "relative_l2": 1.913972364158308e-06,
+          "max_abs": 1.4841556549072266e-05
+        }
+      },
+      "min_cosine": 0.999,
+      "max_relative_l2": 0.01
+    },
+    "2": {
+      "passed": true,
+      "layers": {
+        "layer8": {
+          "passed": true,
+          "cosine": 0.9999999999985466,
+          "relative_l2": 1.70480248467535e-06,
+          "max_abs": 5.4836273193359375e-06
+        },
+        "layer16": {
+          "passed": true,
+          "cosine": 0.9999999999974185,
+          "relative_l2": 2.272462406823707e-06,
+          "max_abs": 2.0802021026611328e-05
+        },
+        "layer23": {
+          "passed": true,
+          "cosine": 0.9999999999981809,
+          "relative_l2": 1.913972364158308e-06,
+          "max_abs": 1.4841556549072266e-05
+        }
+      },
+      "min_cosine": 0.999,
+      "max_relative_l2": 0.01
+    }
+  },
+  "status": "ONNX_VALIDATED_ENGINE_READY; TensorRT checks pending",
+  "onnx_sha256": "7a583bee1c73f5c6b7d0ae0255ece960ec6041c893ed79a67da996499138242e",
+  "engine_sha256": "7bf2654c747f1cd054e5459e7e4b06934f06790d6c8b40d2222a212d1010e54e",
+  "setup_s": 14.603825535000169
+}

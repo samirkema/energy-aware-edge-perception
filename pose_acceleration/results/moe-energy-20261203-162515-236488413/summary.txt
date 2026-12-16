@@ -1,0 +1,18 @@
+F2G MoE v1: original vs dense batched experts (FP32, TF32 off)
+Numerical equivalence: PASS (rtol=0.0001, atol=1e-05)
+
+Variant       mean wall ms    peak allocated MiB
+original          248.715                1641.1
+batched           104.452                1898.5
+
+Median paired prediction speedup: 1.132x (above 1 means faster)
+MoE CUDA-event speedup in separate instrumented passes: 4.317x
+Packed weight copies: 256.4 MiB, plus intermediate tensors
+Original first/last pass drift: -81.75%
+
+Per-pair speedups: 6.197x, 1.119x, 1.135x, 1.129x
+All expert tokens are still computed; this change targets launch/synchronization overhead.
+CUDA-event times include stream gaps. Component passes are separate from wall latency passes.
+These are repeated passes of one object, not independent process runs or accuracy evaluation.
+REVIEW: Original latency drift exceeds 10%; repeat under stable conditions
+REVIEW: Component pass differs by more than 10% from normal inference; component attribution is provisional

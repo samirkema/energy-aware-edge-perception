@@ -1,0 +1,142 @@
+test_invalid_arrays_stop_before_metrics (__main__.SavedAccuracyTests) ... ok
+test_metric_mutation_cannot_change_saved_arrays_or_symmetries (__main__.SavedAccuracyTests) ...   evaluated 2/2 objects
+ok
+test_rejects_reordered_objects_and_changed_seed (__main__.SavedAccuracyTests) ... ok
+test_reproduction_detects_metric_change_and_nonfinite (__main__.SavedAccuracyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.016s
+
+OK
+Recomputing original metrics before evaluating candidates...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+Evaluating radio-capacity-1 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Evaluating radio-capacity-2 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Evaluating radio-capacity-4 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.70146199%; delta: +0.01578947 percentage points
+Evaluating radio-capacity-8 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Evaluating radio-capacity-16 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Evaluating both-capacity-1 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Evaluating both-capacity-2 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Evaluating both-capacity-4 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.70146199%; delta: +0.01578947 percentage points
+Evaluating both-capacity-8 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Evaluating both-capacity-16 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  AUC50: 28.68567251%; delta: +0.00000000 percentage points
+Saved accuracy comparison. Numerical REVIEW remains; no timing or energy measured.

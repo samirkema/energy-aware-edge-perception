@@ -1,0 +1,22 @@
+{
+  "run": "precision-ablation-20261204-214004-875736655",
+  "passes": 25,
+  "all_clocks_ok": true,
+  "gates": true,
+  "speedup_vs_C5_range": {
+    "C7": [
+      1.284,
+      1.304
+    ],
+    "C8": [
+      2.677,
+      2.756
+    ],
+    "C9": [
+      2.564,
+      2.709
+    ]
+  },
+  "recompute_issues": [],
+  "memory_note": "Torch peak excludes TensorRT engine memory; 958 MiB for all TensorRT conditions"
+}

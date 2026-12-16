@@ -1,0 +1,49 @@
+{
+  "status": "REVIEW",
+  "issues": [
+    "round 1 original: counter: implied power above plausibility ceiling",
+    "round 1 original: counter and power integral differ by more than 20%",
+    "round 1 batched: counter: implied power above plausibility ceiling",
+    "round 1 batched: counter and power integral differ by more than 20%",
+    "round 2 batched: counter: implied power above plausibility ceiling",
+    "round 2 batched: counter and power integral differ by more than 20%",
+    "round 2 original: counter: implied power above plausibility ceiling",
+    "round 2 original: counter and power integral differ by more than 20%",
+    "round 3 original: counter: implied power above plausibility ceiling",
+    "round 3 original: counter and power integral differ by more than 20%",
+    "round 3 batched: counter: implied power above plausibility ceiling",
+    "round 3 batched: counter and power integral differ by more than 20%",
+    "round 4 batched: counter: implied power above plausibility ceiling",
+    "round 4 batched: counter and power integral differ by more than 20%",
+    "round 4 original: counter: implied power above plausibility ceiling",
+    "round 4 original: counter and power integral differ by more than 20%",
+    "uninstrumented comparison: Original latency drift exceeds 10%; repeat under stable conditions",
+    "uninstrumented comparison: Component pass differs by more than 10% from normal inference; component attribution is provisional"
+  ],
+  "paired_rounds": [
+    {
+      "round": 1,
+      "diagnostic_original_to_batched_energy_ratio": 1.0480743558070964,
+      "both_passes_agree": false
+    },
+    {
+      "round": 2,
+      "diagnostic_original_to_batched_energy_ratio": 1.0522193962270363,
+      "both_passes_agree": false
+    },
+    {
+      "round": 3,
+      "diagnostic_original_to_batched_energy_ratio": 1.0344055555687253,
+      "both_passes_agree": false
+    },
+    {
+      "round": 4,
+      "diagnostic_original_to_batched_energy_ratio": 1.0424507437944084,
+      "both_passes_agree": false
+    }
+  ],
+  "diagnostic_median_energy_ratio": 1.0452625498007524,
+  "accepted_median_energy_ratio": null,
+  "external_clock_validation": "Inspect the concurrent Windows report and actual coverage separately.",
+  "scope": "GPU telemetry estimate only; one repeated object, four paired rounds in one process. No whole-system energy, dataset energy, absolute calibration or A3 claim."
+}

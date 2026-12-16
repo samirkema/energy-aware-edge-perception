@@ -1,0 +1,241 @@
+{
+  "status": "ACCURACY_MEASURED_NOT_ACCEPTANCE",
+  "numerical_acceptance": "REVIEW_UNCHANGED",
+  "energy": null,
+  "timing": null,
+  "candidates": {
+    "radio-capacity-1": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": 3.999408068532062e-06,
+          "min": -2.0668663842648982e-06,
+          "max": 0.0007533049209961229
+        },
+        "degrees": {
+          "mean": 0.00013732723010050752,
+          "min": -0.0016075866137867934,
+          "max": 0.02845151821517078
+        },
+        "shift_cm": {
+          "mean": -2.314885790215457e-06,
+          "min": -0.0004682097945293284,
+          "max": 1.1939571263219761e-05
+        }
+      }
+    },
+    "radio-capacity-2": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": 4.012594503439869e-06,
+          "min": -2.724191963343614e-06,
+          "max": 0.0007533705408095948
+        },
+        "degrees": {
+          "mean": 0.000136495573292914,
+          "min": -0.001779284414482163,
+          "max": 0.028451318594084896
+        },
+        "shift_cm": {
+          "mean": -2.3858765669702777e-06,
+          "min": -0.0004682887748814757,
+          "max": 1.19758924141955e-05
+        }
+      }
+    },
+    "radio-capacity-4": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.701461988304093,
+      "delta_percentage_points": 0.01578947368420458,
+      "per_object_delta": {
+        "iou": {
+          "mean": 6.636744607029722e-05,
+          "min": -2.7101374696636427e-06,
+          "max": 0.011604139111232037
+        },
+        "degrees": {
+          "mean": 0.00013816198403141915,
+          "min": -0.001779284414482163,
+          "max": 0.028449511986828213
+        },
+        "shift_cm": {
+          "mean": -2.333514508222886e-06,
+          "min": -0.00046823349325475494,
+          "max": 1.1980788038989942e-05
+        }
+      }
+    },
+    "radio-capacity-8": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": 4.0007546791986465e-06,
+          "min": -2.41953238788728e-06,
+          "max": 0.0007531113338519191
+        },
+        "degrees": {
+          "mean": 0.0001350408796715774,
+          "min": -0.0019182309652023832,
+          "max": 0.028449511986828213
+        },
+        "shift_cm": {
+          "mean": -2.4900642916629103e-06,
+          "min": -0.00046823349325475494,
+          "max": 1.1866929177761776e-05
+        }
+      }
+    },
+    "radio-capacity-16": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": 4.0007546791986465e-06,
+          "min": -2.41953238788728e-06,
+          "max": 0.0007531113338519191
+        },
+        "degrees": {
+          "mean": 0.0001350408796715774,
+          "min": -0.0019182309652023832,
+          "max": 0.028449511986828213
+        },
+        "shift_cm": {
+          "mean": -2.4900642916629103e-06,
+          "min": -0.00046823349325475494,
+          "max": 1.1866929177761776e-05
+        }
+      }
+    },
+    "both-capacity-1": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": 4.004653429227801e-06,
+          "min": -2.1234603406750097e-06,
+          "max": 0.0007532865473630634
+        },
+        "degrees": {
+          "mean": 0.0001376589297486649,
+          "min": -0.0016796394417042393,
+          "max": 0.0284487880239066
+        },
+        "shift_cm": {
+          "mean": -2.33463856684912e-06,
+          "min": -0.00046813081413132895,
+          "max": 1.2126071615492506e-05
+        }
+      }
+    },
+    "both-capacity-2": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": -5.4636703760559575e-08,
+          "min": -2.615895339119767e-06,
+          "max": 2.274026444593069e-06
+        },
+        "degrees": {
+          "mean": -1.6358594058954865e-05,
+          "min": -0.0017734039557666392,
+          "max": 0.00014608921884673443
+        },
+        "shift_cm": {
+          "mean": 2.5324368401522206e-07,
+          "min": -1.220913092458975e-05,
+          "max": 1.2053429683023253e-05
+        }
+      }
+    },
+    "both-capacity-4": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.701461988304093,
+      "delta_percentage_points": 0.01578947368420458,
+      "per_object_delta": {
+        "iou": {
+          "mean": 6.635566407173049e-05,
+          "min": -2.7101374696636427e-06,
+          "max": 0.011604139111232037
+        },
+        "degrees": {
+          "mean": 0.00013844258348613385,
+          "min": -0.0017734039557666392,
+          "max": 0.028449511986828213
+        },
+        "shift_cm": {
+          "mean": -2.2758184400116106e-06,
+          "min": -0.00046823349325475494,
+          "max": 1.1980788038989942e-05
+        }
+      }
+    },
+    "both-capacity-8": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": 3.998404624862629e-06,
+          "min": -2.287566061465185e-06,
+          "max": 0.0007531113338519191
+        },
+        "degrees": {
+          "mean": 0.0001378745204735834,
+          "min": -0.001871449622726118,
+          "max": 0.028449511986828213
+        },
+        "shift_cm": {
+          "mean": -2.4262533910214308e-06,
+          "min": -0.00046823349325475494,
+          "max": 1.2053429683023253e-05
+        }
+      }
+    },
+    "both-capacity-16": {
+      "sample_count": 186,
+      "excluded_count": 0,
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0,
+      "per_object_delta": {
+        "iou": {
+          "mean": 3.998404624862629e-06,
+          "min": -2.287566061465185e-06,
+          "max": 0.0007531113338519191
+        },
+        "degrees": {
+          "mean": 0.0001378745204735834,
+          "min": -0.001871449622726118,
+          "max": 0.028449511986828213
+        },
+        "shift_cm": {
+          "mean": -2.4262533910214308e-06,
+          "min": -0.00046823349325475494,
+          "max": 1.2053429683023253e-05
+        }
+      }
+    }
+  },
+  "scope": "Saved pose/size predictions on 37 frames / 186 objects; no shape reconstruction or full-test claim",
+  "original_auc50_percent": 28.68567251461989,
+  "note": "Discrete AUC may hide small changes. Numerical REVIEW remains; no accuracy-loss margin was predefined."
+}

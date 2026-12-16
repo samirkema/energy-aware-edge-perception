@@ -1,0 +1,81 @@
+{
+  "status": "NUMERICAL_CHECKS_PASS_TIMING_REVIEW_CUDA_TRACE_UNAVAILABLE",
+  "prediction_archive_sha_verified": true,
+  "measured_script_hashes_verified": true,
+  "profiler_script_hash_verified": true,
+  "per_pass_json_means_match_summary": true,
+  "raw_prediction_reassessment_performed": false,
+  "raw_timing_csv_reassessment_performed": false,
+  "mean_latency_ms": {
+    "original": 121.8927146375,
+    "moe": 106.945691275,
+    "radio": 81.11783506500001,
+    "both": 65.890222785
+  },
+  "median_paired_combined_speedup": 1.8532951641800581,
+  "ordinary_clock_reviews": [
+    {
+      "round": 1,
+      "variant": "moe",
+      "perf_s": 10.673785307997605,
+      "utc_s": 9.971025228500366,
+      "difference_pct": 7.048022278476705,
+      "status": "REVIEW"
+    },
+    {
+      "round": 2,
+      "variant": "moe",
+      "perf_s": 10.60991257900605,
+      "utc_s": 9.79507851600647,
+      "difference_pct": 8.318810938248552,
+      "status": "REVIEW"
+    },
+    {
+      "round": 2,
+      "variant": "original",
+      "perf_s": 12.092828774009831,
+      "utc_s": 11.355776309967041,
+      "difference_pct": 6.49055109861467,
+      "status": "REVIEW"
+    },
+    {
+      "round": 3,
+      "variant": "both",
+      "perf_s": 6.5758946709975135,
+      "utc_s": 5.763922452926636,
+      "difference_pct": 14.087146811952653,
+      "status": "REVIEW"
+    },
+    {
+      "round": 3,
+      "variant": "original",
+      "perf_s": 12.190805700985948,
+      "utc_s": 11.437072992324829,
+      "difference_pct": 6.590258794071981,
+      "status": "REVIEW"
+    }
+  ],
+  "component_clock_reviews": {
+    "original": {
+      "perf_s": 12.388955752016045,
+      "utc_s": 11.621258974075317,
+      "difference_pct": 6.605969109313409,
+      "status": "REVIEW"
+    },
+    "radio": {
+      "perf_s": 8.431261479010573,
+      "utc_s": 7.694498777389526,
+      "difference_pct": 9.575187714449205,
+      "status": "REVIEW"
+    }
+  },
+  "kdtree_query_profiled_ms_per_object": 6.827833400000001,
+  "kdtree_share_of_profiled_prepare_pct": 49.917609808151894,
+  "trace": {
+    "status": "CPU_ONLY; CUDA activities unavailable",
+    "attempts": [],
+    "cuda_events": 0,
+    "file": "trace-cpu-cuda.json"
+  },
+  "next_experiment": "Compare exact KDTree query with 1/2/4 workers; validate preprocessed arrays and full predictions before timing. CPU/GPU trace does not establish RADIO kernel-versus-wait costs."
+}

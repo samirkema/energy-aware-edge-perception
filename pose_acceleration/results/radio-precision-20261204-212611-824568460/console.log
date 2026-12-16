@@ -1,0 +1,80 @@
+test_decision_rule (__main__.PrecisionTests) ... ok
+test_flags_per_mode (__main__.PrecisionTests) ... ok
+test_identity_is_mode_specific_and_requires_fp32_source (__main__.PrecisionTests) ... ok
+test_mixed_pins_only_sensitive_layers (__main__.PrecisionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK
+=== Building tf32 engine (isolated process) ===
+Checking GPU/runtime in an isolated short process...
+Building tf32 RADIO engine: batch 1/4/6, workspace 2 GiB. This may take several minutes.
+tf32 engine ready.
+=== Building fp16 engine (isolated process) ===
+Checking GPU/runtime in an isolated short process...
+Building fp16 RADIO engine: batch 1/4/6, workspace 2 GiB. This may take several minutes.
+fp16 engine ready.
+=== Building mixed engine (isolated process) ===
+Checking GPU/runtime in an isolated short process...
+Building mixed RADIO engine: batch 1/4/6, workspace 2 GiB. This may take several minutes.
+mixed engine ready.
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading F2G and preparing the same 186 observations...
+tf32: predicting 186 objects in 37 whole-frame batches...
+[12/04/2026-21:31:13] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+tf32: max rotation diff vs FP32 2.7116 deg, mean 0.1023 deg
+fp16: predicting 186 objects in 37 whole-frame batches...
+[12/04/2026-21:31:24] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+fp16: max rotation diff vs FP32 2.5777 deg, mean 0.2708 deg
+mixed: predicting 186 objects in 37 whole-frame batches...
+[12/04/2026-21:31:28] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+mixed: max rotation diff vs FP32 1.9853 deg, mean 0.2446 deg
+Reproducing original per-object metrics first...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+Evaluating tf32 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  tf32: AUC50 28.6909% (drop -0.0053 pp) -> ACCEPT
+Evaluating fp16 (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  fp16: AUC50 28.6857% (drop +0.0000 pp) -> ACCEPT
+Evaluating mixed (CPU metrics only)...
+  evaluated 20/186 objects
+  evaluated 40/186 objects
+  evaluated 60/186 objects
+  evaluated 80/186 objects
+  evaluated 100/186 objects
+  evaluated 120/186 objects
+  evaluated 140/186 objects
+  evaluated 160/186 objects
+  evaluated 180/186 objects
+  evaluated 186/186 objects
+  mixed: AUC50 28.7222% (drop -0.0365 pp) -> ACCEPT

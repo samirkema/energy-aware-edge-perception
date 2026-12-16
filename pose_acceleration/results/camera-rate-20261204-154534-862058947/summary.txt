@@ -1,0 +1,30 @@
+Camera-rate latency (frames arrive at a fixed rate; latency = arrival -> decoded poses)
+achieved fps and growth: median over rounds; latency: pooled frames, ms
+
+condition@rate    achieved  keeps up     p50     p95      max   growth    wait   queue     GPU
+C2@1fps               1.00        NO     353     371      378      117       1       0     234
+C2@2fps               1.99        NO     353     367      375      117       0       0     233
+C2@3fps               2.93        NO     413     796      880      369     145       0     235
+C2@3.5fps             3.19        NO    1117    2005     2281     1392     743       0     236
+C2@4fps               3.28        NO    2177    3881     4270     3076    1500       0     237
+C2@4.5fps             3.31        NO    3130    5575     6096     4499    2309       0     236
+C3@1fps               1.00        NO     314     327      332      106       1       0     199
+C3@2fps               1.99        NO     314     327      332      109       1       0     199
+C3@3fps               2.99        NO     314     325      333      109       0       0     201
+C3@3.5fps             3.38        NO     428     890      958      432     203       0     202
+C3@4fps               3.60        NO    1104    2009     2277     1436     746       0     203
+C3@4.5fps             3.68        NO    1907    3475     3840     2742    1323       0     203
+C5@1fps               1.00        NO     319     333      363      110       2       0     200
+C5@2fps               1.99        NO     317     331      356      113       1       0     199
+C5@3fps               2.99        NO     319     330      336      106       1       0     202
+C5@3.5fps             3.48        NO     321     335      347      110       1       0     202
+C5@4fps               3.96        NO     327     411      437      161       1      24     208
+C5@4.5fps             4.31        NO     460     887      964      448     114      87     209
+
+C2: + batched MoE (accepted combined)
+C3: + whole-frame batching (batch engine 1/4/6)
+C5: CPU prefetch, depth 1 (latency trade-off point)
+
+Rounds 2; 2 sweeps (74 frames at default) per rate; keeps up = achieved >= 97% of offered and latency growth < 100 ms from first to last quarter.
+C3/C5 batch engine: strict numerical REVIEW on objects 12/137, no AUC50 decrease.
+Status: COMPLETE

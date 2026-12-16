@@ -1,0 +1,354 @@
+[
+  {
+    "latency": {
+      "mean_ms": 120.2849783,
+      "p50_ms": 119.076701,
+      "p95_ms": 126.97910639999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 12.02896477401373,
+      "utc_s": 12.028965950012207,
+      "difference_pct": 9.776388778156325e-06,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1641.2353515625,
+    "peak_reserved_MiB": 1678.0,
+    "packed_weight_MiB": 0.0,
+    "round": 1,
+    "variant": "original",
+    "preparation_s": 4.1395018342882395e-05,
+    "device_used_MiB_before": 2825.5625,
+    "device_used_MiB_after": 2825.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 106.10494567,
+      "p50_ms": 105.3969205,
+      "p95_ms": 110.1215454,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 10.611051059997408,
+      "utc_s": 10.0141019821167,
+      "difference_pct": 5.961084468150486,
+      "status": "REVIEW"
+    },
+    "peak_allocated_MiB": 1899.701171875,
+    "peak_reserved_MiB": 1928.0,
+    "packed_weight_MiB": 256.375,
+    "round": 1,
+    "variant": "moe",
+    "preparation_s": 0.008218199014663696,
+    "device_used_MiB_before": 3075.5625,
+    "device_used_MiB_after": 3075.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 66.10587085,
+      "p50_ms": 65.611061,
+      "p95_ms": 70.35991489999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 6.611097116023302,
+      "utc_s": 6.6110992431640625,
+      "difference_pct": 3.21752961524702e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 676.05419921875,
+    "peak_reserved_MiB": 714.0,
+    "packed_weight_MiB": 256.375,
+    "round": 1,
+    "variant": "both",
+    "preparation_s": 1.4692613979859743,
+    "device_used_MiB_before": 3153.5625,
+    "device_used_MiB_after": 3153.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 81.93742852,
+      "p50_ms": 80.727885,
+      "p95_ms": 91.2729384,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 8.19431727900519,
+      "utc_s": 8.1944100856781,
+      "difference_pct": 0.001132560757148737,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 419.67919921875,
+    "peak_reserved_MiB": 458.0,
+    "packed_weight_MiB": 0.0,
+    "round": 1,
+    "variant": "radio",
+    "preparation_s": 1.6714218510023784,
+    "device_used_MiB_before": 2897.5625,
+    "device_used_MiB_after": 2897.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 106.03879759,
+      "p50_ms": 105.0601265,
+      "p95_ms": 110.5729629,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 10.604436421010178,
+      "utc_s": 10.039550542831421,
+      "difference_pct": 5.6266052525837855,
+      "status": "REVIEW"
+    },
+    "peak_allocated_MiB": 1897.6103515625,
+    "peak_reserved_MiB": 1934.0,
+    "packed_weight_MiB": 256.375,
+    "round": 2,
+    "variant": "moe",
+    "preparation_s": 0.01195647701388225,
+    "device_used_MiB_before": 3081.5625,
+    "device_used_MiB_after": 3081.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 80.88212694,
+      "p50_ms": 79.8407065,
+      "p95_ms": 88.36925099999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 8.088750589988194,
+      "utc_s": 8.08875298500061,
+      "difference_pct": 2.9609167449997848e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 419.67919921875,
+    "peak_reserved_MiB": 458.0,
+    "packed_weight_MiB": 0.0,
+    "round": 2,
+    "variant": "radio",
+    "preparation_s": 1.7424709470069502,
+    "device_used_MiB_before": 2897.5625,
+    "device_used_MiB_after": 2897.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 120.90146106,
+      "p50_ms": 119.8599735,
+      "p95_ms": 128.50714889999998,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 12.090651659003925,
+      "utc_s": 11.499162912368774,
+      "difference_pct": 5.14375482061334,
+      "status": "REVIEW"
+    },
+    "peak_allocated_MiB": 1641.2353515625,
+    "peak_reserved_MiB": 1678.0,
+    "packed_weight_MiB": 0.0,
+    "round": 2,
+    "variant": "original",
+    "preparation_s": 2.2936001187190413e-05,
+    "device_used_MiB_before": 2825.5625,
+    "device_used_MiB_after": 2825.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 68.39938166,
+      "p50_ms": 67.4500735,
+      "p95_ms": 74.0047754,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 6.840658467990579,
+      "utc_s": 6.840660572052002,
+      "difference_pct": 3.0758161448118816e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 676.05419921875,
+    "peak_reserved_MiB": 714.0,
+    "packed_weight_MiB": 256.375,
+    "round": 2,
+    "variant": "both",
+    "preparation_s": 1.3875188079837244,
+    "device_used_MiB_before": 3153.5625,
+    "device_used_MiB_after": 3153.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 83.35065501,
+      "p50_ms": 81.686373,
+      "p95_ms": 92.87252210000001,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 8.335658227995737,
+      "utc_s": 8.335659742355347,
+      "difference_pct": 1.816724358913579e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 419.67919921875,
+    "peak_reserved_MiB": 458.0,
+    "packed_weight_MiB": 0.0,
+    "round": 3,
+    "variant": "radio",
+    "preparation_s": 1.552894995023962,
+    "device_used_MiB_before": 2897.5625,
+    "device_used_MiB_after": 2897.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 67.50101406,
+      "p50_ms": 66.690068,
+      "p95_ms": 72.29537049999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 6.750707027007593,
+      "utc_s": 6.181432485580444,
+      "difference_pct": 9.209427470980344,
+      "status": "REVIEW"
+    },
+    "peak_allocated_MiB": 676.05419921875,
+    "peak_reserved_MiB": 714.0,
+    "packed_weight_MiB": 256.375,
+    "round": 3,
+    "variant": "both",
+    "preparation_s": 1.6690703709900845,
+    "device_used_MiB_before": 3153.5625,
+    "device_used_MiB_after": 3153.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 107.12292162,
+      "p50_ms": 106.6871535,
+      "p95_ms": 111.25164729999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 10.712824001006084,
+      "utc_s": 10.712825536727905,
+      "difference_pct": 1.4335357338224083e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1897.6103515625,
+    "peak_reserved_MiB": 1934.0,
+    "packed_weight_MiB": 256.375,
+    "round": 3,
+    "variant": "moe",
+    "preparation_s": 0.011839511018479243,
+    "device_used_MiB_before": 3081.5625,
+    "device_used_MiB_after": 3081.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 120.65326332,
+      "p50_ms": 120.04317850000001,
+      "p95_ms": 125.7420555,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 12.065816850023111,
+      "utc_s": 11.470465421676636,
+      "difference_pct": 5.190298793119531,
+      "status": "REVIEW"
+    },
+    "peak_allocated_MiB": 1641.1728515625,
+    "peak_reserved_MiB": 1934.0,
+    "packed_weight_MiB": 0.0,
+    "round": 3,
+    "variant": "original",
+    "preparation_s": 1.6937992768362164e-05,
+    "device_used_MiB_before": 3081.5625,
+    "device_used_MiB_after": 3081.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 66.21498262,
+      "p50_ms": 65.6045885,
+      "p95_ms": 69.8653465,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 6.622102474997519,
+      "utc_s": 6.622104167938232,
+      "difference_pct": 2.556499672769167e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 676.05419921875,
+    "peak_reserved_MiB": 714.0,
+    "packed_weight_MiB": 256.375,
+    "round": 4,
+    "variant": "both",
+    "preparation_s": 1.2262391250114888,
+    "device_used_MiB_before": 3153.5625,
+    "device_used_MiB_after": 3153.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 121.16471762,
+      "p50_ms": 120.656871,
+      "p95_ms": 125.89324484999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 12.11696066800505,
+      "utc_s": 12.11696195602417,
+      "difference_pct": 1.0629884994009116e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1641.2353515625,
+    "peak_reserved_MiB": 1678.0,
+    "packed_weight_MiB": 0.0,
+    "round": 4,
+    "variant": "original",
+    "preparation_s": 2.1251995349302888e-05,
+    "device_used_MiB_before": 2825.5625,
+    "device_used_MiB_after": 2825.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 80.5244134,
+      "p50_ms": 79.829436,
+      "p95_ms": 88.15916564999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 8.052972342004068,
+      "utc_s": 7.433528900146484,
+      "difference_pct": 8.33310060643441,
+      "status": "REVIEW"
+    },
+    "peak_allocated_MiB": 419.67919921875,
+    "peak_reserved_MiB": 458.0,
+    "packed_weight_MiB": 0.0,
+    "round": 4,
+    "variant": "radio",
+    "preparation_s": 1.2716905070119537,
+    "device_used_MiB_before": 2897.5625,
+    "device_used_MiB_after": 2897.5625
+  },
+  {
+    "latency": {
+      "mean_ms": 106.78963024,
+      "p50_ms": 105.7866215,
+      "p95_ms": 111.78194144999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 10.679475212993566,
+      "utc_s": 10.679476499557495,
+      "difference_pct": 1.2047069247483048e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1897.6103515625,
+    "peak_reserved_MiB": 1934.0,
+    "packed_weight_MiB": 256.375,
+    "round": 4,
+    "variant": "moe",
+    "preparation_s": 0.009592978982254863,
+    "device_used_MiB_before": 3081.5625,
+    "device_used_MiB_after": 3081.5625
+  }
+]

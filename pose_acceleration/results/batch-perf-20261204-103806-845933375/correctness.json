@@ -1,0 +1,444 @@
+{
+  "original/capacity-1": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-1.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 186,
+      "blocks.blocks.1.mlp": 186,
+      "blocks.blocks.2.mlp": 186,
+      "blocks.blocks.3.mlp": 186,
+      "blocks.blocks.4.mlp": 186,
+      "blocks.blocks.5.mlp": 186,
+      "blocks.blocks.6.mlp": 186,
+      "blocks.blocks.7.mlp": 186
+    },
+    "planned_calls": 186,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "original/capacity-2": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-2.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 93,
+      "blocks.blocks.1.mlp": 93,
+      "blocks.blocks.2.mlp": 93,
+      "blocks.blocks.3.mlp": 93,
+      "blocks.blocks.4.mlp": 93,
+      "blocks.blocks.5.mlp": 93,
+      "blocks.blocks.6.mlp": 93,
+      "blocks.blocks.7.mlp": 93
+    },
+    "planned_calls": 93,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "original/capacity-4": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-4.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 56,
+      "blocks.blocks.1.mlp": 56,
+      "blocks.blocks.2.mlp": 56,
+      "blocks.blocks.3.mlp": 56,
+      "blocks.blocks.4.mlp": 56,
+      "blocks.blocks.5.mlp": 56,
+      "blocks.blocks.6.mlp": 56,
+      "blocks.blocks.7.mlp": 56
+    },
+    "planned_calls": 56,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "original/capacity-8": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-8.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 37,
+      "blocks.blocks.1.mlp": 37,
+      "blocks.blocks.2.mlp": 37,
+      "blocks.blocks.3.mlp": 37,
+      "blocks.blocks.4.mlp": 37,
+      "blocks.blocks.5.mlp": 37,
+      "blocks.blocks.6.mlp": 37,
+      "blocks.blocks.7.mlp": 37
+    },
+    "planned_calls": 37,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "moe/capacity-1": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/moe-capacity-1.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 186,
+      "blocks.blocks.1.mlp": 186,
+      "blocks.blocks.2.mlp": 186,
+      "blocks.blocks.3.mlp": 186,
+      "blocks.blocks.4.mlp": 186,
+      "blocks.blocks.5.mlp": 186,
+      "blocks.blocks.6.mlp": 186,
+      "blocks.blocks.7.mlp": 186
+    },
+    "planned_calls": 186,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "moe/capacity-2": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/moe-capacity-2.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 93,
+      "blocks.blocks.1.mlp": 93,
+      "blocks.blocks.2.mlp": 93,
+      "blocks.blocks.3.mlp": 93,
+      "blocks.blocks.4.mlp": 93,
+      "blocks.blocks.5.mlp": 93,
+      "blocks.blocks.6.mlp": 93,
+      "blocks.blocks.7.mlp": 93
+    },
+    "planned_calls": 93,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "moe/capacity-4": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/moe-capacity-4.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 56,
+      "blocks.blocks.1.mlp": 56,
+      "blocks.blocks.2.mlp": 56,
+      "blocks.blocks.3.mlp": 56,
+      "blocks.blocks.4.mlp": 56,
+      "blocks.blocks.5.mlp": 56,
+      "blocks.blocks.6.mlp": 56,
+      "blocks.blocks.7.mlp": 56
+    },
+    "planned_calls": 56,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "moe/capacity-8": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/moe-capacity-8.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 37,
+      "blocks.blocks.1.mlp": 37,
+      "blocks.blocks.2.mlp": 37,
+      "blocks.blocks.3.mlp": 37,
+      "blocks.blocks.4.mlp": 37,
+      "blocks.blocks.5.mlp": 37,
+      "blocks.blocks.6.mlp": 37,
+      "blocks.blocks.7.mlp": 37
+    },
+    "planned_calls": 37,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "both/capacity-1": {
+    "reference": "/home/user/projects/f2g_pose/outputs/radio-batch-check-20261204-084108-296173264/both-capacity-1.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 186,
+      "blocks.blocks.1.mlp": 186,
+      "blocks.blocks.2.mlp": 186,
+      "blocks.blocks.3.mlp": 186,
+      "blocks.blocks.4.mlp": 186,
+      "blocks.blocks.5.mlp": 186,
+      "blocks.blocks.6.mlp": 186,
+      "blocks.blocks.7.mlp": 186
+    },
+    "planned_calls": 186,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "both/capacity-2": {
+    "reference": "/home/user/projects/f2g_pose/outputs/radio-batch-check-20261204-084108-296173264/both-capacity-2.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 93,
+      "blocks.blocks.1.mlp": 93,
+      "blocks.blocks.2.mlp": 93,
+      "blocks.blocks.3.mlp": 93,
+      "blocks.blocks.4.mlp": 93,
+      "blocks.blocks.5.mlp": 93,
+      "blocks.blocks.6.mlp": 93,
+      "blocks.blocks.7.mlp": 93
+    },
+    "planned_calls": 93,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "both/capacity-4": {
+    "reference": "/home/user/projects/f2g_pose/outputs/radio-batch-check-20261204-084108-296173264/both-capacity-4.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 56,
+      "blocks.blocks.1.mlp": 56,
+      "blocks.blocks.2.mlp": 56,
+      "blocks.blocks.3.mlp": 56,
+      "blocks.blocks.4.mlp": 56,
+      "blocks.blocks.5.mlp": 56,
+      "blocks.blocks.6.mlp": 56,
+      "blocks.blocks.7.mlp": 56
+    },
+    "planned_calls": 56,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "both/capacity-8": {
+    "reference": "/home/user/projects/f2g_pose/outputs/radio-batch-check-20261204-084108-296173264/both-capacity-8.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 37,
+      "blocks.blocks.1.mlp": 37,
+      "blocks.blocks.2.mlp": 37,
+      "blocks.blocks.3.mlp": 37,
+      "blocks.blocks.4.mlp": 37,
+      "blocks.blocks.5.mlp": 37,
+      "blocks.blocks.6.mlp": 37,
+      "blocks.blocks.7.mlp": 37
+    },
+    "planned_calls": 37,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "both-b1/capacity-1": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-1.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 186,
+      "blocks.blocks.1.mlp": 186,
+      "blocks.blocks.2.mlp": 186,
+      "blocks.blocks.3.mlp": 186,
+      "blocks.blocks.4.mlp": 186,
+      "blocks.blocks.5.mlp": 186,
+      "blocks.blocks.6.mlp": 186,
+      "blocks.blocks.7.mlp": 186
+    },
+    "planned_calls": 186,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 9.074807167053223e-06,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 1.4901161193847656e-07,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  }
+}

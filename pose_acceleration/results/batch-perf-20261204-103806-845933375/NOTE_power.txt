@@ -1,0 +1,3 @@
+Rounds 1-2 ran on battery; AC connected during round 3. summary.txt medians mix power states and are NOT reportable.
+Usable timing: rounds 3-4 only (passes.json / frames.csv / objects.csv filtered by round), as diagnostic. Correctness gates (correctness.json) are valid.
+Host clock report host-clock-repeat-20261204T023806-277792Z.json: REVIEW. Rerun fully on AC for final numbers.

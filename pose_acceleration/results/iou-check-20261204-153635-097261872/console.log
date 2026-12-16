@@ -1,0 +1,93 @@
+Object 80: analysing (200 perturbations, 101 path points)...
+{
+ "index": 80,
+ "symmetry": {
+  "any": false,
+  "x": "none",
+  "y": "any",
+  "z": "none"
+ },
+ "criterion": {
+  "capacity1": {
+   "iou": 0.6717358099555087,
+   "degrees": 179.71928588810513,
+   "shift_cm": 0.33844378266939107
+  },
+  "capacity4": {
+   "iou": 0.6833402442027944,
+   "degrees": 179.71948772778816,
+   "shift_cm": 0.33843392241933706
+  }
+ },
+ "reproduces_saved": true,
+ "prediction_max_abs_change": {
+  "affine": 5.690380930900574e-07,
+  "size": 2.9802322387695312e-08
+ },
+ "raw_rotation_change_deg": 3.378575536818889e-05,
+ "angle_pred_y_vs_gt_y_deg": 179.71882961172017,
+ "calibrated_rotation_change_deg": 3.600032141072329,
+ "amplification": 106554.73295890709,
+ "perturbation": {
+  "samples": 200,
+  "rotation_scale_rad": 1e-06,
+  "iou_min": 0.6717354654293638,
+  "iou_max": 0.6833393912226617,
+  "iou_std": 0.0033206687380308068,
+  "iou_range": 0.011603925793297942
+ },
+ "path_scan": {
+  "points": 101,
+  "iou_min": 0.6717357668901074,
+  "iou_max": 0.6833402699055109,
+  "largest_step": 0.011603284657695778,
+  "steps_over_1e3": 3
+ }
+}
+Object 12: analysing (200 perturbations, 101 path points)...
+{
+ "index": 12,
+ "symmetry": {
+  "any": false,
+  "x": "none",
+  "y": "any",
+  "z": "none"
+ },
+ "criterion": {
+  "capacity1": {
+   "iou": 0.5162776090754745,
+   "degrees": 10.869657241595949,
+   "shift_cm": 0.6205638156230194
+  },
+  "capacity4": {
+   "iou": 0.5162774338619633,
+   "degrees": 10.86965796555887,
+   "shift_cm": 0.620563712943896
+  }
+ },
+ "reproduces_saved": true,
+ "prediction_max_abs_change": {
+  "affine": 7.301568984985352e-07,
+  "size": 1.862645149230957e-08
+ },
+ "raw_rotation_change_deg": 4.1895591343913335e-05,
+ "angle_pred_y_vs_gt_y_deg": 10.861628341078312,
+ "calibrated_rotation_change_deg": 4.177305191655647e-05,
+ "amplification": 0.9970751235768232,
+ "perturbation": {
+  "samples": 200,
+  "rotation_scale_rad": 1e-06,
+  "iou_min": 0.5162771422541506,
+  "iou_max": 0.516277955858267,
+  "iou_std": 1.300619547769445e-07,
+  "iou_range": 8.13604116411959e-07
+ },
+ "path_scan": {
+  "points": 101,
+  "iou_min": 0.5162774175368351,
+  "iou_max": 0.5162776254006997,
+  "largest_step": 5.728236140978282e-08,
+  "steps_over_1e3": 0
+ }
+}
+IoU of object 80 is discontinuous under ~1e-6 rad changes: metric sensitivity, not an accuracy change

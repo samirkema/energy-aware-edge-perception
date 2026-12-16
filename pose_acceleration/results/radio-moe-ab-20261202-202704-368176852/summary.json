@@ -1,0 +1,69 @@
+{
+  "status": "REVIEW",
+  "issues": [
+    "Host clock disagreement"
+  ],
+  "correctness": "PASS_SANITY_ONLY; held-out accuracy remains unmeasured",
+  "mean_latency_ms": {
+    "original": 121.5875961175,
+    "moe": 111.58756595,
+    "radio": 79.5053423925,
+    "both": 65.66626099
+  },
+  "comparisons": {
+    "moe_vs_original": {
+      "median_paired_speedup": 1.1301053208841148,
+      "per_round": [
+        1.1080047496083252,
+        1.152205892159904,
+        1.1575273765539478,
+        0.962996788990759
+      ]
+    },
+    "radio_vs_original": {
+      "median_paired_speedup": 1.5336546372067235,
+      "per_round": [
+        1.5284192247619637,
+        1.545386224909357,
+        1.5388900496514832,
+        1.5046856230815624
+      ]
+    },
+    "both_vs_original": {
+      "median_paired_speedup": 1.8505886877963018,
+      "per_round": [
+        1.8451634326138318,
+        1.8752158444542861,
+        1.8560139429787716,
+        1.8300634350511575
+      ]
+    },
+    "both_vs_radio": {
+      "median_paired_speedup": 1.210332536348841,
+      "per_round": [
+        1.2072364719837896,
+        1.2134286007138926,
+        1.2060731326446021,
+        1.216243052354836
+      ]
+    },
+    "both_vs_moe": {
+      "median_paired_speedup": 1.646401736947904,
+      "per_round": [
+        1.6653028186621843,
+        1.627500655233624,
+        1.6034298458704923,
+        1.9003837354111044
+      ]
+    }
+  },
+  "original_drift_pct": 0.5809560740867914,
+  "peak_torch_allocated_MiB": {
+    "original": 1641.2353515625,
+    "moe": 1899.701171875,
+    "radio": 419.67919921875,
+    "both": 676.05419921875
+  },
+  "memory_scope": "PyTorch peak allocation EXCLUDES TensorRT allocations. Device-used samples include driver/other processes and are not peaks.",
+  "scope": "One repeated ROPE object, three sampling seeds, no labeled accuracy evaluation"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "REVIEW",
+  "seconds": 30,
+  "gpu_index": 0,
+  "fresh_handles": true,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "scope": "Native Windows sensor diagnostic, no workload launched. Background activity is uncontrolled. Different OS/API binding, same GPU/driver/sensors: not independent calibration.",
+  "source": "https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html",
+  "binding": "ctypes explicit c_uint power (mW), c_ulonglong energy (mJ)",
+  "script_hashes": {
+    "check_f2g_energy_host.py": "a8697f50b355f93011d117cc992803663a0381c2d0d8dcbe9a169a8cf1a4d025",
+    "check_gpu_energy.py": "b2364fed3435c1f72423fad9734bd5cf84daa79a9f54ae7c8245519f6bcefa3a"
+  },
+  "nvidia_smi_before": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=timestamp,name,uuid,driver_version,power.draw,power.draw.average,power.draw.instant,enforced.power.limit",
+      "--format=csv"
+    ],
+    "exit_code": 0,
+    "stdout": "timestamp, name, uuid, driver_version, power.draw [W], power.draw.average [W], power.draw.instant [W], enforced.power.limit [W]\n2026/12/03 21:13:39.311, NVIDIA GeForce RTX 5060 Laptop GPU, GPU-06807b4a-950c-5def-a194-590db58f1765, 591.91, 11.76 W, 1.00 W, 11.76 W, 87.03 W\n",
+    "stderr": ""
+  },
+  "library": "C:\\Windows\\System32\\nvml.dll",
+  "library_sha256": "a82d65b084f16a40b15a2114ceb852b5674af49dd3f355a557d824bd521217ce",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "uuid": "GPU-06807b4a-950c-5def-a194-590db58f1765",
+  "driver": "591.91",
+  "power_limit_W": 87.034,
+  "started_utc": "2026-12-03T13:13:39.361602+00:00",
+  "ended_utc": "2026-12-03T13:14:09.400784+00:00",
+  "analysis": {
+    "samples": 71,
+    "frames": 0,
+    "power_integral_J": 274.65350629586703,
+    "counter_J": 1441817.864,
+    "counter_to_power_ratio": 5249.588412123965,
+    "counter_decreases": 0,
+    "counter_implied_average_W": 48045.518142508205,
+    "power_integral_raw_J": 274.65350629586703,
+    "power_ceiling_W": 500.0,
+    "power_window_s": 30.00526179978624,
+    "power_max_gap_s": 1.1655305500607938,
+    "power_peak_W": 11.761,
+    "power_spike_samples": 0,
+    "power_time_weighted_average_W": 9.153511411715918,
+    "counter_window_s": 30.009414399974048,
+    "counter_max_gap_s": 1.1692942497320473,
+    "counter_unchanged_intervals": 0,
+    "counter_endpoint_delta_mJ": 1441817864,
+    "issues": [
+      "power: query took more than 100 ms; inspect timestamp uncertainty",
+      "counter: implied average exceeds 500 W",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW"
+  },
+  "nvidia_smi_after": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=timestamp,name,uuid,driver_version,power.draw,power.draw.average,power.draw.instant,enforced.power.limit",
+      "--format=csv"
+    ],
+    "exit_code": 0,
+    "stdout": "timestamp, name, uuid, driver_version, power.draw [W], power.draw.average [W], power.draw.instant [W], enforced.power.limit [W]\n2026/12/03 21:14:09.458, NVIDIA GeForce RTX 5060 Laptop GPU, GPU-06807b4a-950c-5def-a194-590db58f1765, 591.91, 3.53 W, 1.00 W, 3.53 W, 91.49 W\n",
+    "stderr": ""
+  }
+}

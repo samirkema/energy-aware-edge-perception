@@ -1,0 +1,38 @@
+test_failed_object_union_preserves_all_fields_and_variants (__main__.DiagnosticsTests) ... ok
+test_hooks_and_method_restore_on_exception (__main__.DiagnosticsTests) ... ok
+test_invalid_stage_arrays_are_rejected (__main__.DiagnosticsTests) ... ok
+test_pose_units_and_rotation_angle (__main__.DiagnosticsTests) ... ok
+test_route_set_change_is_distinct_from_weight_order (__main__.DiagnosticsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Reusing both engines; no rebuild. Target manifest indices: [12, 137]
+Tracing original-object-12-capacity-1
+Tracing original-object-12-capacity-2
+Tracing original-object-137-capacity-1
+Tracing original-object-137-capacity-2
+Tracing moe-object-12-capacity-1
+Tracing moe-object-12-capacity-2
+Tracing moe-object-137-capacity-1
+Tracing moe-object-137-capacity-2
+Tracing old_radio-object-12-capacity-1
+[12/04/2026-08:55:59] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+Tracing old_radio-object-137-capacity-1
+Tracing old_both-object-12-capacity-1
+[12/04/2026-08:56:04] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+Tracing old_both-object-137-capacity-1
+Tracing new_radio-object-12-capacity-1
+[12/04/2026-08:56:15] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+Tracing new_radio-object-12-capacity-2
+Tracing new_radio-object-137-capacity-1
+Tracing new_radio-object-137-capacity-2
+Tracing new_both-object-12-capacity-1
+[12/04/2026-08:56:19] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+Tracing new_both-object-12-capacity-2
+Tracing new_both-object-137-capacity-1
+Tracing new_both-object-137-capacity-2
+Trace saved. Original REVIEW remains; inspect routing/stages and hook/repeat checks before changing code.

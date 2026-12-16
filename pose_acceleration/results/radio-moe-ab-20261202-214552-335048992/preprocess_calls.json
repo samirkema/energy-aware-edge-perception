@@ -1,0 +1,1559 @@
+[
+  {
+    "file": "/path/to/workspace/scripts/profile_f2g_original.py",
+    "line": 227,
+    "function": "measured",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.11466200000000001,
+    "cumulative_ms": 137.143138
+  },
+  {
+    "file": "/path/to/workspace/scripts/profile_f2g_original.py",
+    "line": 278,
+    "function": "same_stream",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.027044000000000002,
+    "cumulative_ms": 137.00146900000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/estimator.py",
+    "line": 42,
+    "function": "preprocess",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.186942,
+    "cumulative_ms": 136.974425
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/preprocess.py",
+    "line": 65,
+    "function": "prepare",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 21.122792,
+    "cumulative_ms": 136.782058
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/scipy/spatial/_kdtree.py",
+    "line": 363,
+    "function": "query",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 67.835196,
+    "cumulative_ms": 68.27833400000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/preprocess.py",
+    "line": 37,
+    "function": "validate",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 3.3846100000000003,
+    "cumulative_ms": 13.127951000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/preprocess.py",
+    "line": 79,
+    "function": "crop",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.047542,
+    "cumulative_ms": 11.141856
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/crop.py",
+    "line": 86,
+    "function": "crop_resize_by_warp_affine",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.133253,
+    "cumulative_ms": 11.094314
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<warpAffine>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 9.358639,
+    "cumulative_ms": 9.358639
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_arraysetops_impl.py",
+    "line": 1018,
+    "function": "isin",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.055261000000000005,
+    "cumulative_ms": 6.01552
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_arraysetops_impl.py",
+    "line": 865,
+    "function": "_in1d",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 5.542613,
+    "cumulative_ms": 5.938936000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/preprocess.py",
+    "line": 60,
+    "function": "sample_indices",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 4.780111,
+    "cumulative_ms": 4.798145
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'astype' of 'numpy.ndarray' objects>",
+    "calls": 110,
+    "primitive_calls": 110,
+    "self_ms": 4.792691,
+    "cumulative_ms": 4.792691
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<resize>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 3.6061630000000005,
+    "cumulative_ms": 3.6061630000000005
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+    "calls": 270,
+    "primitive_calls": 270,
+    "self_ms": 2.9227700000000003,
+    "cumulative_ms": 2.9227700000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/scipy/spatial/_kdtree.py",
+    "line": 353,
+    "function": "__init__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 2.118186,
+    "cumulative_ms": 2.864786
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/crop.py",
+    "line": 11,
+    "function": "get_2d_coord_np",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.130563,
+    "cumulative_ms": 2.8139890000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/crop.py",
+    "line": 99,
+    "function": "get_affine_transform",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.6439880000000001,
+    "cumulative_ms": 1.581362
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 119,
+    "function": "_mean",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.33471100000000004,
+    "cumulative_ms": 1.3891870000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/shape_base.py",
+    "line": 377,
+    "function": "stack",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 1.30445,
+    "cumulative_ms": 1.387098
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 5077,
+    "function": "meshgrid",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.08844,
+    "cumulative_ms": 1.270172
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'mean' of 'numpy.ndarray' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.020771,
+    "cumulative_ms": 1.219852
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 3870,
+    "function": "median",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.022094000000000003,
+    "cumulative_ms": 1.204472
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 3788,
+    "function": "_ureduce",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.119063,
+    "cumulative_ms": 1.182378
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'sum' of 'numpy.ndarray' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.017381,
+    "cumulative_ms": 1.0283
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 51,
+    "function": "_sum",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.013818,
+    "cumulative_ms": 1.0109190000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 3965,
+    "function": "_median",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.12876700000000002,
+    "cumulative_ms": 0.993877
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method numpy.asarray>",
+    "calls": 120,
+    "primitive_calls": 120,
+    "self_ms": 0.9247150000000001,
+    "cumulative_ms": 0.9247150000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/preprocess.py",
+    "line": 25,
+    "function": "intrinsics_matrix",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.13232600000000003,
+    "cumulative_ms": 0.870156
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 69,
+    "function": "_wrapreduction",
+    "calls": 60,
+    "primitive_calls": 60,
+    "self_ms": 0.11222900000000001,
+    "cumulative_ms": 0.791219
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'copy' of 'numpy.ndarray' objects>",
+    "calls": 50,
+    "primitive_calls": 50,
+    "self_ms": 0.71862,
+    "cumulative_ms": 0.71862
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 5231,
+    "function": "<genexpr>",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.012287000000000001,
+    "cumulative_ms": 0.694315
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 2253,
+    "function": "allclose",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.041507,
+    "cumulative_ms": 0.647672
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/crop.py",
+    "line": 145,
+    "function": "get_bbox",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.26317100000000004,
+    "cumulative_ms": 0.64597
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/function_base.py",
+    "line": 25,
+    "function": "linspace",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.39736800000000005,
+    "cumulative_ms": 0.5744870000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 2349,
+    "function": "isclose",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.261645,
+    "cumulative_ms": 0.5167030000000001
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'std' of 'numpy.ndarray' objects>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.011018,
+    "cumulative_ms": 0.49010800000000004
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 225,
+    "function": "_std",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.056456000000000006,
+    "cumulative_ms": 0.47909000000000007
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 51,
+    "function": "_wrapfunc",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.071508,
+    "cumulative_ms": 0.450363
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 495,
+    "function": "broadcast_arrays",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.027102,
+    "cumulative_ms": 0.44662
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 153,
+    "function": "_var",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.29457500000000003,
+    "cumulative_ms": 0.420457
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<getAffineTransform>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.41814,
+    "cumulative_ms": 0.41814
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 68,
+    "function": "_all",
+    "calls": 50,
+    "primitive_calls": 50,
+    "self_ms": 0.041413000000000005,
+    "cumulative_ms": 0.404696
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 758,
+    "function": "partition",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.022114,
+    "cumulative_ms": 0.396907
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 560,
+    "function": "<listcomp>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.021261000000000002,
+    "cumulative_ms": 0.364613
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'partition' of 'numpy.ndarray' objects>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.353011,
+    "cumulative_ms": 0.353011
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3203,
+    "function": "amax",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.026046,
+    "cumulative_ms": 0.348203
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 350,
+    "function": "_broadcast_to",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.275327,
+    "cumulative_ms": 0.343352
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'all' of 'numpy.ndarray' objects>",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.028915,
+    "cumulative_ms": 0.334036
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 215,
+    "function": "reshape",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.033213,
+    "cumulative_ms": 0.3114
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3347,
+    "function": "amin",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.009664,
+    "cumulative_ms": 0.28611800000000004
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/crop.py",
+    "line": 134,
+    "function": "get_dir",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.23362500000000003,
+    "cumulative_ms": 0.23362500000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_ufunc_config.py",
+    "line": 465,
+    "function": "inner",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.21377200000000002,
+    "cumulative_ms": 0.22261400000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3783,
+    "function": "mean",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.027328,
+    "cumulative_ms": 0.21743400000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 41,
+    "function": "_wrapit",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.11635200000000001,
+    "cumulative_ms": 0.20189600000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2250,
+    "function": "clip",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.019417,
+    "cumulative_ms": 0.191593
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_utils_impl.py",
+    "line": 644,
+    "function": "_median_nancheck",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.066445,
+    "cumulative_ms": 0.18316800000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/crop.py",
+    "line": 141,
+    "function": "get_3rd_point",
+    "calls": 80,
+    "primitive_calls": 80,
+    "self_ms": 0.142761,
+    "cumulative_ms": 0.16989700000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 77,
+    "function": "_count_reduce_items",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.153071,
+    "cumulative_ms": 0.167624
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numerictypes.py",
+    "line": 471,
+    "function": "issubdtype",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.065375,
+    "cumulative_ms": 0.16184
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'clip' of 'numpy.ndarray' objects>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.008267,
+    "cumulative_ms": 0.14790899999999998
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method numpy.array>",
+    "calls": 250,
+    "primitive_calls": 250,
+    "self_ms": 0.14518200000000003,
+    "cumulative_ms": 0.14518200000000003
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.next>",
+    "calls": 80,
+    "primitive_calls": 80,
+    "self_ms": 0.035314,
+    "cumulative_ms": 0.14081800000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 100,
+    "function": "_clip",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.08401800000000001,
+    "cumulative_ms": 0.13964200000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3080,
+    "function": "max",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.030059000000000002,
+    "cumulative_ms": 0.133397
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/src/f2g_pose/crop.py",
+    "line": 69,
+    "function": "aug_bbox_eval",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.11238000000000001,
+    "cumulative_ms": 0.13332
+  },
+  {
+    "file": "/usr/lib/python3.10/contextlib.py",
+    "line": 279,
+    "function": "helper",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.044784000000000004,
+    "cumulative_ms": 0.13297699999999998
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3225,
+    "function": "min",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.026841000000000004,
+    "cumulative_ms": 0.11611100000000002
+  },
+  {
+    "file": "/usr/lib/python3.10/contextlib.py",
+    "line": 139,
+    "function": "__exit__",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.047537,
+    "cumulative_ms": 0.11405100000000001
+  },
+  {
+    "file": "/usr/lib/python3.10/contextlib.py",
+    "line": 130,
+    "function": "__enter__",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.031324,
+    "cumulative_ms": 0.10562800000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_ufunc_config.py",
+    "line": 489,
+    "function": "_no_nep50_warning",
+    "calls": 80,
+    "primitive_calls": 80,
+    "self_ms": 0.052871,
+    "cumulative_ms": 0.10550400000000001
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'any' of 'numpy.ndarray' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.014102000000000002,
+    "cumulative_ms": 0.103442
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 89,
+    "function": "_wrapreduction_any_all",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.041868,
+    "cumulative_ms": 0.09862800000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 65,
+    "function": "zeros_like",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.08644900000000001,
+    "cumulative_ms": 0.09846900000000001
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'min' of 'numpy.ndarray' objects>",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.013684000000000002,
+    "cumulative_ms": 0.095211
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numerictypes.py",
+    "line": 289,
+    "function": "issubclass_",
+    "calls": 80,
+    "primitive_calls": 80,
+    "self_ms": 0.060706,
+    "cumulative_ms": 0.092244
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'reshape' of 'numpy.ndarray' objects>",
+    "calls": 80,
+    "primitive_calls": 80,
+    "self_ms": 0.08981000000000001,
+    "cumulative_ms": 0.08981000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 59,
+    "function": "_any",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.013295000000000001,
+    "cumulative_ms": 0.08934
+  },
+  {
+    "file": "/usr/lib/python3.10/contextlib.py",
+    "line": 102,
+    "function": "__init__",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.07387500000000001,
+    "cumulative_ms": 0.08819300000000001
+  },
+  {
+    "file": "/usr/lib/python3.10/abc.py",
+    "line": 117,
+    "function": "__instancecheck__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.064967,
+    "cumulative_ms": 0.086802
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/getlimits.py",
+    "line": 692,
+    "function": "__init__",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.085315,
+    "cumulative_ms": 0.085315
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2611,
+    "function": "all",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.022881,
+    "cumulative_ms": 0.085165
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 47,
+    "function": "_amin",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.010750000000000001,
+    "cumulative_ms": 0.081527
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.isinstance>",
+    "calls": 380,
+    "primitive_calls": 380,
+    "self_ms": 0.0765,
+    "cumulative_ms": 0.0765
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 1388,
+    "function": "normalize_axis_tuple",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.047926,
+    "cumulative_ms": 0.06386
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method numpy.asanyarray>",
+    "calls": 160,
+    "primitive_calls": 160,
+    "self_ms": 0.058919000000000006,
+    "cumulative_ms": 0.058919000000000006
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 2443,
+    "function": "<genexpr>",
+    "calls": 50,
+    "primitive_calls": 50,
+    "self_ms": 0.023467000000000002,
+    "cumulative_ms": 0.05479200000000001
+  },
+  {
+    "file": "<string>",
+    "line": 2,
+    "function": "__init__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.054402000000000006,
+    "cumulative_ms": 0.054402000000000006
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.getattr>",
+    "calls": 100,
+    "primitive_calls": 100,
+    "self_ms": 0.053306,
+    "cumulative_ms": 0.053306
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/ma/core.py",
+    "line": 6670,
+    "function": "isMaskedArray",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.050384000000000005,
+    "cumulative_ms": 0.05192000000000001
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.issubclass>",
+    "calls": 200,
+    "primitive_calls": 200,
+    "self_ms": 0.05047700000000001,
+    "cumulative_ms": 0.05047700000000001
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'max' of 'numpy.ndarray' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.008747000000000001,
+    "cumulative_ms": 0.049832
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 1937,
+    "function": "isscalar",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.035997,
+    "cumulative_ms": 0.047555
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2496,
+    "function": "any",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.011183000000000002,
+    "cumulative_ms": 0.047527
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method numpy.zeros>",
+    "calls": 100,
+    "primitive_calls": 100,
+    "self_ms": 0.044277000000000004,
+    "cumulative_ms": 0.044277000000000004
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method numpy.arange>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.043966000000000005,
+    "cumulative_ms": 0.043966000000000005
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/shape_base.py",
+    "line": 367,
+    "function": "_stack_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.014477,
+    "cumulative_ms": 0.042997
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 427,
+    "function": "_broadcast_shape",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.040778,
+    "cumulative_ms": 0.04165
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py",
+    "line": 43,
+    "function": "_amax",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.0061920000000000005,
+    "cumulative_ms": 0.041085
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_ufunc_config.py",
+    "line": 441,
+    "function": "__enter__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.021682,
+    "cumulative_ms": 0.037825000000000004
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'set' of '_contextvars.ContextVar' objects>",
+    "calls": 60,
+    "primitive_calls": 60,
+    "self_ms": 0.036601,
+    "cumulative_ms": 0.036601
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 5218,
+    "function": "<listcomp>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.026711000000000002,
+    "cumulative_ms": 0.036313000000000005
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 70,
+    "function": "<dictcomp>",
+    "calls": 60,
+    "primitive_calls": 60,
+    "self_ms": 0.036111,
+    "cumulative_ms": 0.036111
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'reset' of '_contextvars.ContextVar' objects>",
+    "calls": 60,
+    "primitive_calls": 60,
+    "self_ms": 0.033976,
+    "cumulative_ms": 0.033976
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'wrap' of 'numpy._core._multiarray_umath._array_converter' objects>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.031876,
+    "cumulative_ms": 0.031876
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3571,
+    "function": "ndim",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.0307,
+    "cumulative_ms": 0.0307
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/shape_base.py",
+    "line": 455,
+    "function": "<setcomp>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.030623,
+    "cumulative_ms": 0.030623
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/shape_base.py",
+    "line": 209,
+    "function": "_arrays_for_stack_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.01649,
+    "cumulative_ms": 0.02852
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 908,
+    "function": "copy",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.008334,
+    "cumulative_ms": 0.028274
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.hasattr>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.027739000000000003,
+    "cumulative_ms": 0.027739000000000003
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.abs>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.027642,
+    "cumulative_ms": 0.027642
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.len>",
+    "calls": 110,
+    "primitive_calls": 110,
+    "self_ms": 0.024923,
+    "cumulative_ms": 0.024923
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.any>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.012673,
+    "cumulative_ms": 0.023633
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'transpose' of 'numpy.ndarray' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.022797,
+    "cumulative_ms": 0.022797
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/shape_base.py",
+    "line": 463,
+    "function": "<listcomp>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.022621000000000002,
+    "cumulative_ms": 0.022621000000000002
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method _abc._abc_instancecheck>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.021835,
+    "cumulative_ms": 0.021835
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 30,
+    "function": "_maybe_view_as_subclass",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.020777,
+    "cumulative_ms": 0.020777
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.all>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.006548000000000001,
+    "cumulative_ms": 0.01966
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'take' of 'numpy.ndarray' objects>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.019607,
+    "cumulative_ms": 0.019607
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'as_arrays' of 'numpy._core._multiarray_umath._array_converter' objects>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.019549,
+    "cumulative_ms": 0.019549
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method numpy.lib.array_utils.normalize_axis_index>",
+    "calls": 60,
+    "primitive_calls": 60,
+    "self_ms": 0.018767000000000002,
+    "cumulative_ms": 0.018767000000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/shape_base.py",
+    "line": 451,
+    "function": "<listcomp>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.012,
+    "cumulative_ms": 0.017166
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/getlimits.py",
+    "line": 703,
+    "function": "min",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.016954,
+    "cumulative_ms": 0.016954
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/getlimits.py",
+    "line": 716,
+    "function": "max",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.016544,
+    "cumulative_ms": 0.016544
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 346,
+    "function": "iterable",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.01184,
+    "cumulative_ms": 0.015728000000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 210,
+    "function": "_reshape_dispatcher",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.015605,
+    "cumulative_ms": 0.015605
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 91,
+    "function": "<dictcomp>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.015457000000000002,
+    "cumulative_ms": 0.015457000000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_ufunc_config.py",
+    "line": 431,
+    "function": "__init__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.013845,
+    "cumulative_ms": 0.013845
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 556,
+    "function": "<listcomp>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.008803,
+    "cumulative_ms": 0.013255000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_arraysetops_impl.py",
+    "line": 879,
+    "function": "<genexpr>",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.013112,
+    "cumulative_ms": 0.013112
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method time.perf_counter_ns>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.013004000000000002,
+    "cumulative_ms": 0.013004000000000002
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method numpy._core._multiarray_umath._make_extobj>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.011823,
+    "cumulative_ms": 0.011823
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'get' of 'dict' objects>",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.011768,
+    "cumulative_ms": 0.011768
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'items' of 'dict' objects>",
+    "calls": 80,
+    "primitive_calls": 80,
+    "self_ms": 0.011395,
+    "cumulative_ms": 0.011395
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.min>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.011170000000000001,
+    "cumulative_ms": 0.011170000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 355,
+    "function": "<genexpr>",
+    "calls": 60,
+    "primitive_calls": 60,
+    "self_ms": 0.01096,
+    "cumulative_ms": 0.01096
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3567,
+    "function": "_ndim_dispatcher",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.010913,
+    "cumulative_ms": 0.010913
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 1439,
+    "function": "<listcomp>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.007937,
+    "cumulative_ms": 0.010291
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'result_type' of 'numpy._core._multiarray_umath._array_converter' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.010254000000000001,
+    "cumulative_ms": 0.010254000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_ufunc_config.py",
+    "line": 457,
+    "function": "__exit__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.005152,
+    "cumulative_ms": 0.009934
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3075,
+    "function": "_max_dispatcher",
+    "calls": 40,
+    "primitive_calls": 40,
+    "self_ms": 0.009280000000000002,
+    "cumulative_ms": 0.009280000000000002
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/multiarray.py",
+    "line": 363,
+    "function": "where",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.008937,
+    "cumulative_ms": 0.008937
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.008079,
+    "cumulative_ms": 0.008079
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'ravel' of 'numpy.ndarray' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.007203,
+    "cumulative_ms": 0.007203
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method _operator.index>",
+    "calls": 30,
+    "primitive_calls": 30,
+    "self_ms": 0.007049000000000001,
+    "cumulative_ms": 0.007049000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/multiarray.py",
+    "line": 161,
+    "function": "concatenate",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.006694,
+    "cumulative_ms": 0.006694
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.max>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.006545,
+    "cumulative_ms": 0.006545
+  },
+  {
+    "file": "/usr/lib/python3.10/contextlib.py",
+    "line": 732,
+    "function": "__init__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.006145,
+    "cumulative_ms": 0.006145
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2127,
+    "function": "shape",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.005788000000000001,
+    "cumulative_ms": 0.005788000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/function_base.py",
+    "line": 20,
+    "function": "_linspace_dispatcher",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.005235000000000001,
+    "cumulative_ms": 0.005235000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 904,
+    "function": "_copy_dispatcher",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.004954,
+    "cumulative_ms": 0.004954
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method '__exit__' of 'numpy.nditer' objects>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.0048330000000000005,
+    "cumulative_ms": 0.0048330000000000005
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_arraysetops_impl.py",
+    "line": 1013,
+    "function": "_isin_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0045520000000000005,
+    "cumulative_ms": 0.0045520000000000005
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3220,
+    "function": "_min_dispatcher",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.004139,
+    "cumulative_ms": 0.004139
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.iter>",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.003888,
+    "cumulative_ms": 0.003888
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 3865,
+    "function": "_median_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0038450000000000003,
+    "cumulative_ms": 0.0038450000000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/multiarray.py",
+    "line": 82,
+    "function": "empty_like",
+    "calls": 20,
+    "primitive_calls": 20,
+    "self_ms": 0.0037340000000000003,
+    "cumulative_ms": 0.0037340000000000003
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'append' of 'list' objects>",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0035840000000000004,
+    "cumulative_ms": 0.0035840000000000004
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 2249,
+    "function": "_allclose_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.003457,
+    "cumulative_ms": 0.003457
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/multiarray.py",
+    "line": 684,
+    "function": "result_type",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.003422,
+    "cumulative_ms": 0.003422
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 59,
+    "function": "_zeros_like_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0033030000000000004,
+    "cumulative_ms": 0.0033030000000000004
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2245,
+    "function": "_clip_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0032410000000000004,
+    "cumulative_ms": 0.0032410000000000004
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "line": 491,
+    "function": "_broadcast_arrays_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0031000000000000003,
+    "cumulative_ms": 0.0031000000000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py",
+    "line": 5072,
+    "function": "_meshgrid_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.002954,
+    "cumulative_ms": 0.002954
+  },
+  {
+    "file": "/usr/lib/python3.10/contextlib.py",
+    "line": 738,
+    "function": "__exit__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.002935,
+    "cumulative_ms": 0.002935
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2606,
+    "function": "_all_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.002749,
+    "cumulative_ms": 0.002749
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/multiarray.py",
+    "line": 1101,
+    "function": "copyto",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0023550000000000003,
+    "cumulative_ms": 0.0023550000000000003
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 3778,
+    "function": "_mean_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.002206,
+    "cumulative_ms": 0.002206
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2491,
+    "function": "_any_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.001957,
+    "cumulative_ms": 0.001957
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 754,
+    "function": "_partition_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0017610000000000002,
+    "cumulative_ms": 0.0017610000000000002
+  },
+  {
+    "file": "/usr/lib/python3.10/contextlib.py",
+    "line": 735,
+    "function": "__enter__",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.001689,
+    "cumulative_ms": 0.001689
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py",
+    "line": 2345,
+    "function": "_isclose_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.0015480000000000001,
+    "cumulative_ms": 0.0015480000000000001
+  },
+  {
+    "file": "/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py",
+    "line": 2123,
+    "function": "_shape_dispatcher",
+    "calls": 10,
+    "primitive_calls": 10,
+    "self_ms": 0.001363,
+    "cumulative_ms": 0.001363
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "C0": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-1.npz",
+    "observations_match_preflight": true,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "C1": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-1.npz",
+    "observations_match_preflight": true,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 1.150369644165039e-05,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 1.4901161193847656e-07,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "C2": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-1.npz",
+    "observations_match_preflight": true,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 9.074807167053223e-06,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 1.4901161193847656e-07,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "C3": {
+    "reference": "/home/user/projects/f2g_pose/outputs/radio-batch-check-20261204-084108-296173264/both-capacity-8.npz",
+    "observations_match_preflight": true,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "C4": {
+    "reference": "/home/user/projects/f2g_pose/outputs/radio-batch-check-20261204-084108-296173264/both-capacity-8.npz",
+    "observations_match_preflight": true,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "C5": {
+    "reference": "/home/user/projects/f2g_pose/outputs/radio-batch-check-20261204-084108-296173264/both-capacity-8.npz",
+    "observations_match_preflight": true,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "C6": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/moe-capacity-1.npz",
+    "observations_match_preflight": true,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "correctness": {
+    "status": "PASS",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "checks": [
+      {
+        "name": "MoE/blocks.blocks.0.mlp",
+        "passed": true,
+        "max_abs": 2.6226043701171875e-06,
+        "rms": 1.9970135503269694e-07
+      },
+      {
+        "name": "MoE/blocks.blocks.1.mlp",
+        "passed": true,
+        "max_abs": 6.67572021484375e-06,
+        "rms": 3.176930745848218e-07
+      },
+      {
+        "name": "MoE/blocks.blocks.2.mlp",
+        "passed": true,
+        "max_abs": 4.76837158203125e-06,
+        "rms": 3.609138269397458e-07
+      },
+      {
+        "name": "MoE/blocks.blocks.3.mlp",
+        "passed": true,
+        "max_abs": 1.9669532775878906e-06,
+        "rms": 2.330348699500328e-07
+      },
+      {
+        "name": "MoE/blocks.blocks.4.mlp",
+        "passed": true,
+        "max_abs": 2.2649765014648438e-06,
+        "rms": 2.639454118368582e-07
+      },
+      {
+        "name": "MoE/blocks.blocks.5.mlp",
+        "passed": true,
+        "max_abs": 2.6226043701171875e-06,
+        "rms": 3.128132522564195e-07
+      },
+      {
+        "name": "MoE/blocks.blocks.6.mlp",
+        "passed": true,
+        "max_abs": 2.9802322387695312e-06,
+        "rms": 3.265068070256651e-07
+      },
+      {
+        "name": "MoE/blocks.blocks.7.mlp",
+        "passed": true,
+        "max_abs": 1.239776611328125e-05,
+        "rms": 5.998869794049067e-07
+      },
+      {
+        "name": "seed=0/rotation",
+        "passed": true,
+        "max_abs": 5.960464477539063e-08,
+        "rms": 3.1512423208478886e-08
+      },
+      {
+        "name": "seed=0/translation_m",
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      {
+        "name": "seed=0/size_m",
+        "passed": true,
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 1.2904784139758924e-08
+      },
+      {
+        "name": "seed=0/points_cam_m",
+        "passed": true,
+        "max_abs": 5.960464477539063e-08,
+        "rms": 1.2325125719384716e-08
+      },
+      {
+        "name": "seed=1/rotation",
+        "passed": true,
+        "max_abs": 1.7881393432617188e-07,
+        "rms": 1.0287918238445112e-07
+      },
+      {
+        "name": "seed=1/translation_m",
+        "passed": true,
+        "max_abs": 1.862645149230957e-09,
+        "rms": 1.0753986783132436e-09
+      },
+      {
+        "name": "seed=1/size_m",
+        "passed": true,
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 8.603189426505949e-09
+      },
+      {
+        "name": "seed=1/points_cam_m",
+        "passed": true,
+        "max_abs": 5.960464477539063e-08,
+        "rms": 1.0593494448589727e-08
+      },
+      {
+        "name": "seed=2/rotation",
+        "passed": true,
+        "max_abs": 5.960464477539063e-08,
+        "rms": 4.3585719602267554e-08
+      },
+      {
+        "name": "seed=2/translation_m",
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      {
+        "name": "seed=2/size_m",
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      {
+        "name": "seed=2/points_cam_m",
+        "passed": true,
+        "max_abs": 5.960464477539063e-08,
+        "rms": 1.171091390185359e-08
+      }
+    ],
+    "packed_weight_MiB": 256.375
+  },
+  "paired_rounds": [
+    {
+      "round": 1,
+      "original_ms": 172.19606606,
+      "batched_ms": 159.17351615,
+      "speedup": 1.081813546782041
+    },
+    {
+      "round": 2,
+      "original_ms": 160.89222837,
+      "batched_ms": 155.35128762,
+      "speedup": 1.0356671697730213
+    },
+    {
+      "round": 3,
+      "original_ms": 166.57525324,
+      "batched_ms": 150.48517835,
+      "speedup": 1.1069213265148115
+    },
+    {
+      "round": 4,
+      "original_ms": 163.71343762,
+      "batched_ms": 151.12340446,
+      "speedup": 1.083309618420702
+    }
+  ],
+  "median_paired_speedup": 1.0825615826013715,
+  "mean_latency_ms": {
+    "original": 165.8442463225,
+    "batched": 154.033346645
+  },
+  "per_pass_mean_latency_ms": {
+    "original": [
+      172.19606606,
+      160.89222837,
+      166.57525324,
+      163.71343762
+    ],
+    "batched": [
+      159.17351615,
+      155.35128762,
+      150.48517835,
+      151.12340446
+    ]
+  },
+  "peak_allocated_MiB": {
+    "original": 1641.1416015625,
+    "batched": 1898.54296875
+  },
+  "moe_diagnostic_speedup": 3.9532560431870523,
+  "original_drift_pct": -4.926145314518571,
+  "issues": [],
+  "status": "COMPARISON_COMPLETE",
+  "scope": "One ROPE object, three validation seeds, repeated timing passes in one process. No dataset-accuracy or publication claim."
+}

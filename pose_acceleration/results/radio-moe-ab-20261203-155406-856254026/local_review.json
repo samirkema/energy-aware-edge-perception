@@ -1,0 +1,15 @@
+{
+  "run": "radio-moe-ab-20261203-155406-856254026",
+  "ordinary_csv_means_verified": 16,
+  "internal_clock_checks_passed": 20,
+  "script_hashes_verified": true,
+  "prediction_archive_hash_verified": true,
+  "raw_prediction_comparisons_recomputed": true,
+  "failed_prediction_comparisons": [],
+  "median_paired_speedups_recomputed": true,
+  "external_reference_overlap": false,
+  "last_external_probe_end_utc": "2026-12-03T07:05:23.943731+00:00",
+  "benchmark_created_utc": "2026-12-03T07:54:09.083674+00:00",
+  "timing_status": "No internal flags; prior separate Windows-reference checks passed; concurrent external validation absent",
+  "scope": "One repeated ROPE example; four rounds; original CPU preprocessing; no energy or batching study"
+}

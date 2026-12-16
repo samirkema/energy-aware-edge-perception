@@ -1,0 +1,7 @@
+{
+  "analysis_recomputed": true,
+  "power_peak_W": 11.761,
+  "power_nonpositive_samples": 0,
+  "power_over_500W_samples": 0,
+  "scope": "Separate background-activity probe; not a matched F2G load comparison or calibration."
+}

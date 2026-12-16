@@ -1,0 +1,27 @@
+Camera-rate latency (frames arrive at a fixed rate; latency = arrival -> decoded poses)
+achieved fps and growth: median over rounds; latency: pooled frames, ms
+
+condition@rate    achieved  keeps up     p50     p95      max   growth    wait   queue     GPU
+C8@6fps               5.98       yes     159     169      184       -0       1       0      73
+C8@7fps               6.97       yes     161     176      187       -2       1       0      73
+C8@8fps               7.95       yes     162     173      178       -0       1       0      73
+C8@9fps               8.94       yes     162     172      182        1       0       0      74
+C8@10fps              9.93       yes     163     170      178        1       0       0      74
+C8@11fps             10.89       yes     165     184      189        3       1       2      74
+C8@12fps             11.65        NO     186     288      325       21      35       4      75
+C8@13fps             12.37        NO     235     392      413       67      89       5      75
+C9@6fps               5.98       yes     159     168      177       -1       1       0      73
+C9@7fps               6.97       yes     160     170      179       -1       1       0      74
+C9@8fps               7.96       yes     161     184      219       -5       1       0      74
+C9@9fps               8.95       yes     165     182      194       -1       0       0      75
+C9@10fps              9.93       yes     164     174      186        1       0       0      75
+C9@11fps             10.89       yes     165     189      193        1       2       3      76
+C9@12fps             11.61        NO     187     303      318       21      40       5      76
+C9@13fps             12.35        NO     243     407      437       77      96       6      76
+
+C8: Final configuration, FP16 RADIO engine
+C9: Final configuration, mixed FP16 RADIO engine
+
+Rounds 2; 2 sweeps (74 frames at default) per rate; keeps up = achieved >= 97% of offered and same-frame latency growth (last minus first sweep) < 100 ms.
+C3/C5 batch engine: strict numerical REVIEW on objects 12/137, no AUC50 decrease.
+Status: COMPLETE

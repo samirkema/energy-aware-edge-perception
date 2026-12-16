@@ -1,0 +1,26 @@
+Same-frame batching latency/throughput (pose/size, FP32, TF32 off)
+objects/s and speedup: median over rounds; latency: pooled frames (mean / p95 ms)
+
+configuration                   sizes    obj/s  x own c1 x orig c1  frame ms      p95   GPU ms  obj done  TorchMiB
+original/capacity-1             1x186     8.82     1.000     1.000    569.20   699.92   504.53    380.65    1641.3
+original/capacity-2              2x93     8.40     0.952     0.952    598.43   725.20   534.54    450.90    1698.5
+original/capacity-4         2x19+4x37     8.64     0.978     0.978    582.33   706.06   518.08    519.11    1810.4
+original/capacity-8         4x18+6x19     8.58     0.971     0.971    586.59   715.53   522.12    611.28    1923.4
+moe/capacity-1                  1x186    10.03     1.000     1.137    501.09   604.90   436.71    337.78    1899.8
+moe/capacity-2                   2x93     8.85     0.882     1.003    568.11   683.82   503.89    428.82    1956.0
+moe/capacity-4              2x19+4x37     8.91     0.889     1.011    563.77   681.37   499.59    504.49    2068.0
+moe/capacity-8              4x18+6x19     8.88     0.885     1.006    566.23   686.53   501.70    589.44    2179.8
+both/capacity-1                 1x186    16.04     1.000     1.818    313.49   380.20   249.91    221.04     678.3
+both/capacity-2                  2x93    17.62     1.099     1.995    285.14   343.90   221.79    225.27     735.0
+both/capacity-4             2x19+4x37    18.44     1.148     2.091    272.42   335.48   209.05    247.10     846.1
+both/capacity-8             4x18+6x19    18.78     1.168     2.126    268.00   325.79   204.29    278.97     957.8
+both-b1/capacity-1              1x186    16.69     1.000     1.892    301.35   366.88   237.43    213.70     678.3
+
+Numerical status per variant:
+  original: PASS (batch preflight, strict rtol=1e-4/atol=1e-5)
+  moe: PASS (batch preflight, strict rtol=1e-4/atol=1e-5)
+  both: REVIEW: new batch engine differs strictly on manifest indices 12/137; AUC50 not decreased (step 31)
+  both-b1: PASS (accepted batch-1 engine; combined AUC50 28.6857%)
+No identical plans skipped.
+Capacity 8 = whole frame here (4 or 6 objects); no actual batch 8/16 exists in this subset.
+Status: COMPLETE

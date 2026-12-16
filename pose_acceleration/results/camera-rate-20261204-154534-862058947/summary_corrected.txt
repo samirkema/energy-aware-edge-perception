@@ -1,0 +1,24 @@
+Corrected "keeps up" (same frames, sweep 2 minus sweep 1; recomputed from frames.csv)
+
+condition@rate    achieved  keeps up    p50    p95   growth   wait  queue   GPU
+C2@1fps               1.00       yes    353    371       -0      1      0   234
+C2@2fps               1.99       yes    353    367        0      0      0   233
+C2@3fps               2.93       yes    413    796       39    145      0   235
+C2@3.5fps             3.19        NO   1117   2005      781    743      0   236
+C2@4fps               3.28        NO   2177   3881     1961   1500      0   237
+C2@4.5fps             3.31        NO   3130   5575     2913   2309      0   236
+C3@1fps               1.00       yes    314    327       -0      1      0   199
+C3@2fps               1.99       yes    314    327        0      1      0   199
+C3@3fps               2.99       yes    314    325        2      0      0   201
+C3@3.5fps             3.38        NO    428    890       88    203      0   202
+C3@4fps               3.60        NO   1104   2009      829    746      0   203
+C3@4.5fps             3.68        NO   1907   3475     1732   1323      0   203
+C5@1fps               1.00       yes    319    333       -0      2      0   200
+C5@2fps               1.99       yes    317    331        1      1      0   199
+C5@3fps               2.99       yes    319    330       -1      1      0   202
+C5@3.5fps             3.48       yes    321    335       -2      1      0   202
+C5@4fps               3.96       yes    327    411       -1      1     24   208
+C5@4.5fps             4.31        NO    460    887      118    114     87   209
+
+Original summary.txt "keeps up" compared first vs last quarter of the stream, which mixes 4- and 6-object frames;
+it reported ~+110 ms growth without any backlog. Latency, achieved rate and time split are unchanged.

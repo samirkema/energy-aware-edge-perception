@@ -1,0 +1,45 @@
+Verified dataset: 37 frames / 186 objects.
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Verifying the existing FP32 RADIO engine and its reference checks...
+Running both FP32 accuracy; batch 1, seed 0, TensorRT RADIO FP32.
+rope full: 37 frames, 186 candidate objects
+[12/03/2026-21:30:12] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+batch=0 completed=0 elapsed=30.3s
+batch=20 completed=20 elapsed=32.3s
+batch=40 completed=40 elapsed=33.6s
+batch=60 completed=60 elapsed=35.2s
+batch=80 completed=80 elapsed=36.8s
+batch=100 completed=100 elapsed=38.2s
+batch=120 completed=120 elapsed=39.8s
+batch=140 completed=140 elapsed=41.1s
+batch=160 completed=160 elapsed=42.3s
+batch=180 completed=180 elapsed=43.6s
+{"iou_mean": 0.5483561613546651, "iou_acc": [0.8055555555555556, 0.7342105263157894, 0.20204678362573097], "iou_auc": [0.4492105263157895, 0.28685672514619887, 0.06312280701754386], "deg_mean": 29.266667152907864, "sht_mean": 1.5565588939196942, "pose_acc": [0.43128654970760233, 0.4701754385964912, 0.565204678362573, 0.6152046783625731], "pose_auc": [0.12843818713450292, 0.17334175438596494, 0.23092450292397665, 0.31140809941520475]}
+Evaluated objects: 186 Excluded: 0
+both AUC50 (%): 28.68567251461989
+{
+  "objects": 186,
+  "frames": 37,
+  "original_auc50_percent": 28.68567251461989,
+  "delta_percentage_points": 0.0,
+  "strict_pose_size": {
+    "pred_affine": {
+      "passed": true,
+      "max_abs_difference": 9.074807167053223e-06
+    },
+    "pred_size": {
+      "passed": true,
+      "max_abs_difference": 1.4901161193847656e-07
+    }
+  },
+  "strict_passed": true,
+  "rtol": 0.0001,
+  "atol": 1e-05,
+  "scope": "Pose/size accuracy on two-scene subset; official evaluator disables shape reconstruction. No timing/energy claim.",
+  "combined_auc50_percent": 28.68567251461989,
+  "status": "ACCURACY_MEASURED",
+  "strict_check_role": "Diagnostic for original vs RADIO+MoE; TensorRT is not required to be strictly numerically equivalent.",
+  "accuracy_acceptance": "Report measured AUC50 and its change; no acceptable accuracy-loss margin has been predefined."
+}
+Accuracy run complete. Runtime is not a validated performance measurement.

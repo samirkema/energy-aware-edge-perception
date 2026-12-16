@@ -1,0 +1,28 @@
+[
+  {
+    "round": 1,
+    "variant": "original",
+    "capacity": 1,
+    "sweeps": 2,
+    "frames": 74,
+    "objects": 372,
+    "wall_s": 42.610593807999976,
+    "objects_per_s": 8.73022332606307,
+    "frames_per_s": 1.7366573283028688,
+    "amortized_ms_per_object": 114.54460701075263,
+    "actual_batch_sizes": {
+      "1": 186
+    },
+    "calls_per_sweep": 186,
+    "peak_allocated_MiB": 1641.2978515625,
+    "device_used_MiB_sample": 2817.5625,
+    "clocks": {
+      "perf_s": 42.610593807999976,
+      "utc_s": 42.61059355735779,
+      "raw_s": 42.610748805000185,
+      "perf_vs_utc_pct": 5.882156688477085e-07,
+      "perf_vs_raw_pct": 0.0003637509420877269,
+      "status": "OK"
+    }
+  }
+]

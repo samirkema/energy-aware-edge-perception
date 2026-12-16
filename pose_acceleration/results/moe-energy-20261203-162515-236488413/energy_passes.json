@@ -1,0 +1,338 @@
+[
+  {
+    "objects": 400,
+    "start": {
+      "raw": 3907.76691499,
+      "perf": 3907.880417622,
+      "utc": 1796286539.5788019
+    },
+    "end": {
+      "raw": 3955.926977226,
+      "perf": 3956.040471797,
+      "utc": 1796286587.7388558
+    },
+    "duration_raw_s": 48.16006223600016,
+    "samples": 475,
+    "power_integral_J": 3272.904858575644,
+    "counter_J": 579379.791645359,
+    "diagnostic_J_per_object": 8.18226214643911,
+    "accepted_J_per_object": null,
+    "average_W": 67.95890010559648,
+    "counter_to_power_ratio": 177.02310842530966,
+    "workload_ms_per_object": 120.4001555900004,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999998326206431,
+    "utc_to_raw_ratio": 0.9999998283313972,
+    "power_max_gap_s": 0.11458407600002829,
+    "peak_W": 99.86,
+    "counter_max_gap_s": 0.10853319999978339,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 1,
+    "variant": "original",
+    "latency": {
+      "mean_ms": 120.39297115251202,
+      "p50_ms": 118.55715749993578,
+      "p95_ms": 134.576555500189,
+      "count": 400
+    }
+  },
+  {
+    "objects": 400,
+    "start": {
+      "raw": 3965.938897786,
+      "perf": 3966.052391287,
+      "utc": 1796286597.7507756
+    },
+    "end": {
+      "raw": 4007.303265434,
+      "perf": 4007.416753303,
+      "utc": 1796286639.1151373
+    },
+    "duration_raw_s": 41.3643676480001,
+    "samples": 407,
+    "power_integral_J": 3122.779257446157,
+    "counter_J": 402585.4372287826,
+    "diagnostic_J_per_object": 7.806948143615392,
+    "accepted_J_per_object": null,
+    "average_W": 75.49442757158016,
+    "counter_to_power_ratio": 128.91895457190319,
+    "workload_ms_per_object": 103.41091912000026,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999998638441652,
+    "utc_to_raw_ratio": 0.9999998577277994,
+    "power_max_gap_s": 0.11005085999977382,
+    "peak_W": 98.748,
+    "counter_max_gap_s": 0.11810699050010953,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 1,
+    "variant": "batched",
+    "latency": {
+      "mean_ms": 103.40326211251408,
+      "p50_ms": 102.74259049992907,
+      "p95_ms": 107.16627795018212,
+      "count": 400
+    }
+  },
+  {
+    "objects": 400,
+    "start": {
+      "raw": 4017.347676444,
+      "perf": 4017.461163484,
+      "utc": 1796286649.1595476
+    },
+    "end": {
+      "raw": 4058.755129715,
+      "perf": 4058.868607718,
+      "utc": 1796286690.5669918
+    },
+    "duration_raw_s": 41.40745327099967,
+    "samples": 407,
+    "power_integral_J": 3172.1724789101245,
+    "counter_J": 361200.50884035113,
+    "diagnostic_J_per_object": 7.930431197275311,
+    "accepted_J_per_object": null,
+    "average_W": 76.60873172153775,
+    "counter_to_power_ratio": 113.865343464694,
+    "workload_ms_per_object": 103.51863317749918,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999997817542795,
+    "utc_to_raw_ratio": 0.9999997818668807,
+    "power_max_gap_s": 0.11211548499977653,
+    "peak_W": 99.886,
+    "counter_max_gap_s": 0.12064635549995728,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 2,
+    "variant": "batched",
+    "latency": {
+      "mean_ms": 103.51119869998229,
+      "p50_ms": 102.85763349997978,
+      "p95_ms": 107.02814905002924,
+      "count": 400
+    }
+  },
+  {
+    "objects": 400,
+    "start": {
+      "raw": 4068.797662321,
+      "perf": 4068.911139603,
+      "utc": 1796286700.6095238
+    },
+    "end": {
+      "raw": 4116.646850414,
+      "perf": 4116.760319528,
+      "utc": 1796286748.4587035
+    },
+    "duration_raw_s": 47.849188093000066,
+    "samples": 472,
+    "power_integral_J": 3337.821410486832,
+    "counter_J": 350532.6426577187,
+    "diagnostic_J_per_object": 8.34455352621708,
+    "accepted_J_per_object": null,
+    "average_W": 69.75711696506565,
+    "counter_to_power_ratio": 105.01839360140971,
+    "workload_ms_per_object": 119.62297023250015,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999998292969986,
+    "utc_to_raw_ratio": 0.9999998255293362,
+    "power_max_gap_s": 0.11495722149993526,
+    "peak_W": 100.02,
+    "counter_max_gap_s": 0.116165199498937,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 2,
+    "variant": "original",
+    "latency": {
+      "mean_ms": 119.61542898747666,
+      "p50_ms": 118.40362200018717,
+      "p95_ms": 127.615612600448,
+      "count": 400
+    }
+  },
+  {
+    "objects": 400,
+    "start": {
+      "raw": 4126.725132202,
+      "perf": 4126.838600523,
+      "utc": 1796286758.536985
+    },
+    "end": {
+      "raw": 4174.423283832,
+      "perf": 4174.536744434,
+      "utc": 1796286806.2351286
+    },
+    "duration_raw_s": 47.69815163000021,
+    "samples": 471,
+    "power_integral_J": 3296.6847719008174,
+    "counter_J": 322589.7014268837,
+    "diagnostic_J_per_object": 8.241711929752043,
+    "accepted_J_per_object": null,
+    "average_W": 69.11556652076504,
+    "counter_to_power_ratio": 97.85275928607619,
+    "workload_ms_per_object": 119.24537907500053,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999998381698155,
+    "utc_to_raw_ratio": 0.9999998341786189,
+    "power_max_gap_s": 0.1104312135012151,
+    "peak_W": 100.1,
+    "counter_max_gap_s": 0.1173159569998461,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 3,
+    "variant": "original",
+    "latency": {
+      "mean_ms": 119.23783676750872,
+      "p50_ms": 118.31535049986996,
+      "p95_ms": 127.07778519984457,
+      "count": 400
+    }
+  },
+  {
+    "objects": 400,
+    "start": {
+      "raw": 4184.456224291,
+      "perf": 4184.569684391,
+      "utc": 1796286816.2680686
+    },
+    "end": {
+      "raw": 4226.178527102,
+      "perf": 4226.291979584,
+      "utc": 1796286857.9903636
+    },
+    "duration_raw_s": 41.72230281100019,
+    "samples": 409,
+    "power_integral_J": 3187.0331265654027,
+    "counter_J": 248875.31285157014,
+    "diagnostic_J_per_object": 7.967582816413507,
+    "accepted_J_per_object": null,
+    "average_W": 76.38679823121204,
+    "counter_to_power_ratio": 78.08996736716625,
+    "workload_ms_per_object": 104.30575702750048,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999998174117949,
+    "utc_to_raw_ratio": 0.9999998138849726,
+    "power_max_gap_s": 0.11438554449978255,
+    "peak_W": 99.035,
+    "counter_max_gap_s": 0.1134467809997659,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 3,
+    "variant": "batched",
+    "latency": {
+      "mean_ms": 104.29780246001428,
+      "p50_ms": 103.5325184998328,
+      "p95_ms": 108.02458980001575,
+      "count": 400
+    }
+  },
+  {
+    "objects": 400,
+    "start": {
+      "raw": 4236.277022123,
+      "perf": 4236.390473613,
+      "utc": 1796286868.088858
+    },
+    "end": {
+      "raw": 4277.831826458,
+      "perf": 4277.945270351,
+      "utc": 1796286909.6436543
+    },
+    "duration_raw_s": 41.55480433499997,
+    "samples": 407,
+    "power_integral_J": 3158.6190133574196,
+    "counter_J": 226164.87940501404,
+    "diagnostic_J_per_object": 7.896547533393549,
+    "accepted_J_per_object": null,
+    "average_W": 76.01092253722969,
+    "counter_to_power_ratio": 71.60245615206836,
+    "workload_ms_per_object": 103.88701083749993,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999998171811835,
+    "utc_to_raw_ratio": 0.9999998104260278,
+    "power_max_gap_s": 0.14271051549985714,
+    "peak_W": 100.113,
+    "counter_max_gap_s": 0.14266998099992634,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 4,
+    "variant": "batched",
+    "latency": {
+      "mean_ms": 103.87932125500583,
+      "p50_ms": 103.12882400012313,
+      "p95_ms": 107.83138099982352,
+      "count": 400
+    }
+  },
+  {
+    "objects": 400,
+    "start": {
+      "raw": 4287.928555279,
+      "perf": 4288.041998396,
+      "utc": 1796286919.7403827
+    },
+    "end": {
+      "raw": 4335.615531906,
+      "perf": 4335.728967141,
+      "utc": 1796286967.4273512
+    },
+    "duration_raw_s": 47.68697662700015,
+    "samples": 471,
+    "power_integral_J": 3292.7047398376026,
+    "counter_J": 233911.16959119416,
+    "diagnostic_J_per_object": 8.231761849594006,
+    "accepted_J_per_object": null,
+    "average_W": 69.04830150153172,
+    "counter_to_power_ratio": 71.03921792961332,
+    "workload_ms_per_object": 119.21744156750037,
+    "power_ceiling_W": 110.4735,
+    "perf_to_raw_ratio": 0.9999998347137756,
+    "utc_to_raw_ratio": 0.9999998309388949,
+    "power_max_gap_s": 0.10922790599943255,
+    "peak_W": 97.713,
+    "counter_max_gap_s": 0.11230118650018994,
+    "issues": [
+      "counter: implied power above plausibility ceiling",
+      "counter and power integral differ by more than 20%"
+    ],
+    "status": "REVIEW",
+    "scope": "Whole-GPU telemetry estimate, no idle subtraction; internal agreement is not absolute sensor calibration.",
+    "round": 4,
+    "variant": "original",
+    "latency": {
+      "mean_ms": 119.20960307497353,
+      "p50_ms": 117.98572050020084,
+      "p95_ms": 128.3777822997308,
+      "count": 400
+    }
+  }
+]

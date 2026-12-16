@@ -1,0 +1,64 @@
+{
+  "status": "SAVED_ACCURACY_REVIEWED_NUMERICAL_REVIEW_UNCHANGED",
+  "verified_input_files": 204,
+  "unavailable_local_inputs": [
+    "/home/user/projects/f2g_pose/examples/rope/raw/Meta/real_obj_meta.json"
+  ],
+  "baseline_criteria_exact": true,
+  "all_ten_aggregates_and_per_object_deltas_recomputed": true,
+  "checks": {
+    "radio-capacity-1": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    },
+    "radio-capacity-2": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    },
+    "radio-capacity-4": {
+      "auc50_percent": 28.701461988304093,
+      "delta_percentage_points": 0.01578947368420458
+    },
+    "radio-capacity-8": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    },
+    "radio-capacity-16": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    },
+    "both-capacity-1": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    },
+    "both-capacity-2": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    },
+    "both-capacity-4": {
+      "auc50_percent": 28.701461988304093,
+      "delta_percentage_points": 0.01578947368420458
+    },
+    "both-capacity-8": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    },
+    "both-capacity-16": {
+      "auc50_percent": 28.68567251461989,
+      "delta_percentage_points": 0.0
+    }
+  },
+  "capacity4_auc_changed_classes": [
+    "50"
+  ],
+  "capacity4_outlier": {
+    "index": 80,
+    "object_id": "real-flash_light_003",
+    "original_iou": 0.6717361050915623,
+    "candidate_iou": 0.6833402442027944,
+    "cap4_vs_cap1_max_abs_affine": 3.762543201446533e-07,
+    "cap4_vs_cap1_max_abs_size_m": 2.9802322387695312e-08,
+    "interpretation": "Metric sensitivity suspected; root cause not established. Do not claim accuracy improvement."
+  },
+  "limitations": "No local cutoop recomputation; official CPU criteria were produced in Ubuntu. No numerical acceptance, timing, energy, or full-ROPE claim."
+}

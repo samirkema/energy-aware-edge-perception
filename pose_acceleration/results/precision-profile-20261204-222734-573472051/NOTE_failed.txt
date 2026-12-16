@@ -1,0 +1,1 @@
+Failed at the first profiled frame: the reused profiler requires an "upload" range that the batched path did not call (script bug, fixed). No results; the rerun is precision-profile-20261204-224718-826973206.

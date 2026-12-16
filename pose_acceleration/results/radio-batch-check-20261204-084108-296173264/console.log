@@ -1,0 +1,50 @@
+test_cache_rejects_changed_engine_export_and_precision (__main__.BatchBuilderTests) ... ok
+test_failed_serialization_does_not_publish_engine (__main__.BatchBuilderTests) ... ok
+test_invalid_profile_and_static_onnx_stop_before_build (__main__.BatchBuilderTests) ... ok
+test_none_setter_and_zero_profile_index_build_fp32 (__main__.BatchBuilderTests) ... ok
+test_context_restores_method_device_and_drops_engine_after_failure (__main__.BatchRuntimeTests) ... ok
+test_invalid_shape_dtype_device_and_binding_stop_execution (__main__.BatchRuntimeTests) ... ok
+test_runtime_binds_all_outputs_and_keeps_batch_dimension (__main__.BatchRuntimeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.039s
+
+OK
+Checking GPU/runtime in an isolated short process...
+Building separate RADIO FP32 engine: min/opt/max batch 1/4/6, workspace 2 GiB. This may take several minutes.
+Batch engine built. Next process checks features and full pose/size predictions.
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading F2G and preparing the same 186 observations...
+Capturing PyTorch RADIO features for actual batches 1, 2, 4, 6...
+[12/04/2026-08:43:24] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+RADIO batch 1 features: PASS
+RADIO batch 2 features: PASS
+RADIO batch 4 features: PASS
+RADIO batch 6 features: PASS
+radio-capacity-1: validating 186 objects, 186 calls...
+radio-capacity-1: REVIEW; predictions saved
+radio-capacity-2: validating 186 objects, 93 calls...
+radio-capacity-2: REVIEW; predictions saved
+radio-capacity-4: validating 186 objects, 56 calls...
+radio-capacity-4: REVIEW; predictions saved
+radio-capacity-8: validating 186 objects, 37 calls...
+radio-capacity-8: REVIEW; predictions saved
+radio-capacity-16: validating 186 objects, 37 calls...
+radio-capacity-16: REVIEW; predictions saved
+both-capacity-1: validating 186 objects, 186 calls...
+both-capacity-1: REVIEW; predictions saved
+both-capacity-2: validating 186 objects, 93 calls...
+both-capacity-2: REVIEW; predictions saved
+both-capacity-4: validating 186 objects, 56 calls...
+both-capacity-4: REVIEW; predictions saved
+both-capacity-8: validating 186 objects, 37 calls...
+both-capacity-8: REVIEW; predictions saved
+both-capacity-16: validating 186 objects, 37 calls...
+both-capacity-16: REVIEW; predictions saved
+Traceback (most recent call last):
+  File "/path/to/workspace/scripts/check_f2g_radio_batch.py", line 194, in <module>
+    main()
+  File "/path/to/workspace/scripts/check_f2g_radio_batch.py", line 183, in main
+    raise AssertionError('Strict pose/size checks failed; inspect predictions before timing')
+AssertionError: Strict pose/size checks failed; inspect predictions before timing

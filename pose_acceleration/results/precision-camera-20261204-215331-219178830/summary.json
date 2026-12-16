@@ -1,0 +1,512 @@
+{
+  "status": "COMPLETE",
+  "energy": null,
+  "issues": [],
+  "scope": "Camera-rate latency; pose/size only; no energy",
+  "results": {
+    "C5@3.5fps": {
+      "condition": "C5",
+      "offered_fps": 3.5,
+      "rounds": 2,
+      "achieved_fps": 3.4801527840236055,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -2.1534981582639423,
+      "latency_ms": {
+        "mean": 272.2864606692727,
+        "p50": 318.6800419280189,
+        "p95": 329.69094744548784,
+        "max": 350.36891984782415,
+        "count": 148
+      },
+      "object_latency_mean_ms": 283.03152364750656,
+      "wait_before_prep_ms": 0.800966303998123,
+      "prep_ms": 69.29821666897232,
+      "queue_ms": 0.17671532436538287,
+      "gpu_ms": 202.01056237193689,
+      "clock_flags": 0
+    },
+    "C5@4fps": {
+      "condition": "C5",
+      "offered_fps": 4.0,
+      "rounds": 2,
+      "achieved_fps": 3.9685927313772695,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 0.8917409735708184,
+      "latency_ms": {
+        "mean": 291.1023709567982,
+        "p50": 324.6397059992887,
+        "p95": 378.08641644405725,
+        "max": 383.89081199420616,
+        "count": 148
+      },
+      "object_latency_mean_ms": 304.8279859677061,
+      "wait_before_prep_ms": 0.6938288823565362,
+      "prep_ms": 71.23701231058796,
+      "queue_ms": 12.79782934437429,
+      "gpu_ms": 206.3737004194794,
+      "clock_flags": 0
+    },
+    "C5@4.5fps": {
+      "condition": "C5",
+      "offered_fps": 4.5,
+      "rounds": 2,
+      "achieved_fps": 4.322929096110189,
+      "keeps_up_all_rounds": false,
+      "latency_growth_ms": 100.90611076461877,
+      "latency_ms": {
+        "mean": 487.96358301179015,
+        "p50": 470.6635547699989,
+        "p95": 888.9534813060892,
+        "max": 964.7770629962906,
+        "count": 148
+      },
+      "object_latency_mean_ms": 516.9592616901707,
+      "wait_before_prep_ms": 119.62807428249477,
+      "prep_ms": 70.13754706713371,
+      "queue_ms": 88.97012364217812,
+      "gpu_ms": 209.22783801998358,
+      "clock_flags": 0
+    },
+    "C5@5fps": {
+      "condition": "C5",
+      "offered_fps": 5.0,
+      "rounds": 2,
+      "achieved_fps": 4.550663782262103,
+      "keeps_up_all_rounds": false,
+      "latency_growth_ms": 586.9793300129508,
+      "latency_ms": {
+        "mean": 840.5627051098555,
+        "p50": 916.1705419937789,
+        "p95": 1506.255110944403,
+        "max": 1789.5321149917436,
+        "count": 148
+      },
+      "object_latency_mean_ms": 882.1378480592963,
+      "wait_before_prep_ms": 452.32537923122334,
+      "prep_ms": 77.86480000681507,
+      "queue_ms": 101.11832080430169,
+      "gpu_ms": 209.2542050675154,
+      "clock_flags": 0
+    },
+    "C5@5.5fps": {
+      "condition": "C5",
+      "offered_fps": 5.5,
+      "rounds": 2,
+      "achieved_fps": 4.628765994995299,
+      "keeps_up_all_rounds": false,
+      "latency_growth_ms": 1190.2216448887318,
+      "latency_ms": {
+        "mean": 1214.122501445328,
+        "p50": 1427.316129043902,
+        "p95": 2486.938682658365,
+        "max": 2767.7400102693355,
+        "count": 148
+      },
+      "object_latency_mean_ms": 1282.0959153235967,
+      "wait_before_prep_ms": 824.0124221073702,
+      "prep_ms": 77.29442874340354,
+      "queue_ms": 102.83426461496305,
+      "gpu_ms": 209.98138597959138,
+      "clock_flags": 0
+    },
+    "C5@6fps": {
+      "condition": "C5",
+      "offered_fps": 6.0,
+      "rounds": 2,
+      "achieved_fps": 4.764772356072473,
+      "keeps_up_all_rounds": false,
+      "latency_growth_ms": 1563.9697569681998,
+      "latency_ms": {
+        "mean": 1455.2523654278343,
+        "p50": 1787.6258104988665,
+        "p95": 3091.782970868008,
+        "max": 3398.171312335762,
+        "count": 148
+      },
+      "object_latency_mean_ms": 1538.9307666348266,
+      "wait_before_prep_ms": 1068.3702197524376,
+      "prep_ms": 77.37096602013972,
+      "queue_ms": 101.36405401351874,
+      "gpu_ms": 208.14712564173828,
+      "clock_flags": 0
+    },
+    "C7@3.5fps": {
+      "condition": "C7",
+      "offered_fps": 3.5,
+      "rounds": 2,
+      "achieved_fps": 3.4852822166920565,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 0.19445430154666757,
+      "latency_ms": {
+        "mean": 225.69440433162035,
+        "p50": 259.4043345670798,
+        "p95": 272.0904431793315,
+        "max": 288.52606156578986,
+        "count": 148
+      },
+      "object_latency_mean_ms": 233.93733587641123,
+      "wait_before_prep_ms": 0.9295225340670062,
+      "prep_ms": 69.0396495475717,
+      "queue_ms": 0.1880458308438097,
+      "gpu_ms": 155.53718641913784,
+      "clock_flags": 0
+    },
+    "C7@4fps": {
+      "condition": "C7",
+      "offered_fps": 4.0,
+      "rounds": 2,
+      "achieved_fps": 3.9811128939649083,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -1.3558527830723874,
+      "latency_ms": {
+        "mean": 226.05542875258047,
+        "p50": 260.4766534968803,
+        "p95": 278.3333724961267,
+        "max": 287.57116299675545,
+        "count": 148
+      },
+      "object_latency_mean_ms": 234.60153957642441,
+      "wait_before_prep_ms": 0.6664725160344214,
+      "prep_ms": 69.68545829737637,
+      "queue_ms": 0.17892328336578478,
+      "gpu_ms": 155.52457465580392,
+      "clock_flags": 0
+    },
+    "C7@4.5fps": {
+      "condition": "C7",
+      "offered_fps": 4.5,
+      "rounds": 2,
+      "achieved_fps": 4.476331730957461,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -0.857211776157193,
+      "latency_ms": {
+        "mean": 227.75718408214547,
+        "p50": 264.4315188335895,
+        "p95": 281.24047808960313,
+        "max": 296.14444454637123,
+        "count": 148
+      },
+      "object_latency_mean_ms": 236.83371064712395,
+      "wait_before_prep_ms": 0.6168274941611909,
+      "prep_ms": 70.9841422029402,
+      "queue_ms": 0.17494542579869804,
+      "gpu_ms": 155.98126895924537,
+      "clock_flags": 0
+    },
+    "C7@5fps": {
+      "condition": "C7",
+      "offered_fps": 5.0,
+      "rounds": 2,
+      "achieved_fps": 4.965705636677364,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 1.0912900268866341,
+      "latency_ms": {
+        "mean": 227.86177688883342,
+        "p50": 264.8940199978824,
+        "p95": 282.20068134869507,
+        "max": 292.84916499454994,
+        "count": 148
+      },
+      "object_latency_mean_ms": 237.60930168798717,
+      "wait_before_prep_ms": 0.5553265040656992,
+      "prep_ms": 68.98898131053224,
+      "queue_ms": 0.5794010337774887,
+      "gpu_ms": 157.738068040458,
+      "clock_flags": 0
+    },
+    "C7@5.5fps": {
+      "condition": "C7",
+      "offered_fps": 5.5,
+      "rounds": 2,
+      "achieved_fps": 5.379187255260115,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 21.51582268708955,
+      "latency_ms": {
+        "mean": 281.0725463978333,
+        "p50": 271.25325981978676,
+        "p95": 462.88162453711266,
+        "max": 497.4318762688199,
+        "count": 148
+      },
+      "object_latency_mean_ms": 298.19449129111797,
+      "wait_before_prep_ms": 13.821494580141106,
+      "prep_ms": 66.54487339870388,
+      "queue_ms": 42.097534371694906,
+      "gpu_ms": 158.60864404729344,
+      "clock_flags": 0
+    },
+    "C7@6fps": {
+      "condition": "C7",
+      "offered_fps": 6.0,
+      "rounds": 2,
+      "achieved_fps": 5.723350321891202,
+      "keeps_up_all_rounds": false,
+      "latency_growth_ms": 115.52570676517584,
+      "latency_ms": {
+        "mean": 404.5235968646798,
+        "p50": 391.2144666610402,
+        "p95": 728.2977207949443,
+        "max": 780.118886330456,
+        "count": 148
+      },
+      "object_latency_mean_ms": 426.4859988154684,
+      "wait_before_prep_ms": 114.3581625743733,
+      "prep_ms": 67.20707120282012,
+      "queue_ms": 62.97039885789304,
+      "gpu_ms": 159.98796422959333,
+      "clock_flags": 0
+    },
+    "C8@3.5fps": {
+      "condition": "C8",
+      "offered_fps": 3.5,
+      "rounds": 2,
+      "achieved_fps": 3.490063823397607,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -0.2565051855108814,
+      "latency_ms": {
+        "mean": 147.08055052171795,
+        "p50": 162.04751821351238,
+        "p95": 179.25931674726598,
+        "max": 181.17519299994456,
+        "count": 148
+      },
+      "object_latency_mean_ms": 152.18231656841473,
+      "wait_before_prep_ms": 0.9249767718338753,
+      "prep_ms": 72.21499393268164,
+      "queue_ms": 0.16648961467876075,
+      "gpu_ms": 73.7740902025237,
+      "clock_flags": 0
+    },
+    "C8@4fps": {
+      "condition": "C8",
+      "offered_fps": 4.0,
+      "rounds": 2,
+      "achieved_fps": 3.9893360501808175,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -0.2213184054346277,
+      "latency_ms": {
+        "mean": 147.19649813441964,
+        "p50": 163.67472149795503,
+        "p95": 179.30955779775104,
+        "max": 186.82482300209813,
+        "count": 148
+      },
+      "object_latency_mean_ms": 152.34714236747448,
+      "wait_before_prep_ms": 0.905625648040252,
+      "prep_ms": 72.29455864846287,
+      "queue_ms": 0.17525485806824714,
+      "gpu_ms": 73.82105897984829,
+      "clock_flags": 0
+    },
+    "C8@4.5fps": {
+      "condition": "C8",
+      "offered_fps": 4.5,
+      "rounds": 2,
+      "achieved_fps": 4.483323483716326,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 0.8495656563625105,
+      "latency_ms": {
+        "mean": 145.12699201544376,
+        "p50": 161.4331000528182,
+        "p95": 177.1038037710241,
+        "max": 208.8578733309987,
+        "count": 148
+      },
+      "object_latency_mean_ms": 150.35478346505434,
+      "wait_before_prep_ms": 0.8427912788327966,
+      "prep_ms": 70.79710445921936,
+      "queue_ms": 0.1660937165021047,
+      "gpu_ms": 73.32100256088951,
+      "clock_flags": 0
+    },
+    "C8@5fps": {
+      "condition": "C8",
+      "offered_fps": 5.0,
+      "rounds": 2,
+      "achieved_fps": 4.9819065161314855,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 0.6141369861300494,
+      "latency_ms": {
+        "mean": 143.00941050498443,
+        "p50": 159.82323949720012,
+        "p95": 174.5152599989524,
+        "max": 178.76767800044036,
+        "count": 148
+      },
+      "object_latency_mean_ms": 148.09244606277065,
+      "wait_before_prep_ms": 0.7738918357554703,
+      "prep_ms": 69.6030466690875,
+      "queue_ms": 0.16084312168508452,
+      "gpu_ms": 72.47162887845636,
+      "clock_flags": 0
+    },
+    "C8@5.5fps": {
+      "condition": "C8",
+      "offered_fps": 5.5,
+      "rounds": 2,
+      "achieved_fps": 5.479971278129755,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -0.4380241775219769,
+      "latency_ms": {
+        "mean": 141.58531280431694,
+        "p50": 160.73614608831122,
+        "p95": 170.9310117748828,
+        "max": 180.87399272917537,
+        "count": 148
+      },
+      "object_latency_mean_ms": 146.6176362789733,
+      "wait_before_prep_ms": 0.7398033721983666,
+      "prep_ms": 68.14153341897386,
+      "queue_ms": 0.16922579694388284,
+      "gpu_ms": 72.53475021620082,
+      "clock_flags": 0
+    },
+    "C8@6fps": {
+      "condition": "C8",
+      "offered_fps": 6.0,
+      "rounds": 2,
+      "achieved_fps": 5.9748127473788735,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 0.5960033334771209,
+      "latency_ms": {
+        "mean": 140.45385743092748,
+        "p50": 159.65458982464042,
+        "p95": 168.48351889457263,
+        "max": 177.84373699396383,
+        "count": 148
+      },
+      "object_latency_mean_ms": 145.36032391347413,
+      "wait_before_prep_ms": 0.735212876837043,
+      "prep_ms": 67.08467927008414,
+      "queue_ms": 0.17827905439598662,
+      "gpu_ms": 72.45568622961032,
+      "clock_flags": 0
+    },
+    "C9@3.5fps": {
+      "condition": "C9",
+      "offered_fps": 3.5,
+      "rounds": 2,
+      "achieved_fps": 3.4924508870374513,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -1.2420665913629596,
+      "latency_ms": {
+        "mean": 145.3557974639045,
+        "p50": 162.85396199600655,
+        "p95": 177.34603528842854,
+        "max": 182.18845984665677,
+        "count": 148
+      },
+      "object_latency_mean_ms": 150.75277236549783,
+      "wait_before_prep_ms": 0.9327644167225682,
+      "prep_ms": 70.47535179727011,
+      "queue_ms": 0.1638101147781944,
+      "gpu_ms": 73.78387113513364,
+      "clock_flags": 0
+    },
+    "C9@4fps": {
+      "condition": "C9",
+      "offered_fps": 4.0,
+      "rounds": 2,
+      "achieved_fps": 3.989700819946441,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 0.1258353246108478,
+      "latency_ms": {
+        "mean": 146.0623266717153,
+        "p50": 162.29182699680678,
+        "p95": 178.45228064543335,
+        "max": 187.1119879942853,
+        "count": 148
+      },
+      "object_latency_mean_ms": 151.22369609021155,
+      "wait_before_prep_ms": 0.9584890975364377,
+      "prep_ms": 71.3936258985455,
+      "queue_ms": 0.17849961512036167,
+      "gpu_ms": 73.53171206051303,
+      "clock_flags": 0
+    },
+    "C9@4.5fps": {
+      "condition": "C9",
+      "offered_fps": 4.5,
+      "rounds": 2,
+      "achieved_fps": 4.485274965479793,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -0.3659484514296432,
+      "latency_ms": {
+        "mean": 145.04803424583892,
+        "p50": 163.03918844278087,
+        "p95": 178.00811534434615,
+        "max": 180.6976866646437,
+        "count": 148
+      },
+      "object_latency_mean_ms": 150.3137496888338,
+      "wait_before_prep_ms": 0.8863815496993452,
+      "prep_ms": 70.99794882442684,
+      "queue_ms": 0.1729226081610053,
+      "gpu_ms": 72.99078126355174,
+      "clock_flags": 0
+    },
+    "C9@5fps": {
+      "condition": "C9",
+      "offered_fps": 5.0,
+      "rounds": 2,
+      "achieved_fps": 4.9815447072171,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 1.7756904058301557,
+      "latency_ms": {
+        "mean": 143.0785839286703,
+        "p50": 160.6325159991684,
+        "p95": 175.3384555442608,
+        "max": 179.22008199093398,
+        "count": 148
+      },
+      "object_latency_mean_ms": 148.25061822193675,
+      "wait_before_prep_ms": 0.7748433743325074,
+      "prep_ms": 69.4874109531402,
+      "queue_ms": 0.16862377673828016,
+      "gpu_ms": 72.64770582445931,
+      "clock_flags": 0
+    },
+    "C9@5.5fps": {
+      "condition": "C9",
+      "offered_fps": 5.5,
+      "rounds": 2,
+      "achieved_fps": 5.478800115957741,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": 0.9294911327054471,
+      "latency_ms": {
+        "mean": 142.17040942900428,
+        "p50": 160.01809368026443,
+        "p95": 171.42835539852967,
+        "max": 183.5053002650966,
+        "count": 148
+      },
+      "object_latency_mean_ms": 147.04772333151527,
+      "wait_before_prep_ms": 0.7960413949075626,
+      "prep_ms": 68.61877154109163,
+      "queue_ms": 0.1695636550524599,
+      "gpu_ms": 72.58603283795262,
+      "clock_flags": 0
+    },
+    "C9@6fps": {
+      "condition": "C9",
+      "offered_fps": 6.0,
+      "rounds": 2,
+      "achieved_fps": 5.974692024620815,
+      "keeps_up_all_rounds": true,
+      "latency_growth_ms": -0.7249302886791427,
+      "latency_ms": {
+        "mean": 142.14670546101155,
+        "p50": 161.1828976565448,
+        "p95": 169.8808346358419,
+        "max": 185.09010199340992,
+        "count": 148
+      },
+      "object_latency_mean_ms": 146.90312038983785,
+      "wait_before_prep_ms": 0.7059140220548756,
+      "prep_ms": 68.52493072270786,
+      "queue_ms": 0.1679432095221961,
+      "gpu_ms": 72.7479175067266,
+      "clock_flags": 0
+    }
+  }
+}

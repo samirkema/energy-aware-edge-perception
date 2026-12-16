@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE",
+  "variant": "both",
+  "cpu_iterations": 10,
+  "trace_iterations": 3,
+  "script_sha256": "c99e59a50ca0b627c1e1fc26e8f8c701ff85bc1aa105992ee6625e7861dfe630",
+  "scope": "Diagnostic only; extra profiler calls excluded from benchmark timing. CPU cumulative times include nested work/waits; do not sum them. CUDA events measure stream time, not pure kernel time. Missing CUDA activities do not establish an absence of GPU work.",
+  "preprocess_profile": "COMPLETE; totals over all profiled calls, not warmed latency",
+  "prediction_check": "PASS",
+  "trace": {
+    "status": "CPU_ONLY; CUDA activities unavailable",
+    "attempts": [],
+    "cuda_events": 0,
+    "file": "trace-cpu-cuda.json"
+  }
+}

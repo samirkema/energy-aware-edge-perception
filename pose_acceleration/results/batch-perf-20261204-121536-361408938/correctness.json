@@ -1,0 +1,70 @@
+{
+  "original/capacity-1": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-1.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 186,
+      "blocks.blocks.1.mlp": 186,
+      "blocks.blocks.2.mlp": 186,
+      "blocks.blocks.3.mlp": 186,
+      "blocks.blocks.4.mlp": 186,
+      "blocks.blocks.5.mlp": 186,
+      "blocks.blocks.6.mlp": 186,
+      "blocks.blocks.7.mlp": 186
+    },
+    "planned_calls": 186,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  },
+  "original/capacity-2": {
+    "reference": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319/original-capacity-2.npz",
+    "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+    "observations_match_preflight": true,
+    "moe_calls": {
+      "blocks.blocks.0.mlp": 93,
+      "blocks.blocks.1.mlp": 93,
+      "blocks.blocks.2.mlp": 93,
+      "blocks.blocks.3.mlp": 93,
+      "blocks.blocks.4.mlp": 93,
+      "blocks.blocks.5.mlp": 93,
+      "blocks.blocks.6.mlp": 93,
+      "blocks.blocks.7.mlp": 93
+    },
+    "planned_calls": 93,
+    "comparison": {
+      "passed": true,
+      "fields": {
+        "pred_affine": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        },
+        "pred_size": {
+          "passed": true,
+          "max_abs_difference": 0.0,
+          "failed_object_indices": []
+        }
+      },
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "passed": true
+  }
+}

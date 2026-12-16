@@ -1,0 +1,162 @@
+[
+  {
+    "latency": {
+      "mean_ms": 172.19606606,
+      "p50_ms": 156.41114199999998,
+      "p95_ms": 239.70631489999997,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 17.220633428005385,
+      "utc_s": 17.220635652542114,
+      "difference_pct": 1.2917854915052601e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1641.1416015625,
+    "peak_reserved_MiB": 1922.0,
+    "round": 1,
+    "variant": "original",
+    "preparation_s": 0.00011590900248847902,
+    "packed_weight_MiB": 0.0
+  },
+  {
+    "latency": {
+      "mean_ms": 159.17351615,
+      "p50_ms": 160.637744,
+      "p95_ms": 181.20399534999999,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 15.918470929987961,
+      "utc_s": 15.918537378311157,
+      "difference_pct": 0.0004174273151899957,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1898.54296875,
+    "peak_reserved_MiB": 1922.0,
+    "round": 1,
+    "variant": "batched",
+    "preparation_s": 0.006899736006744206,
+    "packed_weight_MiB": 256.375
+  },
+  {
+    "latency": {
+      "mean_ms": 155.35128762,
+      "p50_ms": 156.42652950000002,
+      "p95_ms": 177.24589174999997,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 15.536207785000443,
+      "utc_s": 15.536210775375366,
+      "difference_pct": 1.9247775193829098e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1898.54296875,
+    "peak_reserved_MiB": 1922.0,
+    "round": 2,
+    "variant": "batched",
+    "preparation_s": 0.006117732002167031,
+    "packed_weight_MiB": 256.375
+  },
+  {
+    "latency": {
+      "mean_ms": 160.89222837,
+      "p50_ms": 152.235951,
+      "p95_ms": 212.3369499,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 16.08996456299792,
+      "utc_s": 16.08996605873108,
+      "difference_pct": 9.296061615066421e-06,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1641.1416015625,
+    "peak_reserved_MiB": 1922.0,
+    "round": 2,
+    "variant": "original",
+    "preparation_s": 6.00669882260263e-05,
+    "packed_weight_MiB": 0.0
+  },
+  {
+    "latency": {
+      "mean_ms": 166.57525324,
+      "p50_ms": 165.746125,
+      "p95_ms": 175.31739455000002,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 16.65801723599725,
+      "utc_s": 16.658018589019775,
+      "difference_pct": 8.122349718772519e-06,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1641.1416015625,
+    "peak_reserved_MiB": 1922.0,
+    "round": 3,
+    "variant": "original",
+    "preparation_s": 9.126000804826617e-06,
+    "packed_weight_MiB": 0.0
+  },
+  {
+    "latency": {
+      "mean_ms": 150.48517835,
+      "p50_ms": 150.2188375,
+      "p95_ms": 156.2536678,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 15.049073706002673,
+      "utc_s": 15.04907512664795,
+      "difference_pct": 9.440083620613691e-06,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1898.54296875,
+    "peak_reserved_MiB": 1922.0,
+    "round": 3,
+    "variant": "batched",
+    "preparation_s": 0.003829809997114353,
+    "packed_weight_MiB": 256.375
+  },
+  {
+    "latency": {
+      "mean_ms": 151.12340446,
+      "p50_ms": 151.4488285,
+      "p95_ms": 156.84485035,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 15.112912866999977,
+      "utc_s": 15.112914800643921,
+      "difference_pct": 1.2794645964309754e-05,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1898.54296875,
+    "peak_reserved_MiB": 1922.0,
+    "round": 4,
+    "variant": "batched",
+    "preparation_s": 0.004565540002658963,
+    "packed_weight_MiB": 256.375
+  },
+  {
+    "latency": {
+      "mean_ms": 163.71343762,
+      "p50_ms": 163.761597,
+      "p95_ms": 172.58289699999997,
+      "count": 100
+    },
+    "clocks": {
+      "perf_s": 16.37192329399113,
+      "utc_s": 16.371924877166748,
+      "difference_pct": 9.670064022087969e-06,
+      "status": "OK"
+    },
+    "peak_allocated_MiB": 1641.1416015625,
+    "peak_reserved_MiB": 1922.0,
+    "round": 4,
+    "variant": "original",
+    "preparation_s": 8.600996807217598e-06,
+    "packed_weight_MiB": 0.0
+  }
+]

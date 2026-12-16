@@ -1,0 +1,334 @@
+{
+  "method": "same-frame growth: mean over 37 frames of latency(sweep 2) - latency(sweep 1); keeps_up = achieved >= 0.97 x offered and growth < 100 ms",
+  "passes": [
+    {
+      "round": 1,
+      "condition": "C2",
+      "offered_fps": 1,
+      "achieved_fps": 0.9984274120649757,
+      "same_frame_growth_ms": -1.0601086486949007,
+      "original_quarter_growth_ms": 118.24093211099455,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C2",
+      "offered_fps": 2,
+      "achieved_fps": 1.993442294728714,
+      "same_frame_growth_ms": -0.0920361082928532,
+      "original_quarter_growth_ms": 117.8308031101349,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C2",
+      "offered_fps": 3,
+      "achieved_fps": 2.9226211173264547,
+      "same_frame_growth_ms": 47.01577434182557,
+      "original_quarter_growth_ms": 382.2887756666912,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C2",
+      "offered_fps": 3.5,
+      "achieved_fps": 3.1882634246380595,
+      "same_frame_growth_ms": 778.6495362471779,
+      "original_quarter_growth_ms": 1396.669912388461,
+      "keeps_up": false
+    },
+    {
+      "round": 1,
+      "condition": "C2",
+      "offered_fps": 4,
+      "achieved_fps": 3.2813923936915335,
+      "same_frame_growth_ms": 1938.0033004596733,
+      "original_quarter_growth_ms": 3063.853691556384,
+      "keeps_up": false
+    },
+    {
+      "round": 1,
+      "condition": "C2",
+      "offered_fps": 4.5,
+      "achieved_fps": 3.3071793938074188,
+      "same_frame_growth_ms": 2934.5155638861675,
+      "original_quarter_growth_ms": 4530.3972653329965,
+      "keeps_up": false
+    },
+    {
+      "round": 1,
+      "condition": "C3",
+      "offered_fps": 1,
+      "achieved_fps": 0.9985727355023486,
+      "same_frame_growth_ms": -0.21060356792421206,
+      "original_quarter_growth_ms": 107.60353266677055,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C3",
+      "offered_fps": 2,
+      "achieved_fps": 1.9941509518003901,
+      "same_frame_growth_ms": 1.4691768912991785,
+      "original_quarter_growth_ms": 110.080379999191,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C3",
+      "offered_fps": 3,
+      "achieved_fps": 2.9861406236317287,
+      "same_frame_growth_ms": 2.499852964074061,
+      "original_quarter_growth_ms": 109.69102483472346,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C3",
+      "offered_fps": 3.5,
+      "achieved_fps": 3.3852728625653326,
+      "same_frame_growth_ms": 84.12991222143614,
+      "original_quarter_growth_ms": 421.88409427884227,
+      "keeps_up": false
+    },
+    {
+      "round": 1,
+      "condition": "C3",
+      "offered_fps": 4,
+      "achieved_fps": 3.602703911823403,
+      "same_frame_growth_ms": 821.4584924054499,
+      "original_quarter_growth_ms": 1423.8741243328454,
+      "keeps_up": false
+    },
+    {
+      "round": 1,
+      "condition": "C3",
+      "offered_fps": 4.5,
+      "achieved_fps": 3.6780459978091216,
+      "same_frame_growth_ms": 1729.4909401817997,
+      "original_quarter_growth_ms": 2740.135005887472,
+      "keeps_up": false
+    },
+    {
+      "round": 1,
+      "condition": "C5",
+      "offered_fps": 1,
+      "achieved_fps": 0.9987912760010144,
+      "same_frame_growth_ms": -1.57411875615425,
+      "original_quarter_growth_ms": 108.74303822290841,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C5",
+      "offered_fps": 2,
+      "achieved_fps": 1.9934057700217933,
+      "same_frame_growth_ms": 1.2608424593644165,
+      "original_quarter_growth_ms": 112.2711789442595,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C5",
+      "offered_fps": 3,
+      "achieved_fps": 2.9874091729758803,
+      "same_frame_growth_ms": -0.008712332920687323,
+      "original_quarter_growth_ms": 107.42803044558968,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C5",
+      "offered_fps": 3.5,
+      "achieved_fps": 3.481051074935159,
+      "same_frame_growth_ms": -1.139258078379695,
+      "original_quarter_growth_ms": 109.78872033188557,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C5",
+      "offered_fps": 4,
+      "achieved_fps": 3.9602851875001828,
+      "same_frame_growth_ms": 3.486504297069513,
+      "original_quarter_growth_ms": 162.76756294488828,
+      "keeps_up": true
+    },
+    {
+      "round": 1,
+      "condition": "C5",
+      "offered_fps": 4.5,
+      "achieved_fps": 4.311518091044688,
+      "same_frame_growth_ms": 114.08519731756658,
+      "original_quarter_growth_ms": 433.95243360929373,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C3",
+      "offered_fps": 4.5,
+      "achieved_fps": 3.6820441373513613,
+      "same_frame_growth_ms": 1734.327049912158,
+      "original_quarter_growth_ms": 2744.482148110061,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C3",
+      "offered_fps": 4,
+      "achieved_fps": 3.5949623257123724,
+      "same_frame_growth_ms": 837.3770430802865,
+      "original_quarter_growth_ms": 1447.8742496103223,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C3",
+      "offered_fps": 3.5,
+      "achieved_fps": 3.380957043139896,
+      "same_frame_growth_ms": 92.74419327463161,
+      "original_quarter_growth_ms": 441.6733098344896,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C3",
+      "offered_fps": 3,
+      "achieved_fps": 2.9873283805122033,
+      "same_frame_growth_ms": 1.0475076121872768,
+      "original_quarter_growth_ms": 108.3580868321911,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C3",
+      "offered_fps": 2,
+      "achieved_fps": 1.994059076847111,
+      "same_frame_growth_ms": -0.7915781611085844,
+      "original_quarter_growth_ms": 108.78905772309128,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C3",
+      "offered_fps": 1,
+      "achieved_fps": 0.9985055504071636,
+      "same_frame_growth_ms": 0.179228675905678,
+      "original_quarter_growth_ms": 104.99512416653386,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C5",
+      "offered_fps": 4.5,
+      "achieved_fps": 4.305019933533939,
+      "same_frame_growth_ms": 122.10082791283935,
+      "original_quarter_growth_ms": 462.28971600066876,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C5",
+      "offered_fps": 4,
+      "achieved_fps": 3.96323002116838,
+      "same_frame_growth_ms": -5.636421243056051,
+      "original_quarter_growth_ms": 159.2962311672939,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C5",
+      "offered_fps": 3.5,
+      "achieved_fps": 3.481881878899135,
+      "same_frame_growth_ms": -2.288202509933743,
+      "original_quarter_growth_ms": 110.56804850118672,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C5",
+      "offered_fps": 3,
+      "achieved_fps": 2.9880370484151313,
+      "same_frame_growth_ms": -2.392265009434227,
+      "original_quarter_growth_ms": 104.17324716602002,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C5",
+      "offered_fps": 2,
+      "achieved_fps": 1.9940268465274469,
+      "same_frame_growth_ms": 0.1890848107978928,
+      "original_quarter_growth_ms": 112.87805905562385,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C5",
+      "offered_fps": 1,
+      "achieved_fps": 0.9985610954844533,
+      "same_frame_growth_ms": 1.360746351270496,
+      "original_quarter_growth_ms": 111.48411594452529,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C2",
+      "offered_fps": 4.5,
+      "achieved_fps": 3.3190396349880102,
+      "same_frame_growth_ms": 2892.3989247506706,
+      "original_quarter_growth_ms": 4468.360104222989,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C2",
+      "offered_fps": 4,
+      "achieved_fps": 3.27670456702496,
+      "same_frame_growth_ms": 1984.3431065402567,
+      "original_quarter_growth_ms": 3088.591835666496,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C2",
+      "offered_fps": 3.5,
+      "achieved_fps": 3.1938670670855456,
+      "same_frame_growth_ms": 783.9613505444455,
+      "original_quarter_growth_ms": 1386.5315331111358,
+      "keeps_up": false
+    },
+    {
+      "round": 2,
+      "condition": "C2",
+      "offered_fps": 3,
+      "achieved_fps": 2.932330067434602,
+      "same_frame_growth_ms": 31.723055531738037,
+      "original_quarter_growth_ms": 355.50610455538845,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C2",
+      "offered_fps": 2,
+      "achieved_fps": 1.9938701024049428,
+      "same_frame_growth_ms": 0.44403727086909067,
+      "original_quarter_growth_ms": 117.08717811133184,
+      "keeps_up": true
+    },
+    {
+      "round": 2,
+      "condition": "C2",
+      "offered_fps": 1,
+      "achieved_fps": 0.9985733276445408,
+      "same_frame_growth_ms": 0.1322093785101724,
+      "original_quarter_growth_ms": 116.59928122268565,
+      "keeps_up": true
+    }
+  ],
+  "issues": [],
+  "source_sha256": {
+    "passes.json": "8e021421de2ebaf504259f9f3a58b3cf2da8bd93d51ba7ee21feb79c5fb899fb",
+    "frames.csv": "d20a3f79135a559415610100019b65c6e0a9011fe66f0c0c53689c5cecc46d1b"
+  }
+}

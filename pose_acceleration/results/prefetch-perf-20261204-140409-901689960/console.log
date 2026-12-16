@@ -1,0 +1,22 @@
+test_parse_and_validate (__main__.ParseTests) ... ok
+test_schedule_rotates_and_covers_everything (__main__.ParseTests) ... ok
+test_depth_bounds_outstanding_frames (__main__.StreamTests) ... ok
+test_prefetch_overlaps_cpu_and_gpu (__main__.StreamTests) ... ok
+test_sequential_and_prefetch_keep_order_and_alignment (__main__.StreamTests) ... ok
+test_stuck_worker_times_out_and_keep_observations (__main__.StreamTests) ... ok
+test_paired_speedup_vs_sequential (__main__.SummaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.687s
+
+OK
+Traceback (most recent call last):
+  File "/path/to/workspace/scripts/benchmark_f2g_prefetch.py", line 265, in <module>
+    main()
+  File "/path/to/workspace/scripts/benchmark_f2g_prefetch.py", line 74, in main
+    models = [parse_model(m) for m in models_text]
+  File "/path/to/workspace/scripts/benchmark_f2g_prefetch.py", line 74, in <listcomp>
+    models = [parse_model(m) for m in models_text]
+  File "/path/to/workspace/scripts/f2g_pipeline_perf.py", line 17, in parse_model
+    variant, _, capacity = text.partition(':')
+AttributeError: 'tuple' object has no attribute 'partition'

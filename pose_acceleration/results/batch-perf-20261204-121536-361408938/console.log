@@ -1,0 +1,19 @@
+test_clock_agreement (__main__.BatchPerfTests) ... ok
+test_configurations_require_capacity1_and_limit_batch1_engine (__main__.BatchPerfTests) ... ok
+test_describe (__main__.BatchPerfTests) ... ok
+test_identical_whole_frame_plans_are_aliased (__main__.BatchPerfTests) ... ok
+test_round_schedule_balances_variant_position_and_capacity_direction (__main__.BatchPerfTests) ... ok
+test_summary_uses_same_round_paired_throughput_ratios (__main__.BatchPerfTests) ... ok
+test_frame_chunks_cover_each_object_once_in_frame_order (__main__.FramePlanTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.072s
+
+OK
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading F2G and preloading 37 frames into RAM (untimed)...
+Configurations: [('original', 1), ('original', 2), ('original', 4), ('original', 8), ('moe', 1), ('moe', 2), ('moe', 4), ('moe', 8), ('both', 1), ('both', 2), ('both', 4), ('both', 8), ('both-b1', 1)]; identical plans skipped: none
+original/capacity-1: reproduction check PASS
+round-1/original/capacity-1: 8.73 objects/s, 575.76 ms/frame, clock OK
+original/capacity-2: reproduction check PASS

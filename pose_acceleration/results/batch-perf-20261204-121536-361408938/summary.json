@@ -1,0 +1,7 @@
+{
+  "status": "STARTING",
+  "energy": null,
+  "issues": [],
+  "scope": "Same-frame batching latency/throughput; pose/size only; Torch memory excludes TensorRT; no energy",
+  "active_pass": "round-1/original/capacity-2"
+}

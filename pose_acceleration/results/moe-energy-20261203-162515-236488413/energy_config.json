@@ -1,0 +1,27 @@
+{
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "uuid": "GPU-06807b4a-950c-5def-a194-590db58f1765",
+    "torch_uuid": "06807b4a-950c-5def-a194-590db58f1765",
+    "driver": "591.91",
+    "power_limit_W": 73.649
+  },
+  "rounds": 4,
+  "objects_per_pass": 400,
+  "warmup_min_s": 10,
+  "sampling_period_s": 0.1,
+  "power_ceiling_W": 110.4735,
+  "method": "Trapezoidal nvmlDeviceGetPowerUsage integration on CLOCK_MONOTONIC_RAW; linear interpolation to synchronized inference boundaries. Counter cross-check uses identical boundaries.",
+  "sensor": "On Ampere except GA100 and newer, power API reports a one-second average. 100 ms polling does not imply 100 ms sensor resolution.",
+  "sensor_reference": "https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html",
+  "workload": "Repeated bundled ROPE object; full pose+shape, FP32, TF32 off, batch 1; CPU prep, upload, inference and decode included. No TensorRT, no disk IO or packing in energy window.",
+  "clock_reference": "Internal checks only here; use Windows --run-script launcher for concurrent external evidence.",
+  "script_hashes": {
+    "run_f2g_moe_energy.py": "689963df85cbeea1f82857907a3b6dd96510e8839d37f4e4a098d882fcf8f882",
+    "f2g_energy.py": "594e32bfc8da4fbc6f89e0353374ccace23fa8813fcca44109034a052b5820bd",
+    "benchmark_f2g_moe.py": "6595e35c15e3938fa26bba69e27decab527c2f53971278dd381acfa9ed76610b",
+    "f2g_moe_batched.py": "f2de2ae01d3b4c38fbe0bd73c609da9f3aa6125bff636fe1214c91478e012eed",
+    "profile_f2g_original.py": "b5fad94e6cbfddd6001775c4d3ec57240b51bc47c05824edbc533ffe2a5d6f10",
+    "run_f2g_moe_energy.sh": "9fd4a9ecf081cbfb50bb58ef0c9b9f1870599dc1fd31be4c94f1a5600b791e27"
+  }
+}

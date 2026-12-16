@@ -1,0 +1,33 @@
+Camera-rate latency (frames arrive at a fixed rate; latency = arrival -> decoded poses)
+achieved fps and growth: median over rounds; latency: pooled frames, ms
+
+condition@rate    achieved  keeps up     p50     p95      max   growth    wait   queue     GPU
+C9@10fps              9.93       yes     163     179      186        2       0       0      75
+C9@11fps             10.91       yes     165     196      200       -3       2       3      75
+C9@12fps             11.61        NO     188     300      322       26      39       6      76
+C9@13fps             12.23        NO     268     442      506      106     114       6      77
+C9@14fps             12.40        NO     434     726      840      295     240       6      77
+C9@15fps             12.68        NO     526     922     1005      414     314       7      76
+C9@16fps             12.83        NO     649    1145     1290      557     414       6      76
+C10@10fps             9.94       yes     122     136      142        2       0       0      75
+C10@11fps            10.91       yes     125     146      148        0       0       4      76
+C10@12fps            11.59        NO     152     304      340       35      31      27      78
+C10@13fps            11.96        NO     292     518      613      194     132      36      79
+C10@14fps            12.09        NO     463     832      924      379     258      37      80
+C10@15fps            12.26        NO     632    1086     1186      542     368      37      81
+C10@16fps            12.45        NO     722    1288     1429      655     450      39      80
+C11@10fps             9.95       yes     124     134      143        1       0       0      75
+C11@11fps            10.91       yes     125     145      150        2       0       3      76
+C11@12fps            11.62        NO     144     272      302       28      22      26      77
+C11@13fps            12.09        NO     255     458      538      145     108      37      78
+C11@14fps            12.22        NO     430     779      858      349     238      38      79
+C11@15fps            12.46        NO     557     990     1105      484     328      38      79
+C11@16fps            12.51        NO     695    1264     1400      647     439      40      79
+
+C9: Final configuration, mixed FP16 RADIO engine
+C10: Mixed final configuration + parallel object preparation, 4 threads
+C11: Mixed final configuration + parallel object preparation, 4 processes
+
+Rounds 2; 2 sweeps (74 frames at default) per rate; keeps up = achieved >= 97% of offered and same-frame latency growth (last minus first sweep) < 100 ms.
+C3/C5 batch engine: strict numerical REVIEW on objects 12/137, no AUC50 decrease.
+Status: COMPLETE

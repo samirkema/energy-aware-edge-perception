@@ -1,0 +1,610 @@
+{
+  "status": "PASS",
+  "passes": {
+    "original-capacity-1": {
+      "capacity": 1,
+      "objects": 186,
+      "frames": 37,
+      "calls": 186,
+      "actual_batch_sizes": {
+        "1": 186
+      },
+      "maximum_actual_batch": 1,
+      "full_capacity_calls": 186,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 186,
+        "blocks.blocks.1.mlp": 186,
+        "blocks.blocks.2.mlp": 186,
+        "blocks.blocks.3.mlp": 186,
+        "blocks.blocks.4.mlp": 186,
+        "blocks.blocks.5.mlp": 186,
+        "blocks.blocks.6.mlp": 186,
+        "blocks.blocks.7.mlp": 186
+      },
+      "peak_allocated_MiB": 1641.2978515625,
+      "peak_reserved_MiB": 1670.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "original-capacity-2": {
+      "capacity": 2,
+      "objects": 186,
+      "frames": 37,
+      "calls": 93,
+      "actual_batch_sizes": {
+        "2": 93
+      },
+      "maximum_actual_batch": 2,
+      "full_capacity_calls": 93,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 93,
+        "blocks.blocks.1.mlp": 93,
+        "blocks.blocks.2.mlp": 93,
+        "blocks.blocks.3.mlp": 93,
+        "blocks.blocks.4.mlp": 93,
+        "blocks.blocks.5.mlp": 93,
+        "blocks.blocks.6.mlp": 93,
+        "blocks.blocks.7.mlp": 93
+      },
+      "peak_allocated_MiB": 1698.53125,
+      "peak_reserved_MiB": 1746.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.0833144187927246e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 3.8743019104003906e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.0833144187927246e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 3.8743019104003906e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "original-capacity-4": {
+      "capacity": 4,
+      "objects": 186,
+      "frames": 37,
+      "calls": 56,
+      "actual_batch_sizes": {
+        "2": 19,
+        "4": 37
+      },
+      "maximum_actual_batch": 4,
+      "full_capacity_calls": 37,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 56,
+        "blocks.blocks.1.mlp": 56,
+        "blocks.blocks.2.mlp": 56,
+        "blocks.blocks.3.mlp": 56,
+        "blocks.blocks.4.mlp": 56,
+        "blocks.blocks.5.mlp": 56,
+        "blocks.blocks.6.mlp": 56,
+        "blocks.blocks.7.mlp": 56
+      },
+      "peak_allocated_MiB": 1809.404296875,
+      "peak_reserved_MiB": 1934.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.0833144187927246e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.76837158203125e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.0833144187927246e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.76837158203125e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "original-capacity-8": {
+      "capacity": 8,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 1921.62109375,
+      "peak_reserved_MiB": 2128.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.821487426757812e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.821487426757812e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "original-capacity-16": {
+      "capacity": 16,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 1921.62109375,
+      "peak_reserved_MiB": 2128.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.821487426757812e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.821487426757812e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "moe-capacity-1": {
+      "capacity": 1,
+      "objects": 186,
+      "frames": 37,
+      "calls": 186,
+      "actual_batch_sizes": {
+        "1": 186
+      },
+      "maximum_actual_batch": 1,
+      "full_capacity_calls": 186,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 186,
+        "blocks.blocks.1.mlp": 186,
+        "blocks.blocks.2.mlp": 186,
+        "blocks.blocks.3.mlp": 186,
+        "blocks.blocks.4.mlp": 186,
+        "blocks.blocks.5.mlp": 186,
+        "blocks.blocks.6.mlp": 186,
+        "blocks.blocks.7.mlp": 186
+      },
+      "peak_allocated_MiB": 1899.826171875,
+      "peak_reserved_MiB": 2128.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 0.0,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 4.231929779052734e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 5.960464477539063e-08,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "moe-capacity-2": {
+      "capacity": 2,
+      "objects": 186,
+      "frames": 37,
+      "calls": 93,
+      "actual_batch_sizes": {
+        "2": 93
+      },
+      "maximum_actual_batch": 2,
+      "full_capacity_calls": 93,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 93,
+        "blocks.blocks.1.mlp": 93,
+        "blocks.blocks.2.mlp": 93,
+        "blocks.blocks.3.mlp": 93,
+        "blocks.blocks.4.mlp": 93,
+        "blocks.blocks.5.mlp": 93,
+        "blocks.blocks.6.mlp": 93,
+        "blocks.blocks.7.mlp": 93
+      },
+      "peak_allocated_MiB": 1955.37109375,
+      "peak_reserved_MiB": 2128.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.1369585990905762e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.172325134277344e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.1444091796875e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "moe-capacity-4": {
+      "capacity": 4,
+      "objects": 186,
+      "frames": 37,
+      "calls": 56,
+      "actual_batch_sizes": {
+        "2": 19,
+        "4": 37
+      },
+      "maximum_actual_batch": 4,
+      "full_capacity_calls": 37,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 56,
+        "blocks.blocks.1.mlp": 56,
+        "blocks.blocks.2.mlp": 56,
+        "blocks.blocks.3.mlp": 56,
+        "blocks.blocks.4.mlp": 56,
+        "blocks.blocks.5.mlp": 56,
+        "blocks.blocks.6.mlp": 56,
+        "blocks.blocks.7.mlp": 56
+      },
+      "peak_allocated_MiB": 2066.123046875,
+      "peak_reserved_MiB": 2194.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.1369585990905762e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 1.1444091796875e-05,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.76837158203125e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "moe-capacity-8": {
+      "capacity": 8,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 2179.63671875,
+      "peak_reserved_MiB": 2294.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.448958396911621e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.52346420288086e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.76837158203125e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    },
+    "moe-capacity-16": {
+      "capacity": 16,
+      "objects": 186,
+      "frames": 37,
+      "calls": 37,
+      "actual_batch_sizes": {
+        "4": 18,
+        "6": 19
+      },
+      "maximum_actual_batch": 6,
+      "full_capacity_calls": 0,
+      "module_calls": {
+        "blocks.blocks.0.mlp": 37,
+        "blocks.blocks.1.mlp": 37,
+        "blocks.blocks.2.mlp": 37,
+        "blocks.blocks.3.mlp": 37,
+        "blocks.blocks.4.mlp": 37,
+        "blocks.blocks.5.mlp": 37,
+        "blocks.blocks.6.mlp": 37,
+        "blocks.blocks.7.mlp": 37
+      },
+      "peak_allocated_MiB": 2179.63671875,
+      "peak_reserved_MiB": 2294.0,
+      "memory_scope": "Torch preflight peak only; no TensorRT or warmed latency measurement",
+      "vs_own_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.448958396911621e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.470348358154297e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "vs_original_batch1": {
+        "passed": true,
+        "fields": {
+          "pred_affine": {
+            "passed": true,
+            "max_abs_difference": 8.52346420288086e-06,
+            "failed_object_indices": []
+          },
+          "pred_size": {
+            "passed": true,
+            "max_abs_difference": 4.76837158203125e-07,
+            "failed_object_indices": []
+          }
+        },
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "passed": true
+    }
+  },
+  "failures": [],
+  "energy": null,
+  "scope": "Batch compatibility and strict pose/size checks only; no timing, energy or new AUC measurement",
+  "frame_object_counts": {
+    "4": 18,
+    "6": 19
+  },
+  "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+  "packed_bytes": 268828672
+}

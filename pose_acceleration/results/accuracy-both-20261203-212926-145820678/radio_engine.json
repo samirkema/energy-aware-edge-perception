@@ -1,0 +1,35 @@
+{
+  "reference": "/home/user/projects/f2g_pose/outputs/radio-moe-ab-20261203-155406-856254026",
+  "engine": "/home/user/projects/f2g_pose/weights/radio-integration-cache/67e3a1644dbb750b59e5896f/radio.engine",
+  "engine_sha256": "7bf2654c747f1cd054e5459e7e4b06934f06790d6c8b40d2222a212d1010e54e",
+  "identity": {
+    "teammate_revision": "0f0df79dba96d814539da94820a08fd34e6ea0c1",
+    "exporter_sha256": "23e48c7d730c7e108215fe9a9c3ab38b568ce685218d4a199691ac71f531d65b",
+    "integration_sha256": "367f23db0384221d1bd6e188184a63ecd04f8b92f75eaf65a1afe9b53c8b4069",
+    "versions": {
+      "tensorrt": "10.9.0.34",
+      "onnx": "1.17.0",
+      "onnxruntime": "1.20.1"
+    },
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "radio_source_sha256": "67c7516d8d3cfa4b473ea4bdfb775ad05a830f789d9a0051b5999c5716d666e8",
+    "weights": {
+      "/home/user/projects/f2g_pose/weights/f2g-pose.pt": "bff06bd58a42fd805d8232f9ab7b4612b8eb833edf6b6cccd23e5040a8c9ca18",
+      "/home/user/projects/f2g_pose/weights/radio-v2.5-l_half.pth.tar": "50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1"
+    },
+    "image_size": 336,
+    "mode": "fp32",
+    "workspace_gb": 2.0,
+    "batch": 1,
+    "tf32": false,
+    "export_variant": "eager-attn"
+  },
+  "source": "/path/to/workspace/f2g-radio-update/0f0df79dba96-HeYYBAbg/source",
+  "scope": "Reused previously validated local FP32 engine; no export/build or timing claim"
+}

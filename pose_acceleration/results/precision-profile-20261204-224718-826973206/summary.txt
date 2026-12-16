@@ -1,0 +1,13 @@
+Component CUDA time per frame (ms), whole-frame batching + batched MoE, no prefetch
+
+component                  fp32     tf32     fp16    mixed
+radio                     162.5    118.9     31.7     32.4
+feature_lifting             4.3      4.1      4.3      4.3
+dgcnn                       8.1      7.4      8.0      8.1
+transformer_excl_moe        7.6      7.3      7.5      7.7
+moe                        16.3     15.6     16.3     16.5
+decoders                    0.4      0.4      0.3      0.4
+other_model                 2.2      2.1      2.1      2.1
+model                     201.5    155.8     70.2     71.4
+upload                      2.8      2.5      2.8      2.5
+RADIO share                 81%      76%      45%      45%

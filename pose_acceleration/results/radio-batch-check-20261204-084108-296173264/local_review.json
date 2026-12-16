@@ -1,0 +1,165 @@
+{
+  "status": "VERIFIED_REVIEW_RETAINED",
+  "strict_reports_recomputed": 35,
+  "failed_strict_reports": 21,
+  "failed_objects": {
+    "12": {
+      "class_label": 25,
+      "class_name": "chess",
+      "frame": "000000/000150_",
+      "mask_id": 1,
+      "object_id": "real-chess_001"
+    },
+    "137": {
+      "class_label": 17,
+      "class_name": "cake",
+      "frame": "000241/000500_",
+      "mask_id": 6,
+      "object_id": "real-cake_002"
+    }
+  },
+  "pose_difference_diagnostics": {
+    "radio-capacity-1": {
+      "rotation_degrees": {
+        "maximum": 0.47007631062940536,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008035595528781414,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.03711134195327759,
+        "worst_manifest_index": 12
+      }
+    },
+    "radio-capacity-2": {
+      "rotation_degrees": {
+        "maximum": 0.47006729411459997,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008036783896386623,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.03711879253387451,
+        "worst_manifest_index": 12
+      }
+    },
+    "radio-capacity-4": {
+      "rotation_degrees": {
+        "maximum": 0.4700180687426248,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008032435551285744,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.037103891372680664,
+        "worst_manifest_index": 12
+      }
+    },
+    "radio-capacity-8": {
+      "rotation_degrees": {
+        "maximum": 0.4700180687426248,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008032435551285744,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.037103891372680664,
+        "worst_manifest_index": 12
+      }
+    },
+    "radio-capacity-16": {
+      "rotation_degrees": {
+        "maximum": 0.4700180687426248,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008032435551285744,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.037103891372680664,
+        "worst_manifest_index": 12
+      }
+    },
+    "both-capacity-1": {
+      "rotation_degrees": {
+        "maximum": 0.4700594384727369,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008034407161176205,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.03711879253387451,
+        "worst_manifest_index": 12
+      }
+    },
+    "both-capacity-2": {
+      "rotation_degrees": {
+        "maximum": 0.001817565376677104,
+        "worst_manifest_index": 137
+      },
+      "translation_mm": {
+        "maximum": 0.00014057726366445422,
+        "worst_manifest_index": 143
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.00032782554626464844,
+        "worst_manifest_index": 168
+      }
+    },
+    "both-capacity-4": {
+      "rotation_degrees": {
+        "maximum": 0.4700180687426248,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008032435551285744,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.037103891372680664,
+        "worst_manifest_index": 12
+      }
+    },
+    "both-capacity-8": {
+      "rotation_degrees": {
+        "maximum": 0.4700180687426248,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008032435551285744,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.037103891372680664,
+        "worst_manifest_index": 12
+      }
+    },
+    "both-capacity-16": {
+      "rotation_degrees": {
+        "maximum": 0.4700180687426248,
+        "worst_manifest_index": 12
+      },
+      "translation_mm": {
+        "maximum": 0.008032435551285744,
+        "worst_manifest_index": 12
+      },
+      "size_max_axis_mm": {
+        "maximum": 0.037103891372680664,
+        "worst_manifest_index": 12
+      }
+    }
+  },
+  "feature_checks_recomputed": true,
+  "scope": "Raw predictions/features and call audits checked. No dataset AUC, timing or energy result; prior accepted engine remains distinct."
+}

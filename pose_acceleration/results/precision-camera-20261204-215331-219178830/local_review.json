@@ -1,0 +1,12 @@
+{
+  "run": "precision-camera-20261204-215331-219178830",
+  "passes": 48,
+  "all_clocks_ok": true,
+  "gates": true,
+  "highest_rate_kept_in_every_round": {
+    "C5": 4.0,
+    "C7": 5.5,
+    "C8": 6.0,
+    "C9": 6.0
+  }
+}

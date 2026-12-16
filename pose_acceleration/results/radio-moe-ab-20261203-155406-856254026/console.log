@@ -1,0 +1,64 @@
+Output: /home/user/projects/f2g_pose/outputs/radio-moe-ab-20261203-155406-856254026
+Recording versions and checkpoint hashes...
+Loading original F2G-Pose...
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Capturing original RADIO inputs and full predictions for three seeds...
+Exporting/checking teammate eager-attention ONNX (CPU validation can take several minutes)...
+Building/reusing the local TensorRT RADIO engine (FP16 mode is confined to RADIO)...
+Checking TensorRT features, MoE math and full predictions...
+[12/03/2026-15:54:42] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/03/2026-15:54:45] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/03/2026-15:54:47] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+All checks passed. Timing original / MoE-only / RADIO-only / both...
+round-01-original: 121.026 ms/object; clock check OK
+round-01-moe: 105.622 ms/object; clock check OK
+[12/03/2026-15:55:19] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-01-both: 65.510 ms/object; clock check OK
+[12/03/2026-15:55:30] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-01-radio: 79.358 ms/object; clock check OK
+round-02-moe: 104.997 ms/object; clock check OK
+[12/03/2026-15:55:56] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-02-radio: 79.602 ms/object; clock check OK
+round-02-original: 118.487 ms/object; clock check OK
+[12/03/2026-15:56:24] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-02-both: 65.043 ms/object; clock check OK
+[12/03/2026-15:56:35] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-03-radio: 78.754 ms/object; clock check OK
+[12/03/2026-15:56:48] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-03-both: 64.637 ms/object; clock check OK
+round-03-moe: 104.855 ms/object; clock check OK
+round-03-original: 118.380 ms/object; clock check OK
+[12/03/2026-15:57:27] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-04-both: 65.095 ms/object; clock check OK
+round-04-original: 118.025 ms/object; clock check OK
+[12/03/2026-15:57:53] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-04-radio: 78.200 ms/object; clock check OK
+round-04-moe: 103.942 ms/object; clock check OK
+components-original: 118.808 ms/object; clock check OK
+components-moe: 107.422 ms/object; clock check OK
+[12/03/2026-15:58:49] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+components-radio: 80.661 ms/object; clock check OK
+[12/03/2026-15:59:02] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+components-both: 65.996 ms/object; clock check OK
+
+F2G four-way comparison (RADIO TensorRT fp32, rest FP32)
+Checks: PASS_SANITY_ONLY; held-out accuracy remains unmeasured
+
+Variant      prediction ms   RADIO ms    MoE ms
+original          118.979     72.613    17.426
+moe               104.854     73.861     4.278
+radio              78.979     32.380    18.027
+both               65.071     32.890     4.521
+
+moe_vs_original: 1.132x median paired speedup
+radio_vs_original: 1.506x median paired speedup
+both_vs_original: 1.827x median paired speedup
+both_vs_radio: 1.215x median paired speedup
+both_vs_moe: 1.613x median paired speedup
+
+RADIO/MoE columns are separate diagnostic CUDA-event passes, including stream gaps.
+Engine build, weight packing and variant switching are outside warmed prediction timing.
+PyTorch peak allocation EXCLUDES TensorRT allocations. Device-used samples include driver/other processes and are not peaks.
+One repeated ROPE object, three sampling seeds, no labeled accuracy evaluation
+Saved comparison: /home/user/projects/f2g_pose/outputs/radio-moe-ab-20261203-155406-856254026

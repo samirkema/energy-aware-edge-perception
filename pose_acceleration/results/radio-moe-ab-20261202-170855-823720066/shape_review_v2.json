@@ -1,0 +1,672 @@
+{
+  "status": "OFFLINE_REVIEW; FP16 still fails seed 2",
+  "protocol": "radio_sanity_v2_bijective_shape",
+  "limits": {
+    "rotation_deg": 1.0,
+    "translation_mm": 1.0,
+    "size_max_mm": 1.0,
+    "shape_matched_rms_mm": 1.0
+  },
+  "input_file": "validation_predictions.npz",
+  "input_sha256": "fb84cb08c7abb0415476237d314f5a8973ddc591f81abf1835fe107c94ec8b0d",
+  "review_script_sha256": "07be19fd95d4a59157a092efe4c9d26e8aad004a54b94680037545311c5eff3c",
+  "note": "Post-diagnosis metric revision. Old indexed results retained; original run remains failed. No timing or ground-truth accuracy measured.",
+  "failed_comparisons": [
+    "radio_vs_original/seed=2",
+    "both_vs_moe/seed=2"
+  ],
+  "comparisons": {
+    "moe_vs_original/seed=0": {
+      "strict_passed": true,
+      "strict_fields": {
+        "rotation": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 3.1512423208478886e-08
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 1.4901161193847656e-08,
+          "rms": 1.2904784139758924e-08
+        },
+        "points_cam_m": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 1.2325125719384716e-08
+        }
+      },
+      "differences": {
+        "rotation_deg": 2.091309789151873e-06,
+        "translation_mm": 0.0,
+        "size_max_mm": 1.4901161193847656e-05,
+        "shape_rms_mm": 2.1347743955648236e-05,
+        "shape_max_mm": 6.322027276634104e-05
+      },
+      "sanity_passed": true,
+      "failed_sanity_fields": []
+    },
+    "both_vs_radio/seed=0": {
+      "strict_passed": true,
+      "strict_fields": {
+        "rotation": {
+          "passed": true,
+          "max_abs": 1.1920928955078125e-07,
+          "rms": 7.098717455047593e-08
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "points_cam_m": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 1.1021357116741095e-08
+        }
+      },
+      "differences": {
+        "rotation_deg": 8.365239156607497e-06,
+        "translation_mm": 0.0,
+        "size_max_mm": 0.0,
+        "shape_rms_mm": 1.9089550494556406e-05,
+        "shape_max_mm": 6.537857940340134e-05
+      },
+      "sanity_passed": true,
+      "failed_sanity_fields": []
+    },
+    "radio_vs_original/seed=0": {
+      "strict_passed": false,
+      "strict_fields": {
+        "rotation": {
+          "passed": false,
+          "max_abs": 0.0008398294448852539,
+          "rms": 0.000562306592146573
+        },
+        "translation_m": {
+          "passed": false,
+          "max_abs": 4.665553569793701e-05,
+          "rms": 2.723604449493896e-05
+        },
+        "size_m": {
+          "passed": false,
+          "max_abs": 3.4615397453308105e-05,
+          "rms": 2.619651967923566e-05
+        },
+        "points_cam_m": {
+          "passed": false,
+          "max_abs": 0.07296893000602722,
+          "rms": 0.011172663618031157
+        }
+      },
+      "differences": {
+        "rotation_deg": 0.06834426716675364,
+        "translation_mm": 0.047174212862440904,
+        "size_max_mm": 0.034615397453308105,
+        "shape_rms_mm": 19.35162104230628,
+        "shape_max_mm": 85.25978594931767
+      },
+      "sanity_passed": false,
+      "failed_sanity_fields": [
+        "shape_rms_mm"
+      ],
+      "point_set_diagnostics": {
+        "actual_to_reference_rms_mm": 0.06704978317788113,
+        "reference_to_actual_rms_mm": 0.06704978317788113,
+        "symmetric_rms_mm": 0.06704978317788113,
+        "symmetric_mean_mm": 0.055039778440170516,
+        "hausdorff_mm": 0.20398000183394926,
+        "actual_to_reference_p95_mm": 0.12614449942975178,
+        "reference_to_actual_p95_mm": 0.12614449942975178,
+        "backend": "scipy.cKDTree",
+        "diagnostic_only": true
+      },
+      "radio_sanity_v2": {
+        "protocol": "radio_sanity_v2_bijective_shape",
+        "passed": true,
+        "failed_fields": [],
+        "differences": {
+          "rotation_deg": 0.06834426716675364,
+          "translation_mm": 0.047174212862440904,
+          "size_max_mm": 0.034615397453308105,
+          "shape_matched_rms_mm": 0.06704978317788113
+        },
+        "shape_matching": {
+          "shape_matched_rms_mm": 0.06704978317788113,
+          "shape_matched_max_mm": 0.20398000183394926,
+          "shape_matched_p95_mm": 0.12614449942975178,
+          "matched_points_over_1mm": 0,
+          "points": 2048,
+          "reordered_matches": 292,
+          "method": "minimum sum of squared distances, one-to-one, camera frame, no alignment"
+        },
+        "limits": {
+          "rotation_deg": 1.0,
+          "translation_mm": 1.0,
+          "size_max_mm": 1.0,
+          "shape_matched_rms_mm": 1.0
+        },
+        "note": "Criterion revised after point-order diagnosis; not independent accuracy validation."
+      }
+    },
+    "both_vs_moe/seed=0": {
+      "strict_passed": false,
+      "strict_fields": {
+        "rotation": {
+          "passed": false,
+          "max_abs": 0.0008398294448852539,
+          "rms": 0.0005623271234283852
+        },
+        "translation_m": {
+          "passed": false,
+          "max_abs": 4.665553569793701e-05,
+          "rms": 2.723604449493896e-05
+        },
+        "size_m": {
+          "passed": false,
+          "max_abs": 3.460049629211426e-05,
+          "rms": 2.6183737764299064e-05
+        },
+        "points_cam_m": {
+          "passed": false,
+          "max_abs": 0.07296893000602722,
+          "rms": 0.011172664456405614
+        }
+      },
+      "differences": {
+        "rotation_deg": 0.06834676319192157,
+        "translation_mm": 0.047174212862440904,
+        "size_max_mm": 0.03460049629211426,
+        "shape_rms_mm": 19.35162249441343,
+        "shape_max_mm": 85.25980473280933
+      },
+      "sanity_passed": false,
+      "failed_sanity_fields": [
+        "shape_rms_mm"
+      ],
+      "point_set_diagnostics": {
+        "actual_to_reference_rms_mm": 0.06704880602486618,
+        "reference_to_actual_rms_mm": 0.06704880602486618,
+        "symmetric_rms_mm": 0.06704880602486618,
+        "symmetric_mean_mm": 0.055038734231710726,
+        "hausdorff_mm": 0.20398959039073586,
+        "actual_to_reference_p95_mm": 0.12610894986730445,
+        "reference_to_actual_p95_mm": 0.12610894986730445,
+        "backend": "scipy.cKDTree",
+        "diagnostic_only": true
+      },
+      "radio_sanity_v2": {
+        "protocol": "radio_sanity_v2_bijective_shape",
+        "passed": true,
+        "failed_fields": [],
+        "differences": {
+          "rotation_deg": 0.06834676319192157,
+          "translation_mm": 0.047174212862440904,
+          "size_max_mm": 0.03460049629211426,
+          "shape_matched_rms_mm": 0.06704880602486618
+        },
+        "shape_matching": {
+          "shape_matched_rms_mm": 0.06704880602486618,
+          "shape_matched_max_mm": 0.20398959039073586,
+          "shape_matched_p95_mm": 0.12610894986730445,
+          "matched_points_over_1mm": 0,
+          "points": 2048,
+          "reordered_matches": 292,
+          "method": "minimum sum of squared distances, one-to-one, camera frame, no alignment"
+        },
+        "limits": {
+          "rotation_deg": 1.0,
+          "translation_mm": 1.0,
+          "size_max_mm": 1.0,
+          "shape_matched_rms_mm": 1.0
+        },
+        "note": "Criterion revised after point-order diagnosis; not independent accuracy validation."
+      }
+    },
+    "moe_vs_original/seed=1": {
+      "strict_passed": true,
+      "strict_fields": {
+        "rotation": {
+          "passed": true,
+          "max_abs": 1.7881393432617188e-07,
+          "rms": 1.0287918238445112e-07
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 1.862645149230957e-09,
+          "rms": 1.0753986783132436e-09
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 1.4901161193847656e-08,
+          "rms": 8.603189426505949e-09
+        },
+        "points_cam_m": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 1.0593494448589727e-08
+        }
+      },
+      "differences": {
+        "rotation_deg": 1.2013660097101191e-05,
+        "translation_mm": 1.862645149230957e-06,
+        "size_max_mm": 1.4901161193847656e-05,
+        "shape_rms_mm": 1.8348470614656255e-05,
+        "shape_max_mm": 6.244724472701629e-05
+      },
+      "sanity_passed": true,
+      "failed_sanity_fields": []
+    },
+    "both_vs_radio/seed=1": {
+      "strict_passed": true,
+      "strict_fields": {
+        "rotation": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 2.9802322387695312e-08
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 1.862645149230957e-09,
+          "rms": 1.0753986783132436e-09
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "points_cam_m": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 1.1628992592239405e-08
+        }
+      },
+      "differences": {
+        "rotation_deg": 0.0,
+        "translation_mm": 1.862645149230957e-06,
+        "size_max_mm": 0.0,
+        "shape_rms_mm": 2.0142006010600754e-05,
+        "shape_max_mm": 6.322027276634104e-05
+      },
+      "sanity_passed": true,
+      "failed_sanity_fields": []
+    },
+    "radio_vs_original/seed=1": {
+      "strict_passed": false,
+      "strict_fields": {
+        "rotation": {
+          "passed": false,
+          "max_abs": 0.00034672021865844727,
+          "rms": 0.00023016408208168706
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 1.0788440704345703e-05,
+          "rms": 7.478997556919059e-06
+        },
+        "size_m": {
+          "passed": false,
+          "max_abs": 3.0621886253356934e-05,
+          "rms": 2.400873693489475e-05
+        },
+        "points_cam_m": {
+          "passed": false,
+          "max_abs": 0.06738203763961792,
+          "rms": 0.006458410489361219
+        }
+      },
+      "differences": {
+        "rotation_deg": 0.02797476427328653,
+        "translation_mm": 0.012954003758267316,
+        "size_max_mm": 0.030621886253356934,
+        "shape_rms_mm": 11.186295103709407,
+        "shape_max_mm": 83.86162215138471
+      },
+      "sanity_passed": false,
+      "failed_sanity_fields": [
+        "shape_rms_mm"
+      ],
+      "point_set_diagnostics": {
+        "actual_to_reference_rms_mm": 0.012527445978476737,
+        "reference_to_actual_rms_mm": 0.012527445978476737,
+        "symmetric_rms_mm": 0.012527445978476737,
+        "symmetric_mean_mm": 0.010152171669377107,
+        "hausdorff_mm": 0.044141588505757126,
+        "actual_to_reference_p95_mm": 0.023044518323461913,
+        "reference_to_actual_p95_mm": 0.023044518323461913,
+        "backend": "scipy.cKDTree",
+        "diagnostic_only": true
+      },
+      "radio_sanity_v2": {
+        "protocol": "radio_sanity_v2_bijective_shape",
+        "passed": true,
+        "failed_fields": [],
+        "differences": {
+          "rotation_deg": 0.02797476427328653,
+          "translation_mm": 0.012954003758267316,
+          "size_max_mm": 0.030621886253356934,
+          "shape_matched_rms_mm": 0.012527445978476737
+        },
+        "shape_matching": {
+          "shape_matched_rms_mm": 0.012527445978476737,
+          "shape_matched_max_mm": 0.044141588505757126,
+          "shape_matched_p95_mm": 0.023044518323461913,
+          "matched_points_over_1mm": 0,
+          "points": 2048,
+          "reordered_matches": 136,
+          "method": "minimum sum of squared distances, one-to-one, camera frame, no alignment"
+        },
+        "limits": {
+          "rotation_deg": 1.0,
+          "translation_mm": 1.0,
+          "size_max_mm": 1.0,
+          "shape_matched_rms_mm": 1.0
+        },
+        "note": "Criterion revised after point-order diagnosis; not independent accuracy validation."
+      }
+    },
+    "both_vs_moe/seed=1": {
+      "strict_passed": false,
+      "strict_fields": {
+        "rotation": {
+          "passed": false,
+          "max_abs": 0.00034683942794799805,
+          "rms": 0.00023025498499447113
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 1.0788440704345703e-05,
+          "rms": 7.478997556919059e-06
+        },
+        "size_m": {
+          "passed": false,
+          "max_abs": 3.0606985092163086e-05,
+          "rms": 2.400240242382209e-05
+        },
+        "points_cam_m": {
+          "passed": false,
+          "max_abs": 0.06738203763961792,
+          "rms": 0.006458410501839086
+        }
+      },
+      "differences": {
+        "rotation_deg": 0.02798581361489988,
+        "translation_mm": 0.012954003758267316,
+        "size_max_mm": 0.030606985092163086,
+        "shape_rms_mm": 11.186295125321706,
+        "shape_max_mm": 83.8616245462447
+      },
+      "sanity_passed": false,
+      "failed_sanity_fields": [
+        "shape_rms_mm"
+      ],
+      "point_set_diagnostics": {
+        "actual_to_reference_rms_mm": 0.012528012909675763,
+        "reference_to_actual_rms_mm": 0.012528012909675763,
+        "symmetric_rms_mm": 0.012528012909675763,
+        "symmetric_mean_mm": 0.0101526406990958,
+        "hausdorff_mm": 0.04415250522409551,
+        "actual_to_reference_p95_mm": 0.023040149117497053,
+        "reference_to_actual_p95_mm": 0.023040149117497053,
+        "backend": "scipy.cKDTree",
+        "diagnostic_only": true
+      },
+      "radio_sanity_v2": {
+        "protocol": "radio_sanity_v2_bijective_shape",
+        "passed": true,
+        "failed_fields": [],
+        "differences": {
+          "rotation_deg": 0.02798581361489988,
+          "translation_mm": 0.012954003758267316,
+          "size_max_mm": 0.030606985092163086,
+          "shape_matched_rms_mm": 0.012528012909675763
+        },
+        "shape_matching": {
+          "shape_matched_rms_mm": 0.012528012909675763,
+          "shape_matched_max_mm": 0.04415250522409551,
+          "shape_matched_p95_mm": 0.023040149117497053,
+          "matched_points_over_1mm": 0,
+          "points": 2048,
+          "reordered_matches": 136,
+          "method": "minimum sum of squared distances, one-to-one, camera frame, no alignment"
+        },
+        "limits": {
+          "rotation_deg": 1.0,
+          "translation_mm": 1.0,
+          "size_max_mm": 1.0,
+          "shape_matched_rms_mm": 1.0
+        },
+        "note": "Criterion revised after point-order diagnosis; not independent accuracy validation."
+      }
+    },
+    "moe_vs_original/seed=2": {
+      "strict_passed": true,
+      "strict_fields": {
+        "rotation": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 4.3585719602267554e-08
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "points_cam_m": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 1.171091390185359e-08
+        }
+      },
+      "differences": {
+        "rotation_deg": 2.9575586669421963e-06,
+        "translation_mm": 0.0,
+        "size_max_mm": 0.0,
+        "shape_rms_mm": 2.0283897881075102e-05,
+        "shape_max_mm": 6.664001874625056e-05
+      },
+      "sanity_passed": true,
+      "failed_sanity_fields": []
+    },
+    "both_vs_radio/seed=2": {
+      "strict_passed": true,
+      "strict_fields": {
+        "rotation": {
+          "passed": true,
+          "max_abs": 1.1920928955078125e-07,
+          "rms": 9.158794539464402e-08
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "points_cam_m": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08,
+          "rms": 1.0134521839389208e-08
+        }
+      },
+      "differences": {
+        "rotation_deg": 1.0316186218701491e-05,
+        "translation_mm": 0.0,
+        "size_max_mm": 0.0,
+        "shape_rms_mm": 1.75535067362385e-05,
+        "shape_max_mm": 6.322027276634104e-05
+      },
+      "sanity_passed": true,
+      "failed_sanity_fields": []
+    },
+    "radio_vs_original/seed=2": {
+      "strict_passed": false,
+      "strict_fields": {
+        "rotation": {
+          "passed": false,
+          "max_abs": 0.00035356730222702026,
+          "rms": 0.0001739046279223501
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 5.0961971282958984e-06,
+          "rms": 3.4985857785852783e-06
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 6.109476089477539e-06,
+          "rms": 4.75301884904891e-06
+        },
+        "points_cam_m": {
+          "passed": false,
+          "max_abs": 0.06949064135551453,
+          "rms": 0.004557817008719077
+        }
+      },
+      "differences": {
+        "rotation_deg": 0.021136838845557664,
+        "translation_mm": 0.00605972832314762,
+        "size_max_mm": 0.006109476089477539,
+        "shape_rms_mm": 7.894370630703042,
+        "shape_max_mm": 76.19046102846522
+      },
+      "sanity_passed": false,
+      "failed_sanity_fields": [
+        "shape_rms_mm"
+      ],
+      "point_set_diagnostics": {
+        "actual_to_reference_rms_mm": 0.17386681964523398,
+        "reference_to_actual_rms_mm": 0.24203013005407806,
+        "symmetric_rms_mm": 0.21072286874891186,
+        "symmetric_mean_mm": 0.021557628492443078,
+        "hausdorff_mm": 7.099920693598871,
+        "actual_to_reference_p95_mm": 0.02557905222981935,
+        "reference_to_actual_p95_mm": 0.02557905222981935,
+        "backend": "scipy.cKDTree",
+        "diagnostic_only": true
+      },
+      "radio_sanity_v2": {
+        "protocol": "radio_sanity_v2_bijective_shape",
+        "passed": false,
+        "failed_fields": [
+          "shape_matched_rms_mm"
+        ],
+        "differences": {
+          "rotation_deg": 0.021136838845557664,
+          "translation_mm": 0.00605972832314762,
+          "size_max_mm": 0.006109476089477539,
+          "shape_matched_rms_mm": 1.008126034926986
+        },
+        "shape_matching": {
+          "shape_matched_rms_mm": 1.008126034926986,
+          "shape_matched_max_mm": 8.089157318101142,
+          "shape_matched_p95_mm": 2.7210591426949025,
+          "matched_points_over_1mm": 157,
+          "points": 2048,
+          "reordered_matches": 212,
+          "method": "minimum sum of squared distances, one-to-one, camera frame, no alignment"
+        },
+        "limits": {
+          "rotation_deg": 1.0,
+          "translation_mm": 1.0,
+          "size_max_mm": 1.0,
+          "shape_matched_rms_mm": 1.0
+        },
+        "note": "Criterion revised after point-order diagnosis; not independent accuracy validation."
+      }
+    },
+    "both_vs_moe/seed=2": {
+      "strict_passed": false,
+      "strict_fields": {
+        "rotation": {
+          "passed": false,
+          "max_abs": 0.0003536120057106018,
+          "rms": 0.0001739073919281865
+        },
+        "translation_m": {
+          "passed": true,
+          "max_abs": 5.0961971282958984e-06,
+          "rms": 3.4985857785852783e-06
+        },
+        "size_m": {
+          "passed": true,
+          "max_abs": 6.109476089477539e-06,
+          "rms": 4.75301884904891e-06
+        },
+        "points_cam_m": {
+          "passed": false,
+          "max_abs": 0.06949064135551453,
+          "rms": 0.0045578168025099414
+        }
+      },
+      "differences": {
+        "rotation_deg": 0.02113717391091477,
+        "translation_mm": 0.00605972832314762,
+        "size_max_mm": 0.006109476089477539,
+        "shape_rms_mm": 7.8943702735383425,
+        "shape_max_mm": 76.1904421474192
+      },
+      "sanity_passed": false,
+      "failed_sanity_fields": [
+        "shape_rms_mm"
+      ],
+      "point_set_diagnostics": {
+        "actual_to_reference_rms_mm": 0.1738668631333225,
+        "reference_to_actual_rms_mm": 0.24202974362510876,
+        "symmetric_rms_mm": 0.2107226647694279,
+        "symmetric_mean_mm": 0.02155751108932121,
+        "hausdorff_mm": 7.099897822184446,
+        "actual_to_reference_p95_mm": 0.025577519986573045,
+        "reference_to_actual_p95_mm": 0.025577519986573045,
+        "backend": "scipy.cKDTree",
+        "diagnostic_only": true
+      },
+      "radio_sanity_v2": {
+        "protocol": "radio_sanity_v2_bijective_shape",
+        "passed": false,
+        "failed_fields": [
+          "shape_matched_rms_mm"
+        ],
+        "differences": {
+          "rotation_deg": 0.02113717391091477,
+          "translation_mm": 0.00605972832314762,
+          "size_max_mm": 0.006109476089477539,
+          "shape_matched_rms_mm": 1.0081255601613262
+        },
+        "shape_matching": {
+          "shape_matched_rms_mm": 1.0081255601613262,
+          "shape_matched_max_mm": 8.08914552746022,
+          "shape_matched_p95_mm": 2.7210587455989335,
+          "matched_points_over_1mm": 157,
+          "points": 2048,
+          "reordered_matches": 212,
+          "method": "minimum sum of squared distances, one-to-one, camera frame, no alignment"
+        },
+        "limits": {
+          "rotation_deg": 1.0,
+          "translation_mm": 1.0,
+          "size_max_mm": 1.0,
+          "shape_matched_rms_mm": 1.0
+        },
+        "note": "Criterion revised after point-order diagnosis; not independent accuracy validation."
+      }
+    }
+  }
+}

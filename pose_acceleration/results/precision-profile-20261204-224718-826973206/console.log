@@ -1,0 +1,28 @@
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading F2G and preparing the 186 observations (untimed)...
+fp32: reproduction check, warmup, then 2 profiled sweeps...
+[12/04/2026-22:48:01] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+fp32: model 201.5 ms/frame, RADIO 162.5 (81%), rest 39.0
+tf32: reproduction check, warmup, then 2 profiled sweeps...
+[12/04/2026-22:48:34] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+tf32: model 155.8 ms/frame, RADIO 118.9 (76%), rest 36.9
+fp16: reproduction check, warmup, then 2 profiled sweeps...
+[12/04/2026-22:48:54] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+fp16: model 70.2 ms/frame, RADIO 31.7 (45%), rest 38.5
+mixed: reproduction check, warmup, then 2 profiled sweeps...
+[12/04/2026-22:49:04] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+mixed: model 71.4 ms/frame, RADIO 32.4 (45%), rest 39.0
+Component CUDA time per frame (ms), whole-frame batching + batched MoE, no prefetch
+
+component                  fp32     tf32     fp16    mixed
+radio                     162.5    118.9     31.7     32.4
+feature_lifting             4.3      4.1      4.3      4.3
+dgcnn                       8.1      7.4      8.0      8.1
+transformer_excl_moe        7.6      7.3      7.5      7.7
+moe                        16.3     15.6     16.3     16.5
+decoders                    0.4      0.4      0.3      0.4
+other_model                 2.2      2.1      2.1      2.1
+model                     201.5    155.8     70.2     71.4
+upload                      2.8      2.5      2.8      2.5
+RADIO share                 81%      76%      45%      45%

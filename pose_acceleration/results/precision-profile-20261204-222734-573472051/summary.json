@@ -1,0 +1,7 @@
+{
+  "status": "FAILED",
+  "engines": {},
+  "scope": "Diagnostic component CUDA events, batched final configuration, no prefetch",
+  "error": "RuntimeError('Expected model ranges were not called: upload')",
+  "traceback": "Traceback (most recent call last):\n  File \"/path/to/workspace/scripts/profile_f2g_precision_components.py\", line 99, in main\n    gpu = ranges.collect()\n  File \"/path/to/workspace/scripts/profile_f2g_original.py\", line 292, in collect\n    super().collect()\n  File \"/path/to/workspace/scripts/profile_f2g_original.py\", line 252, in collect\n    return stage_values(self.gpu)\n  File \"/path/to/workspace/scripts/profile_f2g_original.py\", line 139, in stage_values\n    raise RuntimeError(\"Expected model ranges were not called: \" + \", \".join(missing))\nRuntimeError: Expected model ranges were not called: upload\n"
+}

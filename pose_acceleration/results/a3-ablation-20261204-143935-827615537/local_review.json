@@ -1,0 +1,47 @@
+{
+  "run": "a3-ablation-20261204-143935-827615537",
+  "exit_code": "0",
+  "status": "COMPLETE",
+  "passes": 49,
+  "all_pass_clocks_ok": true,
+  "host_clock_report": "host-clock-repeat-20261204T063935-459938Z.json",
+  "host_clock_status": "PASS_RELATIVE",
+  "host_workload_exit": 0,
+  "correctness_all_passed": true,
+  "correctness_conditions": 7,
+  "speedup_vs_C0_range_over_rounds": {
+    "C0": [
+      1.0,
+      1.0
+    ],
+    "C1": [
+      1.5,
+      1.587
+    ],
+    "C2": [
+      1.809,
+      1.922
+    ],
+    "C3": [
+      2.075,
+      2.166
+    ],
+    "C4": [
+      2.657,
+      2.756
+    ],
+    "C5": [
+      2.697,
+      2.751
+    ],
+    "C6": [
+      1.127,
+      1.152
+    ]
+  },
+  "recompute_issues": [],
+  "script_hashes_match_provenance": true,
+  "memory_note": "INVALID for C1-C5: peak_allocated_MiB was read after leaving the condition context, whose exit moves PyTorch RADIO back to the GPU (constant 1585 MiB). C0 (1641) and C6 (1898) are valid. Use I05 Torch peaks (678 batch 1, 958 whole frame) for TensorRT conditions. Fixed in the script afterwards; timing is unaffected (read after timing).",
+  "power": "AC throughout",
+  "scope": "Pose/size only; no energy; C3-C5 use the numerical-REVIEW batch engine"
+}

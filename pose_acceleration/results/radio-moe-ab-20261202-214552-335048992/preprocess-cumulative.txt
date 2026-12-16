@@ -1,0 +1,68 @@
+         5480 function calls in 0.137 seconds
+
+   Ordered by: cumulative time
+   List reduced from 173 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       10    0.000    0.000    0.137    0.014 /path/to/workspace/scripts/profile_f2g_original.py:227(measured)
+       10    0.000    0.000    0.137    0.014 /path/to/workspace/scripts/profile_f2g_original.py:278(same_stream)
+       10    0.000    0.000    0.137    0.014 /home/user/projects/f2g_pose/src/f2g_pose/estimator.py:42(preprocess)
+       10    0.021    0.002    0.137    0.014 /home/user/projects/f2g_pose/src/f2g_pose/preprocess.py:65(prepare)
+       10    0.068    0.007    0.068    0.007 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/scipy/spatial/_kdtree.py:363(query)
+       10    0.003    0.000    0.013    0.001 /home/user/projects/f2g_pose/src/f2g_pose/preprocess.py:37(validate)
+       40    0.000    0.000    0.011    0.000 /home/user/projects/f2g_pose/src/f2g_pose/preprocess.py:79(crop)
+       40    0.000    0.000    0.011    0.000 /home/user/projects/f2g_pose/src/f2g_pose/crop.py:86(crop_resize_by_warp_affine)
+       40    0.009    0.000    0.009    0.000 {warpAffine}
+       10    0.000    0.000    0.006    0.001 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_arraysetops_impl.py:1018(isin)
+       10    0.006    0.001    0.006    0.001 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_arraysetops_impl.py:865(_in1d)
+       20    0.005    0.000    0.005    0.000 /home/user/projects/f2g_pose/src/f2g_pose/preprocess.py:60(sample_indices)
+      110    0.005    0.000    0.005    0.000 {method 'astype' of 'numpy.ndarray' objects}
+       40    0.004    0.000    0.004    0.000 {resize}
+      270    0.003    0.000    0.003    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       10    0.002    0.000    0.003    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/scipy/spatial/_kdtree.py:353(__init__)
+       10    0.000    0.000    0.003    0.000 /home/user/projects/f2g_pose/src/f2g_pose/crop.py:11(get_2d_coord_np)
+       40    0.001    0.000    0.002    0.000 /home/user/projects/f2g_pose/src/f2g_pose/crop.py:99(get_affine_transform)
+       30    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py:119(_mean)
+       10    0.001    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/shape_base.py:377(stack)
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py:5077(meshgrid)
+       20    0.000    0.000    0.001    0.000 {method 'mean' of 'numpy.ndarray' objects}
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py:3870(median)
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py:3788(_ureduce)
+       20    0.000    0.000    0.001    0.000 {method 'sum' of 'numpy.ndarray' objects}
+       20    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py:51(_sum)
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py:3965(_median)
+      120    0.001    0.000    0.001    0.000 {built-in method numpy.asarray}
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/src/f2g_pose/preprocess.py:25(intrinsics_matrix)
+       60    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:69(_wrapreduction)
+       50    0.001    0.000    0.001    0.000 {method 'copy' of 'numpy.ndarray' objects}
+       30    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py:5231(<genexpr>)
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py:2253(allclose)
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/src/f2g_pose/crop.py:145(get_bbox)
+       20    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/function_base.py:25(linspace)
+       10    0.000    0.000    0.001    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numeric.py:2349(isclose)
+       10    0.000    0.000    0.000    0.000 {method 'std' of 'numpy.ndarray' objects}
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py:225(_std)
+       30    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:51(_wrapfunc)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py:495(broadcast_arrays)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py:153(_var)
+       40    0.000    0.000    0.000    0.000 {getAffineTransform}
+       50    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py:68(_all)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:758(partition)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py:560(<listcomp>)
+       10    0.000    0.000    0.000    0.000 {method 'partition' of 'numpy.ndarray' objects}
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:3203(amax)
+       20    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py:350(_broadcast_to)
+       30    0.000    0.000    0.000    0.000 {method 'all' of 'numpy.ndarray' objects}
+       20    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:215(reshape)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:3347(amin)
+       40    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/src/f2g_pose/crop.py:134(get_dir)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_ufunc_config.py:465(inner)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:3783(mean)
+       20    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:41(_wrapit)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py:2250(clip)
+       10    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/lib/_utils_impl.py:644(_median_nancheck)
+       80    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/src/f2g_pose/crop.py:141(get_3rd_point)
+       40    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py:77(_count_reduce_items)
+       40    0.000    0.000    0.000    0.000 /home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/numpy/_core/numerictypes.py:471(issubdtype)
+
+

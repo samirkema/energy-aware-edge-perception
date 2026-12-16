@@ -1,0 +1,115 @@
+test_clock_agreement (__main__.BatchPerfTests) ... ok
+test_configurations_require_capacity1_and_limit_batch1_engine (__main__.BatchPerfTests) ... ok
+test_describe (__main__.BatchPerfTests) ... ok
+test_identical_whole_frame_plans_are_aliased (__main__.BatchPerfTests) ... ok
+test_round_schedule_balances_variant_position_and_capacity_direction (__main__.BatchPerfTests) ... ok
+test_summary_uses_same_round_paired_throughput_ratios (__main__.BatchPerfTests) ... ok
+test_frame_chunks_cover_each_object_once_in_frame_order (__main__.FramePlanTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.063s
+
+OK
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading F2G and preloading 37 frames into RAM (untimed)...
+Configurations: [('original', 1), ('original', 2), ('original', 4), ('original', 8), ('moe', 1), ('moe', 2), ('moe', 4), ('moe', 8), ('both', 1), ('both', 2), ('both', 4), ('both', 8), ('both-b1', 1)]; identical plans skipped: none
+original/capacity-1: reproduction check PASS
+round-1/original/capacity-1: 8.83 objects/s, 569.20 ms/frame, clock OK
+original/capacity-2: reproduction check PASS
+round-1/original/capacity-2: 8.40 objects/s, 598.69 ms/frame, clock OK
+original/capacity-4: reproduction check PASS
+round-1/original/capacity-4: 8.60 objects/s, 584.48 ms/frame, clock OK
+original/capacity-8: reproduction check PASS
+round-1/original/capacity-8: 8.52 objects/s, 590.04 ms/frame, clock OK
+moe/capacity-1: reproduction check PASS
+round-1/moe/capacity-1: 10.04 objects/s, 500.48 ms/frame, clock OK
+moe/capacity-2: reproduction check PASS
+round-1/moe/capacity-2: 8.86 objects/s, 567.23 ms/frame, clock OK
+moe/capacity-4: reproduction check PASS
+round-1/moe/capacity-4: 8.93 objects/s, 562.96 ms/frame, clock OK
+moe/capacity-8: reproduction check PASS
+round-1/moe/capacity-8: 8.86 objects/s, 567.11 ms/frame, clock OK
+[12/04/2026-12:28:20] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+both/capacity-1: reproduction check PASS
+round-1/both/capacity-1: 16.01 objects/s, 313.85 ms/frame, clock OK
+both/capacity-2: reproduction check PASS
+round-1/both/capacity-2: 17.60 objects/s, 285.65 ms/frame, clock OK
+both/capacity-4: reproduction check PASS
+round-1/both/capacity-4: 18.37 objects/s, 273.57 ms/frame, clock OK
+both/capacity-8: reproduction check PASS
+round-1/both/capacity-8: 18.66 objects/s, 269.33 ms/frame, clock OK
+[12/04/2026-12:30:43] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+both-b1/capacity-1: reproduction check PASS
+round-1/both-b1/capacity-1: 16.54 objects/s, 303.91 ms/frame, clock OK
+round-2/moe/capacity-8: 8.89 objects/s, 565.34 ms/frame, clock OK
+round-2/moe/capacity-4: 8.91 objects/s, 564.01 ms/frame, clock OK
+round-2/moe/capacity-2: 8.85 objects/s, 567.86 ms/frame, clock OK
+round-2/moe/capacity-1: 10.05 objects/s, 500.09 ms/frame, clock OK
+[12/04/2026-12:35:33] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/both/capacity-8: 18.78 objects/s, 267.60 ms/frame, clock OK
+round-2/both/capacity-4: 18.47 objects/s, 272.13 ms/frame, clock OK
+round-2/both/capacity-2: 17.67 objects/s, 284.35 ms/frame, clock OK
+round-2/both/capacity-1: 16.07 objects/s, 312.76 ms/frame, clock OK
+[12/04/2026-12:37:46] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/both-b1/capacity-1: 16.68 objects/s, 301.33 ms/frame, clock OK
+round-2/original/capacity-8: 8.59 objects/s, 585.20 ms/frame, clock OK
+round-2/original/capacity-4: 8.63 objects/s, 582.46 ms/frame, clock OK
+round-2/original/capacity-2: 8.41 objects/s, 598.04 ms/frame, clock OK
+round-2/original/capacity-1: 8.82 objects/s, 570.18 ms/frame, clock OK
+[12/04/2026-12:42:45] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-3/both/capacity-1: 15.97 objects/s, 314.68 ms/frame, clock OK
+round-3/both/capacity-2: 17.63 objects/s, 285.03 ms/frame, clock OK
+round-3/both/capacity-4: 18.55 objects/s, 270.98 ms/frame, clock OK
+round-3/both/capacity-8: 18.80 objects/s, 267.29 ms/frame, clock OK
+[12/04/2026-12:44:57] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-3/both-b1/capacity-1: 16.79 objects/s, 299.40 ms/frame, clock OK
+round-3/original/capacity-1: 8.87 objects/s, 566.88 ms/frame, clock OK
+round-3/original/capacity-2: 8.40 objects/s, 598.74 ms/frame, clock OK
+round-3/original/capacity-4: 8.66 objects/s, 580.62 ms/frame, clock OK
+round-3/original/capacity-8: 8.58 objects/s, 585.65 ms/frame, clock OK
+round-3/moe/capacity-1: 10.01 objects/s, 502.31 ms/frame, clock OK
+round-3/moe/capacity-2: 8.85 objects/s, 568.14 ms/frame, clock OK
+round-3/moe/capacity-4: 8.91 objects/s, 563.83 ms/frame, clock OK
+round-3/moe/capacity-8: 8.86 objects/s, 567.06 ms/frame, clock OK
+[12/04/2026-12:53:56] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-4/both-b1/capacity-1: 16.71 objects/s, 300.78 ms/frame, clock OK
+round-4/original/capacity-8: 8.58 objects/s, 585.49 ms/frame, clock OK
+round-4/original/capacity-4: 8.64 objects/s, 581.75 ms/frame, clock OK
+round-4/original/capacity-2: 8.40 objects/s, 598.27 ms/frame, clock OK
+round-4/original/capacity-1: 8.81 objects/s, 570.53 ms/frame, clock OK
+round-4/moe/capacity-8: 8.89 objects/s, 565.39 ms/frame, clock OK
+round-4/moe/capacity-4: 8.91 objects/s, 564.27 ms/frame, clock OK
+round-4/moe/capacity-2: 8.83 objects/s, 569.22 ms/frame, clock OK
+round-4/moe/capacity-1: 10.02 objects/s, 501.48 ms/frame, clock OK
+[12/04/2026-13:02:57] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-4/both/capacity-8: 18.77 objects/s, 267.76 ms/frame, clock OK
+round-4/both/capacity-4: 18.41 objects/s, 272.99 ms/frame, clock OK
+round-4/both/capacity-2: 17.60 objects/s, 285.54 ms/frame, clock OK
+round-4/both/capacity-1: 16.07 objects/s, 312.69 ms/frame, clock OK
+Same-frame batching latency/throughput (pose/size, FP32, TF32 off)
+objects/s and speedup: median over rounds; latency: pooled frames (mean / p95 ms)
+
+configuration                   sizes    obj/s  x own c1 x orig c1  frame ms      p95   GPU ms  obj done  TorchMiB
+original/capacity-1             1x186     8.82     1.000     1.000    569.20   699.92   504.53    380.65    1641.3
+original/capacity-2              2x93     8.40     0.952     0.952    598.43   725.20   534.54    450.90    1698.5
+original/capacity-4         2x19+4x37     8.64     0.978     0.978    582.33   706.06   518.08    519.11    1810.4
+original/capacity-8         4x18+6x19     8.58     0.971     0.971    586.59   715.53   522.12    611.28    1923.4
+moe/capacity-1                  1x186    10.03     1.000     1.137    501.09   604.90   436.71    337.78    1899.8
+moe/capacity-2                   2x93     8.85     0.882     1.003    568.11   683.82   503.89    428.82    1956.0
+moe/capacity-4              2x19+4x37     8.91     0.889     1.011    563.77   681.37   499.59    504.49    2068.0
+moe/capacity-8              4x18+6x19     8.88     0.885     1.006    566.23   686.53   501.70    589.44    2179.8
+both/capacity-1                 1x186    16.04     1.000     1.818    313.49   380.20   249.91    221.04     678.3
+both/capacity-2                  2x93    17.62     1.099     1.995    285.14   343.90   221.79    225.27     735.0
+both/capacity-4             2x19+4x37    18.44     1.148     2.091    272.42   335.48   209.05    247.10     846.1
+both/capacity-8             4x18+6x19    18.78     1.168     2.126    268.00   325.79   204.29    278.97     957.8
+both-b1/capacity-1              1x186    16.69     1.000     1.892    301.35   366.88   237.43    213.70     678.3
+
+Numerical status per variant:
+  original: PASS (batch preflight, strict rtol=1e-4/atol=1e-5)
+  moe: PASS (batch preflight, strict rtol=1e-4/atol=1e-5)
+  both: REVIEW: new batch engine differs strictly on manifest indices 12/137; AUC50 not decreased (step 31)
+  both-b1: PASS (accepted batch-1 engine; combined AUC50 28.6857%)
+No identical plans skipped.
+Capacity 8 = whole frame here (4 or 6 objects); no actual batch 8/16 exists in this subset.
+Status: COMPLETE

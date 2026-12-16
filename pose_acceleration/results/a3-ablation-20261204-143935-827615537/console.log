@@ -1,0 +1,142 @@
+test_condition_table_and_selection (__main__.AblationTests) ... ok
+test_latin_square_positions (__main__.AblationTests) ... ok
+test_references_match_validated_runs (__main__.AblationTests) ... ok
+test_summary_cumulative_and_incremental_ratios (__main__.AblationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+test_parse_and_validate (__main__.ParseTests) ... ok
+test_schedule_rotates_and_covers_everything (__main__.ParseTests) ... ok
+test_depth_bounds_outstanding_frames (__main__.StreamTests) ... ok
+test_prefetch_overlaps_cpu_and_gpu (__main__.StreamTests) ... ok
+test_sequential_and_prefetch_keep_order_and_alignment (__main__.StreamTests) ... ok
+test_stuck_worker_times_out_and_keep_observations (__main__.StreamTests) ... ok
+test_paired_speedup_vs_sequential (__main__.SummaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.700s
+
+OK
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+CPUs: {'cpu_count': 16, 'affinity': 16, 'torch_threads': 8}. Loading F2G and preloading 37 frames (untimed)...
+Validating C0: Original (PyTorch RADIO, original MoE), batch 1
+C0: reproduction check PASS
+Validating C1: + TensorRT RADIO FP32 (accepted batch-1 engine)
+[12/04/2026-14:40:46] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C1: reproduction check PASS
+Validating C2: + batched MoE (accepted combined)
+[12/04/2026-14:41:08] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C2: reproduction check PASS
+Validating C3: + whole-frame batching (batch engine 1/4/6)
+[12/04/2026-14:41:27] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C3: reproduction check PASS
+Validating C4: + CPU prefetch, depth 2
+[12/04/2026-14:41:42] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C4: reproduction check PASS
+Validating C5: CPU prefetch, depth 1 (latency trade-off point)
+[12/04/2026-14:41:55] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C5: reproduction check PASS
+Validating C6: Batched MoE only (auxiliary A1 comparison)
+C6: reproduction check PASS
+round-1/C0: 8.74 objects/s, 575.1 ms/frame, clock OK
+[12/04/2026-14:43:48] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C1: 13.12 objects/s, 383.3 ms/frame, clock OK
+[12/04/2026-14:44:35] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C2: 16.54 objects/s, 304.0 ms/frame, clock OK
+[12/04/2026-14:45:15] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C3: 18.48 objects/s, 272.0 ms/frame, clock OK
+[12/04/2026-14:45:48] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C4: 23.49 objects/s, 627.5 ms/frame, clock OK
+[12/04/2026-14:46:14] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C5: 23.72 objects/s, 419.4 ms/frame, clock OK
+round-1/C6: 9.92 objects/s, 506.9 ms/frame, clock OK
+[12/04/2026-14:47:38] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C1: 13.07 objects/s, 384.5 ms/frame, clock OK
+[12/04/2026-14:48:23] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C2: 15.76 objects/s, 319.0 ms/frame, clock OK
+[12/04/2026-14:49:04] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C3: 18.07 objects/s, 278.2 ms/frame, clock OK
+[12/04/2026-14:49:37] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C4: 23.65 objects/s, 624.1 ms/frame, clock OK
+[12/04/2026-14:50:02] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C5: 23.61 objects/s, 421.1 ms/frame, clock OK
+round-2/C6: 9.82 objects/s, 512.1 ms/frame, clock OK
+round-2/C0: 8.71 objects/s, 577.1 ms/frame, clock OK
+[12/04/2026-14:52:32] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-3/C2: 16.54 objects/s, 303.9 ms/frame, clock OK
+[12/04/2026-14:53:11] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-3/C3: 18.16 objects/s, 276.9 ms/frame, clock OK
+[12/04/2026-14:53:44] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-3/C4: 23.48 objects/s, 628.8 ms/frame, clock OK
+[12/04/2026-14:54:09] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-3/C5: 23.64 objects/s, 420.6 ms/frame, clock OK
+round-3/C6: 9.90 objects/s, 508.0 ms/frame, clock OK
+round-3/C0: 8.73 objects/s, 576.1 ms/frame, clock OK
+[12/04/2026-14:56:38] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-3/C1: 13.69 objects/s, 367.1 ms/frame, clock OK
+[12/04/2026-14:57:21] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-4/C3: 18.71 objects/s, 268.7 ms/frame, clock OK
+[12/04/2026-14:57:54] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-4/C4: 23.94 objects/s, 617.1 ms/frame, clock OK
+[12/04/2026-14:58:19] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-4/C5: 23.78 objects/s, 418.3 ms/frame, clock OK
+round-4/C6: 9.97 objects/s, 504.2 ms/frame, clock OK
+round-4/C0: 8.80 objects/s, 571.0 ms/frame, clock OK
+[12/04/2026-15:00:47] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-4/C1: 13.60 objects/s, 369.5 ms/frame, clock OK
+[12/04/2026-15:01:31] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-4/C2: 16.06 objects/s, 312.9 ms/frame, clock OK
+[12/04/2026-15:02:10] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-5/C4: 23.49 objects/s, 629.0 ms/frame, clock OK
+[12/04/2026-15:02:36] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-5/C5: 23.85 objects/s, 417.1 ms/frame, clock OK
+round-5/C6: 9.99 objects/s, 503.1 ms/frame, clock OK
+round-5/C0: 8.84 objects/s, 568.6 ms/frame, clock OK
+[12/04/2026-15:05:01] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-5/C1: 13.54 objects/s, 371.2 ms/frame, clock OK
+[12/04/2026-15:05:44] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-5/C2: 16.51 objects/s, 304.4 ms/frame, clock OK
+[12/04/2026-15:06:20] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-5/C3: 18.82 objects/s, 267.0 ms/frame, clock OK
+[12/04/2026-15:06:51] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-6/C5: 23.93 objects/s, 415.8 ms/frame, clock OK
+round-6/C6: 10.02 objects/s, 501.8 ms/frame, clock OK
+round-6/C0: 8.70 objects/s, 578.1 ms/frame, clock OK
+[12/04/2026-15:09:16] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-6/C1: 13.80 objects/s, 364.2 ms/frame, clock OK
+[12/04/2026-15:09:58] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-6/C2: 16.68 objects/s, 301.4 ms/frame, clock OK
+[12/04/2026-15:10:33] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-6/C3: 18.83 objects/s, 266.9 ms/frame, clock OK
+[12/04/2026-15:11:04] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-6/C4: 23.96 objects/s, 615.9 ms/frame, clock OK
+round-7/C6: 10.04 objects/s, 500.5 ms/frame, clock OK
+round-7/C0: 8.72 objects/s, 576.5 ms/frame, clock OK
+[12/04/2026-15:13:29] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-7/C1: 13.72 objects/s, 366.4 ms/frame, clock OK
+[12/04/2026-15:14:11] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-7/C2: 16.76 objects/s, 299.9 ms/frame, clock OK
+[12/04/2026-15:14:46] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-7/C3: 18.79 objects/s, 267.6 ms/frame, clock OK
+[12/04/2026-15:15:17] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-7/C4: 23.92 objects/s, 617.5 ms/frame, clock OK
+[12/04/2026-15:15:42] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-7/C5: 23.95 objects/s, 415.4 ms/frame, clock OK
+A3 cumulative ablation (pose/size, FP32, TF32 off, 37 frames / 186 objects)
+objects/s and speedups: median over rounds (same-round ratios); latency: pooled frames, ms
+
+cond    obj/s   x C0  x prev   frame     p95  obj done   queue     GPU    MiB  description
+C0       8.73  1.000     nan   574.6   709.8     371.4     0.0   508.7   1641  Original (PyTorch RADIO, original MoE), batch 1
+C1      13.60  1.545   1.545   372.3   470.0     249.6     0.0   306.9   1585  + TensorRT RADIO FP32 (accepted batch-1 engine) (vs C0)
+C2      16.54  1.892   1.208   306.5   383.3     210.6     0.0   239.4   1585  + batched MoE (accepted combined) (vs C1)
+C3      18.71  2.125   1.129   271.0   333.6     271.0     0.0   205.8   1585  + whole-frame batching (batch engine 1/4/6) (vs C2)
+C4      23.65  2.715   1.273   622.8   782.8     622.8   327.2   211.0   1585  + CPU prefetch, depth 2 (vs C3)
+C5      23.78  2.710   1.275   418.2   517.0     418.2   125.6   210.4   1585  CPU prefetch, depth 1 (latency trade-off point) (vs C3)
+C6       9.97  1.134   1.134   505.2   618.2     329.8     0.0   438.6   1898  Batched MoE only (auxiliary A1 comparison) (vs C0)
+
+Rounds: 7 (cyclic Latin square); sweeps 2; CPUs {'cpu_count': 16, 'affinity': 16, 'torch_threads': 8}
+C3-C5 batch engine: strict numerical REVIEW on objects 12/137, no AUC50 decrease (step 31).
+Status: COMPLETE

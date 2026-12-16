@@ -14,6 +14,7 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 ├── evaluation/                measurement harness: mAP, latency, FPS, energy, report
 │   ├── run.py                 single entry point (info, accuracy, perf, stream, pose-*, report)
 │   └── bench/                 datasets, detectors, pipelines, timing, energy, F2G-Pose runner
+├── pose_acceleration/         code, run scripts and recorded results of the paper's 6D pose experiments (RTX 5060)
 ├── pose_inputs/               CPU-only F2G-Pose input preparation (ROPE subsets, AgiBot RGB-D stream)
 │   ├── rope_tools.py          ROPE -> F2G inputs, eval subsets, checks against an F2G run
 │   ├── fetch_rope_scenes.py   download chosen ROPE scenes
@@ -40,6 +41,7 @@ The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Proj
 |---|---|
 | Detection (YOLO, TensorRT, pipelines, energy) | [evaluation/README.md](evaluation/README.md) |
 | 6D pose: running and measuring F2G-Pose | [evaluation/README.md](evaluation/README.md) (`pose-accuracy`, `pose-perf`), [notebooks/colab_f2g_pose.ipynb](notebooks/colab_f2g_pose.ipynb), [notebooks/colab_f2g_optimization.ipynb](notebooks/colab_f2g_optimization.ipynb), [notebooks/kaggle_f2g_optimization.ipynb](notebooks/kaggle_f2g_optimization.ipynb), [scripts/install_f2g.sh](scripts/install_f2g.sh) |
+| **6D pose acceleration: code and results of the paper** (TensorRT, batched MoE, object batching, prefetch, precision) | [pose_acceleration/README.md](pose_acceleration/README.md) |
 | 6D pose: preparing and checking inputs (CPU) | [pose_inputs/README.md](pose_inputs/README.md) |
 | Analysis of runs (statistics, deduplication) | [tools/README.md](tools/README.md) |
 | Scheduling baselines and replay | [scheduling/README.md](scheduling/README.md), [docs/PRIOR_ART.md](docs/PRIOR_ART.md) |

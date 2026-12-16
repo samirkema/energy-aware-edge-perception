@@ -1,0 +1,17 @@
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading F2G and preparing the 186 observations (untimed)...
+fp32: reproduction check, warmup, then 2 profiled sweeps...
+[12/04/2026-22:28:17] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+Traceback (most recent call last):
+  File "/path/to/workspace/scripts/profile_f2g_precision_components.py", line 137, in <module>
+    main()
+  File "/path/to/workspace/scripts/profile_f2g_precision_components.py", line 99, in main
+    gpu = ranges.collect()
+  File "/path/to/workspace/scripts/profile_f2g_original.py", line 292, in collect
+    super().collect()
+  File "/path/to/workspace/scripts/profile_f2g_original.py", line 252, in collect
+    return stage_values(self.gpu)
+  File "/path/to/workspace/scripts/profile_f2g_original.py", line 139, in stage_values
+    raise RuntimeError("Expected model ranges were not called: " + ", ".join(missing))
+RuntimeError: Expected model ranges were not called: upload

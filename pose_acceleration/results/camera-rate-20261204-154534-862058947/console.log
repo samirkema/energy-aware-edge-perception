@@ -1,0 +1,106 @@
+test_above_sequential_capacity_backlog_grows_but_prefetch_keeps_up (__main__.PacingTests) ... ok
+test_below_capacity_keeps_up_with_low_latency (__main__.PacingTests) ... ok
+test_depth_bounds_frames_waiting_for_gpu (__main__.PacingTests) ... ok
+test_feeder_error_surfaces (__main__.PacingTests) ... ok
+test_summary (__main__.PacingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 11.640s
+
+OK
+test_parse_and_validate (__main__.ParseTests) ... ok
+test_schedule_rotates_and_covers_everything (__main__.ParseTests) ... ok
+test_depth_bounds_outstanding_frames (__main__.StreamTests) ... ok
+test_prefetch_overlaps_cpu_and_gpu (__main__.StreamTests) ... ok
+test_sequential_and_prefetch_keep_order_and_alignment (__main__.StreamTests) ... ok
+test_stuck_worker_times_out_and_keep_observations (__main__.StreamTests) ... ok
+test_paired_speedup_vs_sequential (__main__.SummaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.699s
+
+OK
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+CPUs: {'cpu_count': 16, 'affinity': 16, 'torch_threads': 8}. Loading F2G and preloading 37 frames (untimed)...
+Validating C2: + batched MoE (accepted combined)
+[12/04/2026-15:46:29] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C2: reproduction check PASS
+Validating C3: + whole-frame batching (batch engine 1/4/6)
+[12/04/2026-15:46:48] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C3: reproduction check PASS
+Validating C5: CPU prefetch, depth 1 (latency trade-off point)
+[12/04/2026-15:47:00] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C5: reproduction check PASS
+[12/04/2026-15:47:11] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C2@1fps: achieved 1.00 fps, p50 354 ms, p95 372 ms, keeps up False, clock OK
+round-1/C2@2fps: achieved 1.99 fps, p50 354 ms, p95 365 ms, keeps up False, clock OK
+round-1/C2@3fps: achieved 2.92 fps, p50 412 ms, p95 818 ms, keeps up False, clock OK
+round-1/C2@3.5fps: achieved 3.19 fps, p50 1099 ms, p95 1998 ms, keeps up False, clock OK
+round-1/C2@4fps: achieved 3.28 fps, p50 2155 ms, p95 3843 ms, keeps up False, clock OK
+round-1/C2@4.5fps: achieved 3.31 fps, p50 3139 ms, p95 5594 ms, keeps up False, clock OK
+[12/04/2026-15:50:48] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C3@1fps: achieved 1.00 fps, p50 314 ms, p95 329 ms, keeps up False, clock OK
+round-1/C3@2fps: achieved 1.99 fps, p50 313 ms, p95 325 ms, keeps up False, clock OK
+round-1/C3@3fps: achieved 2.99 fps, p50 315 ms, p95 326 ms, keeps up False, clock OK
+round-1/C3@3.5fps: achieved 3.39 fps, p50 416 ms, p95 875 ms, keeps up False, clock OK
+round-1/C3@4fps: achieved 3.60 fps, p50 1102 ms, p95 1976 ms, keeps up False, clock OK
+round-1/C3@4.5fps: achieved 3.68 fps, p50 1896 ms, p95 3459 ms, keeps up False, clock OK
+[12/04/2026-15:54:18] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C5@1fps: achieved 1.00 fps, p50 319 ms, p95 333 ms, keeps up False, clock OK
+round-1/C5@2fps: achieved 1.99 fps, p50 315 ms, p95 330 ms, keeps up False, clock OK
+round-1/C5@3fps: achieved 2.99 fps, p50 319 ms, p95 328 ms, keeps up False, clock OK
+round-1/C5@3.5fps: achieved 3.48 fps, p50 320 ms, p95 332 ms, keeps up False, clock OK
+round-1/C5@4fps: achieved 3.96 fps, p50 326 ms, p95 405 ms, keeps up False, clock OK
+round-1/C5@4.5fps: achieved 4.31 fps, p50 463 ms, p95 878 ms, keeps up False, clock OK
+[12/04/2026-15:57:39] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C3@4.5fps: achieved 3.68 fps, p50 1920 ms, p95 3439 ms, keeps up False, clock OK
+round-2/C3@4fps: achieved 3.59 fps, p50 1104 ms, p95 2014 ms, keeps up False, clock OK
+round-2/C3@3.5fps: achieved 3.38 fps, p50 436 ms, p95 898 ms, keeps up False, clock OK
+round-2/C3@3fps: achieved 2.99 fps, p50 314 ms, p95 325 ms, keeps up False, clock OK
+round-2/C3@2fps: achieved 1.99 fps, p50 315 ms, p95 327 ms, keeps up False, clock OK
+round-2/C3@1fps: achieved 1.00 fps, p50 314 ms, p95 325 ms, keeps up False, clock OK
+[12/04/2026-16:01:09] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C5@4.5fps: achieved 4.31 fps, p50 452 ms, p95 886 ms, keeps up False, clock OK
+round-2/C5@4fps: achieved 3.96 fps, p50 329 ms, p95 425 ms, keeps up False, clock OK
+round-2/C5@3.5fps: achieved 3.48 fps, p50 322 ms, p95 337 ms, keeps up False, clock OK
+round-2/C5@3fps: achieved 2.99 fps, p50 320 ms, p95 330 ms, keeps up False, clock OK
+round-2/C5@2fps: achieved 1.99 fps, p50 320 ms, p95 332 ms, keeps up False, clock OK
+round-2/C5@1fps: achieved 1.00 fps, p50 319 ms, p95 333 ms, keeps up False, clock OK
+[12/04/2026-16:04:35] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C2@4.5fps: achieved 3.32 fps, p50 3124 ms, p95 5496 ms, keeps up False, clock OK
+round-2/C2@4fps: achieved 3.28 fps, p50 2236 ms, p95 3862 ms, keeps up False, clock OK
+round-2/C2@3.5fps: achieved 3.19 fps, p50 1122 ms, p95 1979 ms, keeps up False, clock OK
+round-2/C2@3fps: achieved 2.93 fps, p50 418 ms, p95 777 ms, keeps up False, clock OK
+round-2/C2@2fps: achieved 1.99 fps, p50 352 ms, p95 367 ms, keeps up False, clock OK
+round-2/C2@1fps: achieved 1.00 fps, p50 352 ms, p95 370 ms, keeps up False, clock OK
+Camera-rate latency (frames arrive at a fixed rate; latency = arrival -> decoded poses)
+achieved fps and growth: median over rounds; latency: pooled frames, ms
+
+condition@rate    achieved  keeps up     p50     p95      max   growth    wait   queue     GPU
+C2@1fps               1.00        NO     353     371      378      117       1       0     234
+C2@2fps               1.99        NO     353     367      375      117       0       0     233
+C2@3fps               2.93        NO     413     796      880      369     145       0     235
+C2@3.5fps             3.19        NO    1117    2005     2281     1392     743       0     236
+C2@4fps               3.28        NO    2177    3881     4270     3076    1500       0     237
+C2@4.5fps             3.31        NO    3130    5575     6096     4499    2309       0     236
+C3@1fps               1.00        NO     314     327      332      106       1       0     199
+C3@2fps               1.99        NO     314     327      332      109       1       0     199
+C3@3fps               2.99        NO     314     325      333      109       0       0     201
+C3@3.5fps             3.38        NO     428     890      958      432     203       0     202
+C3@4fps               3.60        NO    1104    2009     2277     1436     746       0     203
+C3@4.5fps             3.68        NO    1907    3475     3840     2742    1323       0     203
+C5@1fps               1.00        NO     319     333      363      110       2       0     200
+C5@2fps               1.99        NO     317     331      356      113       1       0     199
+C5@3fps               2.99        NO     319     330      336      106       1       0     202
+C5@3.5fps             3.48        NO     321     335      347      110       1       0     202
+C5@4fps               3.96        NO     327     411      437      161       1      24     208
+C5@4.5fps             4.31        NO     460     887      964      448     114      87     209
+
+C2: + batched MoE (accepted combined)
+C3: + whole-frame batching (batch engine 1/4/6)
+C5: CPU prefetch, depth 1 (latency trade-off point)
+
+Rounds 2; 2 sweeps (74 frames at default) per rate; keeps up = achieved >= 97% of offered and latency growth < 100 ms from first to last quarter.
+C3/C5 batch engine: strict numerical REVIEW on objects 12/137, no AUC50 decrease.
+Status: COMPLETE

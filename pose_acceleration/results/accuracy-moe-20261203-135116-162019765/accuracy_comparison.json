@@ -1,0 +1,21 @@
+{
+  "objects": 186,
+  "frames": 37,
+  "original_auc50_percent": 28.68567251461989,
+  "moe_auc50_percent": 28.68567251461989,
+  "delta_percentage_points": 0.0,
+  "strict_pose_size": {
+    "pred_affine": {
+      "passed": true,
+      "max_abs_difference": 4.231929779052734e-06
+    },
+    "pred_size": {
+      "passed": true,
+      "max_abs_difference": 5.960464477539063e-08
+    }
+  },
+  "strict_passed": true,
+  "rtol": 0.0001,
+  "atol": 1e-05,
+  "scope": "Pose/size accuracy on two-scene subset; official evaluator disables shape reconstruction. No timing/energy claim."
+}

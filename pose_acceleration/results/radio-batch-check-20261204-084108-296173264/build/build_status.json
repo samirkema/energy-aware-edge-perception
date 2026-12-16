@@ -1,0 +1,65 @@
+{
+  "status": "ENGINE_READY_CHECKS_PENDING",
+  "preflight": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319",
+  "from_run": "/home/user/projects/f2g_pose/outputs/radio-moe-ab-20261203-155406-856254026",
+  "note": "Engine build only; batch feature/prediction checks and timing are pending.",
+  "identity": {
+    "schema": 1,
+    "base_identity": {
+      "teammate_revision": "0f0df79dba96d814539da94820a08fd34e6ea0c1",
+      "exporter_sha256": "23e48c7d730c7e108215fe9a9c3ab38b568ce685218d4a199691ac71f531d65b",
+      "integration_sha256": "367f23db0384221d1bd6e188184a63ecd04f8b92f75eaf65a1afe9b53c8b4069",
+      "versions": {
+        "tensorrt": "10.9.0.34",
+        "onnx": "1.17.0",
+        "onnxruntime": "1.20.1"
+      },
+      "torch": "2.7.1+cu128",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "capability": [
+        12,
+        0
+      ],
+      "radio_source_sha256": "67c7516d8d3cfa4b473ea4bdfb775ad05a830f789d9a0051b5999c5716d666e8",
+      "weights": {
+        "/home/user/projects/f2g_pose/weights/f2g-pose.pt": "bff06bd58a42fd805d8232f9ab7b4612b8eb833edf6b6cccd23e5040a8c9ca18",
+        "/home/user/projects/f2g_pose/weights/radio-v2.5-l_half.pth.tar": "50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1"
+      },
+      "image_size": 336,
+      "mode": "fp32",
+      "workspace_gb": 2.0,
+      "batch": 1,
+      "tf32": false,
+      "export_variant": "eager-attn"
+    },
+    "export_sha256": {
+      "radio.onnx": "7a583bee1c73f5c6b7d0ae0255ece960ec6041c893ed79a67da996499138242e"
+    },
+    "profile_batches": [
+      1,
+      4,
+      6
+    ],
+    "workspace_gb": 2.0,
+    "mode": "fp32",
+    "tf32": false,
+    "scripts": {
+      "f2g_radio_batch.py": "9db40196877db85c2f70d5d60cdafce4f403dda4378e1cd0db45dfe0396e0d23",
+      "build_f2g_radio_batch.py": "9792861b5f435be94ef4b7420d199ebec054536560962f9ddef117a34d1f6647"
+    }
+  },
+  "cache": "/home/user/projects/f2g_pose/weights/radio-batch-cache/8bad7dbeb2ac30820548c75b",
+  "source_cache": "/home/user/projects/f2g_pose/weights/radio-integration-cache/67e3a1644dbb750b59e5896f",
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ]
+  },
+  "reused_engine": false,
+  "engine_sha256": "e372a327754f6875e47bb57e1a0f357e9e63655a8cf8faa0ec3e0417beabadc6"
+}

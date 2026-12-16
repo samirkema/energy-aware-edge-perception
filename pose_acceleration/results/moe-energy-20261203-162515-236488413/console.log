@@ -1,0 +1,112 @@
+Output: /home/user/projects/f2g_pose/outputs/moe-energy-20261203-162515-236488413
+Recording versions and checkpoint hashes...
+Loading original F2G-Pose...
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Checking actual MoE inputs and complete predictions for three point-sampling seeds...
+Correctness checks passed. Starting paired timing passes...
+round-01-original: 640.245 ms/object; clock check OK
+round-01-batched: 103.319 ms/object; clock check OK
+round-02-batched: 107.243 ms/object; clock check OK
+round-02-original: 120.007 ms/object; clock check OK
+round-03-original: 117.773 ms/object; clock check OK
+round-03-batched: 103.725 ms/object; clock check OK
+round-04-batched: 103.523 ms/object; clock check OK
+round-04-original: 116.835 ms/object; clock check OK
+components-original: 118.006 ms/object; clock check OK
+components-batched: 103.624 ms/object; clock check OK
+
+F2G MoE v1: original vs dense batched experts (FP32, TF32 off)
+Numerical equivalence: PASS (rtol=0.0001, atol=1e-05)
+
+Variant       mean wall ms    peak allocated MiB
+original          248.715                1641.1
+batched           104.452                1898.5
+
+Median paired prediction speedup: 1.132x (above 1 means faster)
+MoE CUDA-event speedup in separate instrumented passes: 4.317x
+Packed weight copies: 256.4 MiB, plus intermediate tensors
+Original first/last pass drift: -81.75%
+
+Per-pair speedups: 6.197x, 1.119x, 1.135x, 1.129x
+All expert tokens are still computed; this change targets launch/synchronization overhead.
+CUDA-event times include stream gaps. Component passes are separate from wall latency passes.
+These are repeated passes of one object, not independent process runs or accuracy evaluation.
+REVIEW: Original latency drift exceeds 10%; repeat under stable conditions
+REVIEW: Component pass differs by more than 10% from normal inference; component attribution is provisional
+
+Saved comparison: /home/user/projects/f2g_pose/outputs/moe-energy-20261203-162515-236488413
+energy-01-original: warming up for at least 10 seconds...
+energy-01-original: recording 400 objects...
+energy-01-original: REVIEW; diagnostic J/object=8.18226214643911; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+energy-01-batched: warming up for at least 10 seconds...
+energy-01-batched: recording 400 objects...
+energy-01-batched: REVIEW; diagnostic J/object=7.806948143615392; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+energy-02-batched: warming up for at least 10 seconds...
+energy-02-batched: recording 400 objects...
+energy-02-batched: REVIEW; diagnostic J/object=7.930431197275311; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+energy-02-original: warming up for at least 10 seconds...
+energy-02-original: recording 400 objects...
+energy-02-original: REVIEW; diagnostic J/object=8.34455352621708; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+energy-03-original: warming up for at least 10 seconds...
+energy-03-original: recording 400 objects...
+energy-03-original: REVIEW; diagnostic J/object=8.241711929752043; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+energy-03-batched: warming up for at least 10 seconds...
+energy-03-batched: recording 400 objects...
+energy-03-batched: REVIEW; diagnostic J/object=7.967582816413507; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+energy-04-batched: warming up for at least 10 seconds...
+energy-04-batched: recording 400 objects...
+energy-04-batched: REVIEW; diagnostic J/object=7.896547533393549; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+energy-04-original: warming up for at least 10 seconds...
+energy-04-original: recording 400 objects...
+energy-04-original: REVIEW; diagnostic J/object=8.231761849594006; issues=['counter: implied power above plausibility ceiling', 'counter and power integral differ by more than 20%']
+{
+  "status": "REVIEW",
+  "issues": [
+    "round 1 original: counter: implied power above plausibility ceiling",
+    "round 1 original: counter and power integral differ by more than 20%",
+    "round 1 batched: counter: implied power above plausibility ceiling",
+    "round 1 batched: counter and power integral differ by more than 20%",
+    "round 2 batched: counter: implied power above plausibility ceiling",
+    "round 2 batched: counter and power integral differ by more than 20%",
+    "round 2 original: counter: implied power above plausibility ceiling",
+    "round 2 original: counter and power integral differ by more than 20%",
+    "round 3 original: counter: implied power above plausibility ceiling",
+    "round 3 original: counter and power integral differ by more than 20%",
+    "round 3 batched: counter: implied power above plausibility ceiling",
+    "round 3 batched: counter and power integral differ by more than 20%",
+    "round 4 batched: counter: implied power above plausibility ceiling",
+    "round 4 batched: counter and power integral differ by more than 20%",
+    "round 4 original: counter: implied power above plausibility ceiling",
+    "round 4 original: counter and power integral differ by more than 20%",
+    "uninstrumented comparison: Original latency drift exceeds 10%; repeat under stable conditions",
+    "uninstrumented comparison: Component pass differs by more than 10% from normal inference; component attribution is provisional"
+  ],
+  "paired_rounds": [
+    {
+      "round": 1,
+      "diagnostic_original_to_batched_energy_ratio": 1.0480743558070964,
+      "both_passes_agree": false
+    },
+    {
+      "round": 2,
+      "diagnostic_original_to_batched_energy_ratio": 1.0522193962270363,
+      "both_passes_agree": false
+    },
+    {
+      "round": 3,
+      "diagnostic_original_to_batched_energy_ratio": 1.0344055555687253,
+      "both_passes_agree": false
+    },
+    {
+      "round": 4,
+      "diagnostic_original_to_batched_energy_ratio": 1.0424507437944084,
+      "both_passes_agree": false
+    }
+  ],
+  "diagnostic_median_energy_ratio": 1.0452625498007524,
+  "accepted_median_energy_ratio": null,
+  "external_clock_validation": "Inspect the concurrent Windows report and actual coverage separately.",
+  "scope": "GPU telemetry estimate only; one repeated object, four paired rounds in one process. No whole-system energy, dataset energy, absolute calibration or A3 claim."
+}
+Energy run complete; REVIEW results remain diagnostic. Saved: /home/user/projects/f2g_pose/outputs/moe-energy-20261203-162515-236488413

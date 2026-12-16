@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 6e5787a..1fdab02 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -9,7 +9,7 @@ description = "Geometry-aware foundation feature lifting for RGB-D object pose a
+ readme = "README.md"
+ requires-python = ">=3.10"
+ license = {text = "Apache-2.0; third-party components retain their licenses"}
+-dependencies = ["torch==2.4.0", "torchvision==0.19.0", "numpy==2.1.2", "scipy==1.15.3", "Pillow>=10", "opencv-python==4.12.0.88", "PyYAML==6.0.2", "easydict==1.13", "timm==1.0.22", "einops==0.8.1", "cutoop==0.1.0", "tqdm>=4.66"]
++dependencies = ["torch==2.7.1+cu128", "torchvision==0.22.1+cu128", "numpy==2.1.2", "scipy==1.15.3", "Pillow>=10", "opencv-python==4.12.0.88", "PyYAML==6.0.2", "easydict==1.13", "timm==1.0.22", "einops==0.8.1", "cutoop==0.1.0", "tqdm>=4.66"]
+ 
+ [project.optional-dependencies]
+ demo = ["gradio==5.49.1", "plotly==6.3.1"]

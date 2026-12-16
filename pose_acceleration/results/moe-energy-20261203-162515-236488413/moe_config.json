@@ -1,0 +1,58 @@
+{
+  "algorithm": "Dense batched expert GEMMs; same gate/top-k, FP32, no expert-mask Python branches",
+  "original_source": "/home/user/projects/f2g_pose/src/f2g_pose/transformer.py",
+  "original_source_sha256": "9af65b883f81420964e7b8d42eaca1828311f3c68af321ce5698347fede08425",
+  "modules": [
+    {
+      "path": "blocks.blocks.0.mlp",
+      "experts": 8,
+      "top_k": 2
+    },
+    {
+      "path": "blocks.blocks.1.mlp",
+      "experts": 8,
+      "top_k": 2
+    },
+    {
+      "path": "blocks.blocks.2.mlp",
+      "experts": 8,
+      "top_k": 2
+    },
+    {
+      "path": "blocks.blocks.3.mlp",
+      "experts": 8,
+      "top_k": 2
+    },
+    {
+      "path": "blocks.blocks.4.mlp",
+      "experts": 8,
+      "top_k": 2
+    },
+    {
+      "path": "blocks.blocks.5.mlp",
+      "experts": 8,
+      "top_k": 2
+    },
+    {
+      "path": "blocks.blocks.6.mlp",
+      "experts": 8,
+      "top_k": 2
+    },
+    {
+      "path": "blocks.blocks.7.mlp",
+      "experts": 8,
+      "top_k": 2
+    }
+  ],
+  "script_hashes": {
+    "benchmark_f2g_moe.py": "6595e35c15e3938fa26bba69e27decab527c2f53971278dd381acfa9ed76610b",
+    "f2g_moe_batched.py": "f2de2ae01d3b4c38fbe0bd73c609da9f3aa6125bff636fe1214c91478e012eed",
+    "profile_f2g_original.py": "b5fad94e6cbfddd6001775c4d3ec57240b51bc47c05824edbc533ffe2a5d6f10"
+  },
+  "rounds": 4,
+  "measurements_per_pass": 100,
+  "warmup_per_pass": 30,
+  "scope": "Repeated ROPE example, pose mode unchanged. Four paired rounds by default; not independent process restarts.",
+  "packing": "Packed copies created outside each optimized timing pass; added allocated memory is measured.",
+  "quality": "Numerical equivalence checks only; not a held-out pose accuracy evaluation."
+}

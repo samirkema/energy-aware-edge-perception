@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED",
+  "strict_comparisons_recomputed": 20,
+  "objects_per_pass": 186,
+  "passes": 10,
+  "actual_batch_sizes": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "max_moe_torch_allocated_MiB": 2179.63671875,
+  "scope": "Verified saved arrays, batch plans, module audits and source copies; no new timing/AUC/energy claim",
+  "reference_provenance_matches": true
+}

@@ -1,0 +1,114 @@
+{
+  "status": "COMPLETE",
+  "engines": {
+    "fp32": {
+      "reproduction": true,
+      "calls": 74,
+      "per_object_ms": {
+        "radio": 32.22446540139011,
+        "feature_lifting": 0.8668985109071474,
+        "dgcnn": 1.6291448404123117,
+        "transformer_excl_moe": 1.5155487576046505,
+        "moe": 3.238963238827817,
+        "decoders": 0.0786127657503695,
+        "other_model": 0.44445800237558986,
+        "model": 39.998091517268,
+        "upload": 0.5545271350456787
+      },
+      "per_frame_ms": {
+        "radio": 162.515067997011,
+        "feature_lifting": 4.3322737410261825,
+        "dgcnn": 8.12135294321421,
+        "transformer_excl_moe": 7.6087256766654345,
+        "moe": 16.307921538481843,
+        "decoders": 0.38420661720069677,
+        "other_model": 2.232400693603464,
+        "model": 201.5019492072028,
+        "upload": 2.8003078924643026
+      },
+      "radio_share_of_model": 0.8065185901993338
+    },
+    "tf32": {
+      "reproduction": true,
+      "calls": 74,
+      "per_object_ms": {
+        "radio": 23.56871300157126,
+        "feature_lifting": 0.8148076770541904,
+        "dgcnn": 1.482263367455285,
+        "transformer_excl_moe": 1.4497325227067277,
+        "moe": 3.1063359836200335,
+        "decoders": 0.07264254114649317,
+        "other_model": 0.4258211558466559,
+        "model": 30.920316249400646,
+        "upload": 0.5122063413665101
+      },
+      "per_frame_ms": {
+        "radio": 118.87362921076851,
+        "feature_lifting": 4.074586095036687,
+        "dgcnn": 7.399804501920133,
+        "transformer_excl_moe": 7.293860048861117,
+        "moe": 15.646425917341903,
+        "decoders": 0.3575128091348184,
+        "other_model": 2.138522558921092,
+        "model": 155.78434114198427,
+        "upload": 2.545918695024542
+      },
+      "radio_share_of_model": 0.763065326972916
+    },
+    "fp16": {
+      "reproduction": true,
+      "calls": 74,
+      "per_object_ms": {
+        "radio": 6.303256364623168,
+        "feature_lifting": 0.8483466350280486,
+        "dgcnn": 1.5960471136075955,
+        "transformer_excl_moe": 1.4876992766921584,
+        "moe": 3.2413357184813902,
+        "decoders": 0.06985396307867926,
+        "other_model": 0.41609867514522225,
+        "model": 13.962637746656263,
+        "upload": 0.5607419854348844
+      },
+      "per_frame_ms": {
+        "radio": 31.69789689940375,
+        "feature_lifting": 4.258270031697041,
+        "dgcnn": 7.988657822480073,
+        "transformer_excl_moe": 7.491222175391945,
+        "moe": 16.32827547434214,
+        "decoders": 0.34914367263381546,
+        "other_model": 2.087721264040148,
+        "model": 70.20118733998892,
+        "upload": 2.7738772050754443
+      },
+      "radio_share_of_model": 0.4515293558481963
+    },
+    "mixed": {
+      "reproduction": true,
+      "calls": 74,
+      "per_object_ms": {
+        "radio": 6.440158328226021,
+        "feature_lifting": 0.8510916061229534,
+        "dgcnn": 1.6082132979556247,
+        "transformer_excl_moe": 1.5386983768360034,
+        "moe": 3.2709916905239895,
+        "decoders": 0.07441093685390714,
+        "other_model": 0.42920532339328044,
+        "model": 14.212769559911779,
+        "upload": 0.49676958411126526
+      },
+      "per_frame_ms": {
+        "radio": 32.42435900987805,
+        "feature_lifting": 4.277203302125673,
+        "dgcnn": 8.054732271142909,
+        "transformer_excl_moe": 7.716322048290356,
+        "moe": 16.472886678334827,
+        "decoders": 0.36663900839315877,
+        "other_model": 2.1348430812358856,
+        "model": 71.44698539940086,
+        "upload": 2.4587269103204883
+      },
+      "radio_share_of_model": 0.45382403230339735
+    }
+  },
+  "scope": "Diagnostic component CUDA events, batched final configuration, no prefetch"
+}

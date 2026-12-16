@@ -1,0 +1,25 @@
+{
+  "note": "Raw feature tensors retained locally; excluded from Git package to keep essential artifacts small.",
+  "files": {
+    "features-batch-1.npz": {
+      "bytes": 10205360,
+      "sha256": "e05647c8c5d93f84a1d0e4f5706396552304295f88bd0d175c6f4afffdb189e7",
+      "local_path": "f2g-profile-results\\radio-batch-check-20261204-084108-296173264\\features-batch-1.npz"
+    },
+    "features-batch-2.npz": {
+      "bytes": 20463868,
+      "sha256": "5fd658a0a315f0007e8ef7fc02e1bf1ce20571ac372976d6c0820cfb8dbe8802",
+      "local_path": "f2g-profile-results\\radio-batch-check-20261204-084108-296173264\\features-batch-2.npz"
+    },
+    "features-batch-4.npz": {
+      "bytes": 40941060,
+      "sha256": "2270450adb9646e1ed49445a3c65a915df552b5ac9291f9bae03e3cb4d95933a",
+      "local_path": "f2g-profile-results\\radio-batch-check-20261204-084108-296173264\\features-batch-4.npz"
+    },
+    "features-batch-6.npz": {
+      "bytes": 61413147,
+      "sha256": "cdc635a07f04172fdafc46aa5a5e20d13ac0f2f9e2c440d8f0917226ddef77e2",
+      "local_path": "f2g-profile-results\\radio-batch-check-20261204-084108-296173264\\features-batch-6.npz"
+    }
+  }
+}

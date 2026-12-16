@@ -1,0 +1,37 @@
+{
+  "run": "prefetch-perf-20261204-140719-734339786",
+  "exit_code": "0",
+  "status": "COMPLETE",
+  "passes": 40,
+  "all_pass_clocks_ok": true,
+  "host_clock_report": "host-clock-repeat-20261204T060719-332298Z.json",
+  "host_clock_status": "PASS_RELATIVE",
+  "host_workload_exit": 0,
+  "correctness_all_passed": true,
+  "correctness_configs": 10,
+  "recomputed_from_raw": [
+    "median objects/s",
+    "pass counts and objects/wall",
+    "frame latency means",
+    "prep+queue+gpu=frame partition",
+    "same-round speedup medians"
+  ],
+  "recompute_issues": [],
+  "script_hashes_match_provenance": {
+    "f2g_pipeline_perf.py": true,
+    "f2g_batch_perf.py": true,
+    "f2g_moe_batched.py": true,
+    "run_f2g_batch_preflight.py": true,
+    "benchmark_f2g_frame_batching.py": true,
+    "f2g_radio_batch.py": true,
+    "f2g_radio_trt.py": true,
+    "f2g_frame_batches.py": true,
+    "benchmark_f2g_prefetch.py": true
+  },
+  "scripts_match_workspace": {
+    "benchmark_f2g_prefetch.py": true,
+    "f2g_pipeline_perf.py": true
+  },
+  "power": "AC throughout",
+  "scope": "Pose/size only; Torch memory excludes TensorRT; no energy; both:8 uses the numerical-REVIEW batch engine"
+}

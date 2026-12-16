@@ -1,0 +1,9 @@
+{
+  "estimators": 1,
+  "calls": 186,
+  "input_shapes": {
+    "(1, 3, 336, 336)": 186
+  },
+  "engine": "/home/user/projects/f2g_pose/weights/radio-integration-cache/67e3a1644dbb750b59e5896f/radio.engine",
+  "image_size": 336
+}

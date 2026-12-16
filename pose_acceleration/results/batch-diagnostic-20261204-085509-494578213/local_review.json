@@ -1,0 +1,27 @@
+{
+  "status": "DIAGNOSTIC_EVIDENCE_VERIFIED_NOT_ACCEPTANCE",
+  "cases": 20,
+  "repeat_and_hook_checks_recomputed": 40,
+  "stage_comparisons_recomputed": 18,
+  "chess_first_route_change": {
+    "block_index": 3,
+    "token_index": 3,
+    "reference_experts": [
+      2,
+      4
+    ],
+    "new_engine_experts": [
+      2,
+      7
+    ],
+    "reference_probability_boundary_gap": 2.5331974029541016e-07,
+    "new_probability_boundary_gap": 2.9802322387695312e-08,
+    "input_relative_l2": 6.349910531978828e-07,
+    "output_relative_l2": 0.06623699772462163
+  },
+  "cake": {
+    "route_set_changes": 0,
+    "rotation_difference_degrees": 0.0016456164599448148
+  },
+  "scope": "Observed routing instability amplifies small differences in this trace. Engine-tactic cause and dataset accuracy impact remain unmeasured; REVIEW retained."
+}

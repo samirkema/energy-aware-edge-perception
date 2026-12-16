@@ -1,0 +1,60 @@
+{
+  "status": "NUMERICAL_CHECKS_VERIFIED_TIMING_REVIEW_REQUIRED",
+  "radio_trt_mode": "fp32",
+  "validation_protocol": "radio_sanity_v2_bijective_shape",
+  "raw_prediction_reassessment_failures": [],
+  "reported_mean_latency_ms": {
+    "original": 121.5875961175,
+    "moe": 111.58756595,
+    "radio": 79.5053423925,
+    "both": 65.66626099
+  },
+  "reported_median_paired_speedup": 1.8505886877963018,
+  "clock_reviews": [
+    {
+      "round": 1,
+      "variant": "original",
+      "perf_s": 12.000661537022097,
+      "utc_s": 11.505159616470337,
+      "difference_pct": 4.30678006276783,
+      "status": "REVIEW"
+    },
+    {
+      "round": 2,
+      "variant": "radio",
+      "perf_s": 7.947521266003605,
+      "utc_s": 7.355893611907959,
+      "difference_pct": 8.042906617598437,
+      "status": "REVIEW"
+    },
+    {
+      "round": 3,
+      "variant": "moe",
+      "perf_s": 10.61291286701453,
+      "utc_s": 10.061006307601929,
+      "difference_pct": 5.4855999741853765,
+      "status": "REVIEW"
+    },
+    {
+      "round": 4,
+      "variant": "original",
+      "perf_s": 12.070275720994687,
+      "utc_s": 11.510937213897705,
+      "difference_pct": 4.859191712223619,
+      "status": "REVIEW"
+    },
+    {
+      "round": 4,
+      "variant": "moe",
+      "perf_s": 12.534175898996182,
+      "utc_s": 300.1434531211853,
+      "difference_pct": 95.82393826396893,
+      "status": "REVIEW"
+    }
+  ],
+  "ordinary_predictions": 1600,
+  "component_predictions": 400,
+  "verification": "Prediction archive SHA and all four script hashes match. Raw prediction comparisons recomputed. Per-pass JSON means reproduce summary; raw timing CSVs not independently audited here.",
+  "scope": "One object, three sampling seeds. No held-out accuracy. Recorded speedups provisional due to host clock disagreement.",
+  "next_step": "Repeat cached FP32 comparison with laptop awake and otherwise idle; inspect clock checks before accepting timing."
+}

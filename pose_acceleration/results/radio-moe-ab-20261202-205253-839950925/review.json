@@ -1,0 +1,73 @@
+{
+  "status": "NUMERICAL_CHECKS_REPORTED_PASS_TIMING_REVIEW_REQUIRED",
+  "run": "radio-moe-ab-20261202-205253-839950925",
+  "prediction_archive_hash_verified": true,
+  "reported_mean_latency_ms": {
+    "original": 120.751105075,
+    "moe": 106.51407378,
+    "radio": 81.6736559675,
+    "both": 67.0553122975
+  },
+  "reported_median_paired_speedup": 1.80350488739234,
+  "ordinary_clock_reviews": [
+    {
+      "round": 1,
+      "variant": "moe",
+      "perf_s": 10.611051059997408,
+      "utc_s": 10.0141019821167,
+      "difference_pct": 5.961084468150486,
+      "status": "REVIEW"
+    },
+    {
+      "round": 2,
+      "variant": "moe",
+      "perf_s": 10.604436421010178,
+      "utc_s": 10.039550542831421,
+      "difference_pct": 5.6266052525837855,
+      "status": "REVIEW"
+    },
+    {
+      "round": 2,
+      "variant": "original",
+      "perf_s": 12.090651659003925,
+      "utc_s": 11.499162912368774,
+      "difference_pct": 5.14375482061334,
+      "status": "REVIEW"
+    },
+    {
+      "round": 3,
+      "variant": "both",
+      "perf_s": 6.750707027007593,
+      "utc_s": 6.181432485580444,
+      "difference_pct": 9.209427470980344,
+      "status": "REVIEW"
+    },
+    {
+      "round": 3,
+      "variant": "original",
+      "perf_s": 12.065816850023111,
+      "utc_s": 11.470465421676636,
+      "difference_pct": 5.190298793119531,
+      "status": "REVIEW"
+    },
+    {
+      "round": 4,
+      "variant": "radio",
+      "perf_s": 8.052972342004068,
+      "utc_s": 7.433528900146484,
+      "difference_pct": 8.33310060643441,
+      "status": "REVIEW"
+    }
+  ],
+  "component_clock_reviews": {
+    "original": {
+      "perf_s": 12.026515640987782,
+      "utc_s": 11.284289121627808,
+      "difference_pct": 6.577521289643319,
+      "status": "REVIEW"
+    }
+  },
+  "verification": "Exit 0, correctness failed_comparisons empty; prediction archive SHA verified; per-pass JSON means reproduce summary. Raw predictions and timing CSVs not independently recomputed in this review.",
+  "scope": "One repeated ROPE object, three sampling seeds, no labeled accuracy evaluation",
+  "next_step": "Diagnose host clock disagreement before another full timing run; preserve all flagged passes."
+}

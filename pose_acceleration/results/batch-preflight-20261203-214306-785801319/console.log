@@ -1,0 +1,26 @@
+Verified 186 objects / 37 frames. Maximum real batch: 6
+Loading original model. RADIO remains PyTorch; no engine build.
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Preparing fixed CPU observations once for all comparisons...
+original-capacity-1: 186 calls, actual sizes {1: 186}
+original-capacity-1: PASS
+original-capacity-2: 93 calls, actual sizes {2: 93}
+original-capacity-2: PASS
+original-capacity-4: 56 calls, actual sizes {2: 19, 4: 37}
+original-capacity-4: PASS
+original-capacity-8: 37 calls, actual sizes {4: 18, 6: 19}
+original-capacity-8: PASS
+original-capacity-16: 37 calls, actual sizes {4: 18, 6: 19}
+original-capacity-16: PASS
+moe-capacity-1: 186 calls, actual sizes {1: 186}
+moe-capacity-1: PASS
+moe-capacity-2: 93 calls, actual sizes {2: 93}
+moe-capacity-2: PASS
+moe-capacity-4: 56 calls, actual sizes {2: 19, 4: 37}
+moe-capacity-4: PASS
+moe-capacity-8: 37 calls, actual sizes {4: 18, 6: 19}
+moe-capacity-8: PASS
+moe-capacity-16: 37 calls, actual sizes {4: 18, 6: 19}
+moe-capacity-16: PASS
+Batch preflight PASS. TensorRT batching and final ablation still require integration.

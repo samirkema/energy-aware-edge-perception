@@ -1,0 +1,65 @@
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                            Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                     aten::copy_        39.57%      86.390ms        39.57%      86.390ms     533.271us           162  
+                  f2g/preprocess        24.22%      52.873ms        24.22%      52.873ms      17.624ms             3  
+                  f2g/base_model         3.39%       7.401ms        68.22%     148.941ms      49.647ms             3  
+                       f2g/radio         2.97%       6.477ms         2.99%       6.532ms       2.177ms             3  
+       f2g/transformer_inclusive         2.74%       5.990ms        51.16%     111.703ms      37.234ms             3  
+                       f2g/dgcnn         2.60%       5.682ms         6.75%      14.743ms       4.914ms             3  
+                     aten::addmm         2.21%       4.828ms         2.38%       5.192ms      35.321us           147  
+                      f2g/upload         2.01%       4.386ms         4.41%       9.619ms       3.206ms             3  
+     f2g/moe_blocks_blocks_2_mlp         1.18%       2.585ms         1.64%       3.579ms       1.193ms             3  
+     f2g/moe_blocks_blocks_4_mlp         1.10%       2.391ms         1.40%       3.049ms       1.016ms             3  
+                       aten::bmm         1.03%       2.246ms         1.03%       2.246ms      20.237us           111  
+                       f2g/model         0.77%       1.686ms        70.02%     152.867ms      50.956ms             3  
+                       aten::add         0.72%       1.566ms         0.72%       1.566ms      10.443us           150  
+                 aten::unsqueeze         0.66%       1.451ms         0.69%       1.500ms      19.225us            78  
+                      aten::sort         0.65%       1.413ms         0.76%       1.663ms     554.483us             3  
+                       aten::mul         0.58%       1.264ms         0.58%       1.264ms      11.385us           111  
+                     aten::empty         0.56%       1.230ms         0.56%       1.230ms       1.881us           654  
+                      f2g/decode         0.56%       1.221ms         1.36%       2.970ms     990.068us             3  
+     f2g/moe_blocks_blocks_0_mlp         0.55%       1.211ms         1.02%       2.231ms     743.724us             3  
+                      aten::topk         0.51%       1.121ms         0.51%       1.121ms      28.743us            39  
+         aten::cudnn_convolution         0.50%       1.082ms         0.50%       1.082ms      32.797us            33  
+                       aten::sum         0.49%       1.071ms         0.51%       1.123ms      14.395us            78  
+              aten::_convolution         0.49%       1.061ms         1.06%       2.312ms      70.054us            33  
+                    aten::linear         0.44%     954.323us         3.22%       7.024ms      47.786us           147  
+     f2g/moe_blocks_blocks_1_mlp         0.43%     929.191us         0.78%       1.702ms     567.221us             3  
+    aten::_batch_norm_impl_index         0.37%     817.768us         0.93%       2.041ms      52.340us            39  
+                  aten::_to_copy         0.36%     789.761us        39.26%      85.722ms       3.175ms            27  
+         aten::native_group_norm         0.32%     703.632us         0.38%     825.783us      68.815us            12  
+                       aten::cat         0.32%     702.027us         0.32%     702.027us      16.715us            42  
+         aten::native_layer_norm         0.31%     687.628us         0.43%     932.595us      19.429us            48  
+                       aten::pow         0.31%     687.232us         0.32%     703.478us      23.449us            30  
+     f2g/moe_blocks_blocks_3_mlp         0.31%     672.083us         0.59%       1.291ms     430.500us             3  
+     f2g/moe_blocks_blocks_7_mlp         0.29%     630.170us         0.59%       1.279ms     426.384us             3  
+                  aten::_softmax         0.28%     621.273us         0.28%     621.273us      11.505us            54  
+                      aten::gelu         0.28%     619.141us         0.28%     619.141us       9.828us            63  
+                aten::as_strided         0.27%     598.848us         0.27%     598.848us       0.585us          1023  
+                      aten::view         0.25%     543.755us         0.25%     543.755us       0.791us           687  
+     f2g/moe_blocks_blocks_5_mlp         0.25%     541.613us         0.51%       1.122ms     374.081us             3  
+     f2g/moe_blocks_blocks_6_mlp         0.23%     511.224us         0.51%       1.119ms     373.050us             3  
+                   aten::reshape         0.23%     510.824us         0.58%       1.274ms       3.034us           420  
+                    aten::gather         0.21%     460.277us         0.22%     474.171us      15.806us            30  
+                    aten::matmul         0.21%     459.710us         1.11%       2.414ms      38.316us            63  
+          aten::cudnn_batch_norm         0.20%     446.611us         0.29%     630.040us      30.002us            21  
+                     aten::index         0.20%     430.944us         0.22%     471.787us      31.452us            15  
+                       aten::max         0.18%     400.299us         0.19%     414.381us      19.732us            21  
+                       aten::div         0.18%     398.518us         0.18%     398.518us      13.284us            30  
+                   aten::softmax         0.18%     392.411us         0.46%       1.014ms      18.772us            54  
+                        aten::to         0.17%     365.778us        39.43%      86.088ms       1.025ms            84  
+                      aten::add_         0.17%     362.718us         0.17%     362.718us       9.300us            39  
+                 aten::transpose         0.15%     333.633us         0.23%     512.557us       1.942us           264  
+           FurthestPointSampling         0.15%     332.909us         0.29%     626.814us      69.646us             9  
+                     aten::zero_         0.14%     303.065us         0.24%     521.542us      24.835us            21  
+                aten::group_norm         0.14%     299.971us         0.52%       1.126ms      93.813us            12  
+                     aten::cross         0.13%     289.424us         0.19%     409.861us      68.310us             6  
+                     aten::fill_         0.13%     289.282us         0.13%     289.282us       9.643us            30  
+                    aten::arange         0.13%     285.043us         0.28%     606.561us      16.849us            36  
+         aten::native_batch_norm         0.13%     282.464us         0.26%     569.411us      31.634us            18  
+                    aten::expand         0.13%     281.385us         0.18%     388.316us       1.703us           228  
+                         aten::t         0.12%     260.577us         0.26%     560.630us       3.814us           147  
+                       aten::sub         0.12%     259.134us         0.12%     259.134us      17.276us            15  
+--------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 218.329ms

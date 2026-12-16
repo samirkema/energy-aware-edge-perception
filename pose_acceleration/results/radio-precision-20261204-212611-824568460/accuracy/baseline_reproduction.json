@@ -1,0 +1,14 @@
+{
+  "iou": {
+    "passed": true,
+    "max_abs_difference": 0.0
+  },
+  "degrees": {
+    "passed": true,
+    "max_abs_difference": 0.0
+  },
+  "shift_cm": {
+    "passed": true,
+    "max_abs_difference": 0.0
+  }
+}

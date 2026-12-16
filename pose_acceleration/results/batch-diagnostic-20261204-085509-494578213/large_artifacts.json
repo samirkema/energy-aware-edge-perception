@@ -1,0 +1,105 @@
+{
+  "note": "Stage tensors retained locally; index replaces large arrays in the essential Git package.",
+  "files": {
+    "moe-object-12-capacity-1-stages.npz": {
+      "bytes": 7995435,
+      "sha256": "9e130faa6ebd8a53e3552e4adee0163aea14841f85ca49a05f5bc781996c05e3",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\moe-object-12-capacity-1-stages.npz"
+    },
+    "moe-object-12-capacity-2-stages.npz": {
+      "bytes": 7994823,
+      "sha256": "055ecc543f7c8036fbff54c3b14f350443fd604a0ea20335293a1b6cbe601331",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\moe-object-12-capacity-2-stages.npz"
+    },
+    "moe-object-137-capacity-1-stages.npz": {
+      "bytes": 11233255,
+      "sha256": "f844312d42bc474d5c4de4585823c0b63a900a9b42513c02484c897396e26201",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\moe-object-137-capacity-1-stages.npz"
+    },
+    "moe-object-137-capacity-2-stages.npz": {
+      "bytes": 11232390,
+      "sha256": "36a592ccdea8ccff9bc282a5b361483cb5303b3953fee54a85ca2432ac6d399b",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\moe-object-137-capacity-2-stages.npz"
+    },
+    "new_both-object-12-capacity-1-stages.npz": {
+      "bytes": 7996047,
+      "sha256": "c838c4a66594248ede08b30af2586f207759c781e2aa9bc5b8337c196fa0c4fd",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_both-object-12-capacity-1-stages.npz"
+    },
+    "new_both-object-12-capacity-2-stages.npz": {
+      "bytes": 7995903,
+      "sha256": "0bc7295233114d4efad221088b83ce1e540d1ff1ecee154b5a2cf9532cc5ef88",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_both-object-12-capacity-2-stages.npz"
+    },
+    "new_both-object-137-capacity-1-stages.npz": {
+      "bytes": 11233665,
+      "sha256": "54d913b61ad3d56906637719d807c3bb995f647e7f0e8b29d0e0a42359e1b144",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_both-object-137-capacity-1-stages.npz"
+    },
+    "new_both-object-137-capacity-2-stages.npz": {
+      "bytes": 11233458,
+      "sha256": "3a109eecc8942795c225f9c93ccf45452a23f94fed883bde5a5ba4a4155a245a",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_both-object-137-capacity-2-stages.npz"
+    },
+    "new_radio-object-12-capacity-1-stages.npz": {
+      "bytes": 7996072,
+      "sha256": "a2f25fa8fab909858c813fdd360ebf907b34eed9090fd00f2e4c6cb354170dd4",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_radio-object-12-capacity-1-stages.npz"
+    },
+    "new_radio-object-12-capacity-2-stages.npz": {
+      "bytes": 7995999,
+      "sha256": "fefb10bace2b3d7cf2798b3f952fe6cb26455cf326a865a8c4d8bbc4a59800eb",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_radio-object-12-capacity-2-stages.npz"
+    },
+    "new_radio-object-137-capacity-1-stages.npz": {
+      "bytes": 11233644,
+      "sha256": "13d285bc6f42e26e2eb240fae9f16dbac8a6d9f3d20860cfe15260c44b803c91",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_radio-object-137-capacity-1-stages.npz"
+    },
+    "new_radio-object-137-capacity-2-stages.npz": {
+      "bytes": 11233641,
+      "sha256": "ff2da0d1b2641053b3c1f74e020e994abae255fbd1fc3fa8ea9c08c2a806f3e3",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\new_radio-object-137-capacity-2-stages.npz"
+    },
+    "old_both-object-12-capacity-1-stages.npz": {
+      "bytes": 7994455,
+      "sha256": "3f25cb5d8ecd4f4065589cd4d91f1762ef0c98b4558bd365a0d7cf2be4e6804c",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\old_both-object-12-capacity-1-stages.npz"
+    },
+    "old_both-object-137-capacity-1-stages.npz": {
+      "bytes": 11232071,
+      "sha256": "62c9cdfa4bece25ebbf89df8e36312e7e6e7bd5e3b2bdd9025c43909a5a805df",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\old_both-object-137-capacity-1-stages.npz"
+    },
+    "old_radio-object-12-capacity-1-stages.npz": {
+      "bytes": 7994388,
+      "sha256": "b86de5d8c779026b756dc2a25301ad5b862d431b23555e381a892f1f3f0ef7a3",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\old_radio-object-12-capacity-1-stages.npz"
+    },
+    "old_radio-object-137-capacity-1-stages.npz": {
+      "bytes": 11232108,
+      "sha256": "f9a63a71489d003700f210dea3e2a2c97fca6f8b479b67571973d77438575779",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\old_radio-object-137-capacity-1-stages.npz"
+    },
+    "original-object-12-capacity-1-stages.npz": {
+      "bytes": 7995435,
+      "sha256": "98587c4ca2d93079c2b622ca66d8a4560827d574ec828178cb2198635a2bbf10",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\original-object-12-capacity-1-stages.npz"
+    },
+    "original-object-12-capacity-2-stages.npz": {
+      "bytes": 7994828,
+      "sha256": "bc054497338fd46e2c030673676b5186c5474b7314d70c3af400658d21195d3c",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\original-object-12-capacity-2-stages.npz"
+    },
+    "original-object-137-capacity-1-stages.npz": {
+      "bytes": 11233398,
+      "sha256": "b57acf587bee2cdf84376584cf6bc9a8863a657151baf347d64f3b9fb018f6aa",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\original-object-137-capacity-1-stages.npz"
+    },
+    "original-object-137-capacity-2-stages.npz": {
+      "bytes": 11232243,
+      "sha256": "5be0ab28069bb2aa75299cd09ebf8449907f9eb316403714bd6ec63ab84c918a",
+      "local_path": "f2g-profile-results\\batch-diagnostic-20261204-085509-494578213\\original-object-137-capacity-2-stages.npz"
+    }
+  }
+}

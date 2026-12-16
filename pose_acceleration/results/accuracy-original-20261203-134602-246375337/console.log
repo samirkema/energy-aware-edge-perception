@@ -1,0 +1,19 @@
+Verified dataset: 37 frames / 186 objects.
+Running original FP32 accuracy; batch 1, seed 0, no TensorRT or batched MoE.
+rope full: 37 frames, 186 candidate objects
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+batch=0 completed=0 elapsed=14.4s
+batch=20 completed=20 elapsed=17.4s
+batch=40 completed=40 elapsed=19.8s
+batch=60 completed=60 elapsed=22.3s
+batch=80 completed=80 elapsed=24.8s
+batch=100 completed=100 elapsed=27.3s
+batch=120 completed=120 elapsed=29.8s
+batch=140 completed=140 elapsed=32.2s
+batch=160 completed=160 elapsed=34.6s
+batch=180 completed=180 elapsed=37.0s
+{"iou_mean": 0.5483562227296876, "iou_acc": [0.8055555555555556, 0.7342105263157894, 0.20204678362573097], "iou_auc": [0.4492105263157895, 0.28685672514619887, 0.06312280701754386], "deg_mean": 29.266664531936602, "sht_mean": 1.5565586301850085, "pose_acc": [0.43128654970760233, 0.4701754385964912, 0.565204678362573, 0.6152046783625731], "pose_auc": [0.12843818713450292, 0.17334175438596494, 0.23092450292397665, 0.31140809941520475]}
+Evaluated objects: 186 Excluded: 0
+Original AUC50 (%): 28.68567251461989
+Accuracy baseline complete. Runtime is not a validated performance measurement.

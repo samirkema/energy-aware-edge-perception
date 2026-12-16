@@ -1,0 +1,24 @@
+{
+  "estimators": 1,
+  "modules": [
+    "blocks.blocks.0.mlp",
+    "blocks.blocks.1.mlp",
+    "blocks.blocks.2.mlp",
+    "blocks.blocks.3.mlp",
+    "blocks.blocks.4.mlp",
+    "blocks.blocks.5.mlp",
+    "blocks.blocks.6.mlp",
+    "blocks.blocks.7.mlp"
+  ],
+  "calls": {
+    "blocks.blocks.0.mlp": 186,
+    "blocks.blocks.1.mlp": 186,
+    "blocks.blocks.2.mlp": 186,
+    "blocks.blocks.3.mlp": 186,
+    "blocks.blocks.4.mlp": 186,
+    "blocks.blocks.5.mlp": 186,
+    "blocks.blocks.6.mlp": 186,
+    "blocks.blocks.7.mlp": 186
+  },
+  "packed_bytes": 268828672
+}

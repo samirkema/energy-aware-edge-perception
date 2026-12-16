@@ -1,0 +1,518 @@
+{
+  "status": "PREDICTIONS_SAVED_AUC_PENDING",
+  "modes": {
+    "tf32": {
+      "feature_diagnostic": {
+        "objects": 6,
+        "min_cosine": 0.9999745967047453,
+        "max_relative_l2": 0.0071278351796695595,
+        "checks": [
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.9999992459305579,
+                "relative_l2": 0.0012280632156438384,
+                "max_abs": 0.0077345967292785645
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999989314622163,
+                "relative_l2": 0.0014620181108025274,
+                "max_abs": 0.01929163932800293
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999993713266601,
+                "relative_l2": 0.0011213304921944465,
+                "max_abs": 0.013972610235214233
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.9999995605375183,
+                "relative_l2": 0.0009375867944774755,
+                "max_abs": 0.0020288117229938507
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999992232487208,
+                "relative_l2": 0.0012463955876625124,
+                "max_abs": 0.00950659066438675
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999995938679791,
+                "relative_l2": 0.0009034886299665182,
+                "max_abs": 0.013326406478881836
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.9999942982712439,
+                "relative_l2": 0.003376896208858594,
+                "max_abs": 0.009572625160217285
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999745967047453,
+                "relative_l2": 0.0071278351796695595,
+                "max_abs": 0.1985083371400833
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999915388554624,
+                "relative_l2": 0.00411414518824235,
+                "max_abs": 0.13004207611083984
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.9999954993682914,
+                "relative_l2": 0.003000213343456518,
+                "max_abs": 0.008470963686704636
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999887296798537,
+                "relative_l2": 0.004747690784758496,
+                "max_abs": 0.05071699619293213
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999943350623793,
+                "relative_l2": 0.003366081370726902,
+                "max_abs": 0.03174257278442383
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.9999989083939343,
+                "relative_l2": 0.001477677446783659,
+                "max_abs": 0.009920254349708557
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999989077823042,
+                "relative_l2": 0.0014780243387274754,
+                "max_abs": 0.010296821594238281
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999993343113975,
+                "relative_l2": 0.001154129919638675,
+                "max_abs": 0.009803295135498047
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.999996849415557,
+                "relative_l2": 0.0025102992827763762,
+                "max_abs": 0.0253228098154068
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999951777572292,
+                "relative_l2": 0.0031055695943533346,
+                "max_abs": 0.052620112895965576
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999982241759865,
+                "relative_l2": 0.0018846563475739442,
+                "max_abs": 0.04876953363418579
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          }
+        ]
+      },
+      "vs_fp32_batch_engine": {
+        "strict": false,
+        "rotation_deg_max": 2.7115704087590724,
+        "rotation_deg_mean": 0.10230298434377606,
+        "translation_mm_max": 0.6258956789970398,
+        "size_mm_max": 1.0858252048492432
+      }
+    },
+    "fp16": {
+      "feature_diagnostic": {
+        "objects": 6,
+        "min_cosine": 0.9998557465393425,
+        "max_relative_l2": 0.016984908110552963,
+        "checks": [
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9998557465393425,
+                "relative_l2": 0.016984908110552963,
+                "max_abs": 0.242217019200325
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9999358152148409,
+                "relative_l2": 0.011330139597858859,
+                "max_abs": 0.13517427444458008
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999562032671536,
+                "relative_l2": 0.009359407511840383,
+                "max_abs": 0.15325772762298584
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.999977387740868,
+                "relative_l2": 0.006725250960290267,
+                "max_abs": 0.014707818627357483
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999579446525632,
+                "relative_l2": 0.009171260276085383,
+                "max_abs": 0.08915745466947556
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999748997492953,
+                "relative_l2": 0.007085191133231078,
+                "max_abs": 0.07119607925415039
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999424439946335,
+                "relative_l2": 0.010729029033252456,
+                "max_abs": 0.030314326286315918
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9998706610845476,
+                "relative_l2": 0.016083369170745647,
+                "max_abs": 0.1507866382598877
+              },
+              "layer23": {
+                "passed": false,
+                "cosine": 0.9999315197536623,
+                "relative_l2": 0.011702893563546845,
+                "max_abs": 0.08658814430236816
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999426573953363,
+                "relative_l2": 0.010708973207768998,
+                "max_abs": 0.023028165102005005
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.999889201861596,
+                "relative_l2": 0.014887856880283993,
+                "max_abs": 0.2361769676208496
+              },
+              "layer23": {
+                "passed": false,
+                "cosine": 0.9999401618743718,
+                "relative_l2": 0.010939595921995242,
+                "max_abs": 0.12009954452514648
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.999888749025584,
+                "relative_l2": 0.014916280063917339,
+                "max_abs": 0.16026359796524048
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9999335456322747,
+                "relative_l2": 0.011528633057925966,
+                "max_abs": 0.06284594535827637
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999565379253454,
+                "relative_l2": 0.009326775591215893,
+                "max_abs": 0.08555459976196289
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999387182846647,
+                "relative_l2": 0.011070848433716918,
+                "max_abs": 0.06712410226464272
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9999055400104331,
+                "relative_l2": 0.013747014506683893,
+                "max_abs": 0.12989038228988647
+              },
+              "layer23": {
+                "passed": false,
+                "cosine": 0.9999460432050344,
+                "relative_l2": 0.01039125613054111,
+                "max_abs": 0.10439254343509674
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          }
+        ]
+      },
+      "vs_fp32_batch_engine": {
+        "strict": false,
+        "rotation_deg_max": 2.577746471677192,
+        "rotation_deg_mean": 0.2707999415252071,
+        "translation_mm_max": 0.6046561002731323,
+        "size_mm_max": 1.1569335460662842
+      }
+    },
+    "mixed": {
+      "feature_diagnostic": {
+        "objects": 6,
+        "min_cosine": 0.9998731933230646,
+        "max_relative_l2": 0.015925443511450883,
+        "checks": [
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999201442103914,
+                "relative_l2": 0.012637457653698853,
+                "max_abs": 0.147246316075325
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9999304383801949,
+                "relative_l2": 0.011795173304823627,
+                "max_abs": 0.2562680244445801
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.999956547078078,
+                "relative_l2": 0.00932278434162997,
+                "max_abs": 0.18608570098876953
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": true,
+            "layers": {
+              "layer8": {
+                "passed": true,
+                "cosine": 0.9999778707030544,
+                "relative_l2": 0.006652677403670539,
+                "max_abs": 0.015196099877357483
+              },
+              "layer16": {
+                "passed": true,
+                "cosine": 0.9999625811469627,
+                "relative_l2": 0.008651505817644267,
+                "max_abs": 0.04887104034423828
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999765625934227,
+                "relative_l2": 0.006847027899118129,
+                "max_abs": 0.05166482925415039
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999435583213641,
+                "relative_l2": 0.010624555921999448,
+                "max_abs": 0.03251159191131592
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9998731933230646,
+                "relative_l2": 0.015925443511450883,
+                "max_abs": 0.15834200382232666
+              },
+              "layer23": {
+                "passed": false,
+                "cosine": 0.9999338810664878,
+                "relative_l2": 0.011499316543623544,
+                "max_abs": 0.08677864074707031
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999424639103999,
+                "relative_l2": 0.01072750640354449,
+                "max_abs": 0.023272305727005005
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.999887625804918,
+                "relative_l2": 0.014992353291764803,
+                "max_abs": 0.2459425926208496
+              },
+              "layer23": {
+                "passed": false,
+                "cosine": 0.9999380305943552,
+                "relative_l2": 0.01114034130876042,
+                "max_abs": 0.13572454452514648
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999026345242148,
+                "relative_l2": 0.013954430776889497,
+                "max_abs": 0.14024406671524048
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9999356641719044,
+                "relative_l2": 0.011343776906219802,
+                "max_abs": 0.07188105583190918
+              },
+              "layer23": {
+                "passed": true,
+                "cosine": 0.9999571740595636,
+                "relative_l2": 0.009258435223604193,
+                "max_abs": 0.08152079582214355
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          },
+          {
+            "passed": false,
+            "layers": {
+              "layer8": {
+                "passed": false,
+                "cosine": 0.9999377400892726,
+                "relative_l2": 0.011158690798043503,
+                "max_abs": 0.07127449288964272
+              },
+              "layer16": {
+                "passed": false,
+                "cosine": 0.9999057304901584,
+                "relative_l2": 0.013735548380541385,
+                "max_abs": 0.13938134908676147
+              },
+              "layer23": {
+                "passed": false,
+                "cosine": 0.9999441533704667,
+                "relative_l2": 0.010573011902931494,
+                "max_abs": 0.11153365671634674
+              }
+            },
+            "min_cosine": 0.999,
+            "max_relative_l2": 0.01
+          }
+        ]
+      },
+      "vs_fp32_batch_engine": {
+        "strict": false,
+        "rotation_deg_max": 1.985330771167901,
+        "rotation_deg_mean": 0.24459957379974961,
+        "translation_mm_max": 0.4839026629924774,
+        "size_mm_max": 2.2083520889282227
+      }
+    }
+  },
+  "energy": null,
+  "scope": "Predictions for the AUC50 decision; feature/prediction differences are diagnostics, not gates",
+  "observations_sha256": "84e1b2a0d9f60acd34e8591a0889d9ab45796c961254685fd15e3fc98c557962",
+  "occupancy": {
+    "capacity": 8,
+    "objects": 186,
+    "frames": 37,
+    "calls": 37,
+    "actual_batch_sizes": {
+      "4": 18,
+      "6": 19
+    },
+    "maximum_actual_batch": 6,
+    "full_capacity_calls": 0
+  }
+}

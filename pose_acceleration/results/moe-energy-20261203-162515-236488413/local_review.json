@@ -1,0 +1,78 @@
+{
+  "clock_report": "host-clock-repeat-20261203T082508-767272Z.json",
+  "clock_status": "PASS_RELATIVE",
+  "clock_windows": 65,
+  "host_elapsed_bounds_s": [
+    661.2569111,
+    661.2578346
+  ],
+  "energy_passes_covered": [
+    {
+      "name": "energy-01-original",
+      "covered": true
+    },
+    {
+      "name": "energy-01-batched",
+      "covered": true
+    },
+    {
+      "name": "energy-02-batched",
+      "covered": true
+    },
+    {
+      "name": "energy-02-original",
+      "covered": true
+    },
+    {
+      "name": "energy-03-original",
+      "covered": true
+    },
+    {
+      "name": "energy-03-batched",
+      "covered": true
+    },
+    {
+      "name": "energy-04-batched",
+      "covered": true
+    },
+    {
+      "name": "energy-04-original",
+      "covered": true
+    }
+  ],
+  "raw_traces_recomputed": true,
+  "recomputation_float_tolerance": {
+    "relative": 1e-12,
+    "absolute": 1e-10
+  },
+  "script_hashes_match": true,
+  "energy_means_diagnostic": {
+    "original": {
+      "workload_ms_per_object": 119.62148661625037,
+      "average_W": 68.96997127323972,
+      "diagnostic_J_per_object": 8.250072363000559
+    },
+    "batched": {
+      "workload_ms_per_object": 103.78058004062495,
+      "average_W": 76.12522001538991,
+      "diagnostic_J_per_object": 7.90037742267444
+    }
+  },
+  "counter_power_ratio_range": [
+    71.03921792961332,
+    177.02310842530966
+  ],
+  "counter_implied_watts_range": [
+    4905.137338036959,
+    12030.295741857793
+  ],
+  "diagnostic_median_paired_energy_reduction_pct": 4.329564222975375,
+  "first_control_pass": {
+    "mean_ms": 640.24472734,
+    "median_ms": 119.429103,
+    "max_ms": 51868.712991,
+    "over_1000ms": 1
+  },
+  "correctness": "PASS",
+  "status": "REVIEW: sensor disagreement and control-pass latency anomaly; concurrent clocks pass"
+}

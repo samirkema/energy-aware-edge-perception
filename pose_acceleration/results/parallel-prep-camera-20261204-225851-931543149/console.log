@@ -1,0 +1,116 @@
+test_above_sequential_capacity_backlog_grows_but_prefetch_keeps_up (__main__.PacingTests) ... ok
+test_below_capacity_keeps_up_with_low_latency (__main__.PacingTests) ... ok
+test_depth_bounds_frames_waiting_for_gpu (__main__.PacingTests) ... ok
+test_feeder_error_surfaces (__main__.PacingTests) ... ok
+test_frame_mix_is_not_backlog (__main__.PacingTests) ... ok
+test_summary (__main__.PacingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.638s
+
+OK
+test_parse_and_validate (__main__.ParseTests) ... ok
+test_schedule_rotates_and_covers_everything (__main__.ParseTests) ... ok
+test_depth_bounds_outstanding_frames (__main__.StreamTests) ... ok
+test_prefetch_overlaps_cpu_and_gpu (__main__.StreamTests) ... ok
+test_sequential_and_prefetch_keep_order_and_alignment (__main__.StreamTests) ... ok
+test_stuck_worker_times_out_and_keep_observations (__main__.StreamTests) ... ok
+test_paired_speedup_vs_sequential (__main__.SummaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.703s
+
+OK
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+CPUs: {'cpu_count': 16, 'affinity': 16, 'torch_threads': 8}. Loading F2G and preloading 37 frames (untimed)...
+Validating C9: Final configuration, mixed FP16 RADIO engine
+[12/04/2026-22:59:29] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C9: reproduction check PASS
+Validating C10: Mixed final configuration + parallel object preparation, 4 threads
+[12/04/2026-22:59:34] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C10: reproduction check PASS
+Validating C11: Mixed final configuration + parallel object preparation, 4 processes
+[12/04/2026-22:59:40] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+C11: reproduction check PASS
+[12/04/2026-22:59:45] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C9@10fps: achieved 9.93 fps, p50 165 ms, p95 182 ms, keeps up True, clock OK
+round-1/C9@11fps: achieved 10.91 fps, p50 165 ms, p95 198 ms, keeps up True, clock OK
+round-1/C9@12fps: achieved 11.62 fps, p50 189 ms, p95 299 ms, keeps up False, clock OK
+round-1/C9@13fps: achieved 12.16 fps, p50 287 ms, p95 461 ms, keeps up False, clock OK
+round-1/C9@14fps: achieved 12.30 fps, p50 470 ms, p95 774 ms, keeps up False, clock OK
+round-1/C9@15fps: achieved 12.67 fps, p50 521 ms, p95 913 ms, keeps up False, clock OK
+round-1/C9@16fps: achieved 12.95 fps, p50 642 ms, p95 1093 ms, keeps up False, clock OK
+[12/04/2026-23:00:34] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C10@10fps: achieved 9.94 fps, p50 121 ms, p95 135 ms, keeps up True, clock OK
+round-1/C10@11fps: achieved 10.91 fps, p50 124 ms, p95 145 ms, keeps up True, clock OK
+round-1/C10@12fps: achieved 11.62 fps, p50 147 ms, p95 280 ms, keeps up False, clock OK
+round-1/C10@13fps: achieved 12.03 fps, p50 268 ms, p95 477 ms, keeps up False, clock OK
+round-1/C10@14fps: achieved 12.12 fps, p50 448 ms, p95 812 ms, keeps up False, clock OK
+round-1/C10@15fps: achieved 12.26 fps, p50 632 ms, p95 1082 ms, keeps up False, clock OK
+round-1/C10@16fps: achieved 12.53 fps, p50 717 ms, p95 1240 ms, keeps up False, clock OK
+[12/04/2026-23:01:24] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-1/C11@10fps: achieved 9.97 fps, p50 124 ms, p95 132 ms, keeps up True, clock OK
+round-1/C11@11fps: achieved 10.91 fps, p50 124 ms, p95 149 ms, keeps up True, clock OK
+round-1/C11@12fps: achieved 11.64 fps, p50 142 ms, p95 263 ms, keeps up True, clock OK
+round-1/C11@13fps: achieved 12.13 fps, p50 247 ms, p95 430 ms, keeps up False, clock OK
+round-1/C11@14fps: achieved 12.23 fps, p50 419 ms, p95 769 ms, keeps up False, clock OK
+round-1/C11@15fps: achieved 12.39 fps, p50 586 ms, p95 1009 ms, keeps up False, clock OK
+round-1/C11@16fps: achieved 12.57 fps, p50 688 ms, p95 1222 ms, keeps up False, clock OK
+[12/04/2026-23:02:13] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C10@16fps: achieved 12.37 fps, p50 759 ms, p95 1313 ms, keeps up False, clock OK
+round-2/C10@15fps: achieved 12.27 fps, p50 637 ms, p95 1076 ms, keeps up False, clock OK
+round-2/C10@14fps: achieved 12.06 fps, p50 477 ms, p95 842 ms, keeps up False, clock OK
+round-2/C10@13fps: achieved 11.89 fps, p50 319 ms, p95 552 ms, keeps up False, clock OK
+round-2/C10@12fps: achieved 11.57 fps, p50 158 ms, p95 320 ms, keeps up False, clock OK
+round-2/C10@11fps: achieved 10.90 fps, p50 126 ms, p95 147 ms, keeps up True, clock OK
+round-2/C10@10fps: achieved 9.94 fps, p50 122 ms, p95 135 ms, keeps up True, clock OK
+[12/04/2026-23:03:03] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C11@16fps: achieved 12.45 fps, p50 754 ms, p95 1287 ms, keeps up False, clock OK
+round-2/C11@15fps: achieved 12.53 fps, p50 549 ms, p95 955 ms, keeps up False, clock OK
+round-2/C11@14fps: achieved 12.20 fps, p50 446 ms, p95 776 ms, keeps up False, clock OK
+round-2/C11@13fps: achieved 12.05 fps, p50 267 ms, p95 480 ms, keeps up False, clock OK
+round-2/C11@12fps: achieved 11.60 fps, p50 146 ms, p95 278 ms, keeps up False, clock OK
+round-2/C11@11fps: achieved 10.91 fps, p50 125 ms, p95 143 ms, keeps up True, clock OK
+round-2/C11@10fps: achieved 9.94 fps, p50 124 ms, p95 136 ms, keeps up True, clock OK
+[12/04/2026-23:03:53] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+round-2/C9@16fps: achieved 12.72 fps, p50 720 ms, p95 1186 ms, keeps up False, clock OK
+round-2/C9@15fps: achieved 12.69 fps, p50 532 ms, p95 916 ms, keeps up False, clock OK
+round-2/C9@14fps: achieved 12.50 fps, p50 394 ms, p95 668 ms, keeps up False, clock OK
+round-2/C9@13fps: achieved 12.30 fps, p50 246 ms, p95 409 ms, keeps up False, clock OK
+round-2/C9@12fps: achieved 11.61 fps, p50 186 ms, p95 299 ms, keeps up False, clock OK
+round-2/C9@11fps: achieved 10.90 fps, p50 165 ms, p95 186 ms, keeps up True, clock OK
+round-2/C9@10fps: achieved 9.93 fps, p50 163 ms, p95 171 ms, keeps up True, clock OK
+Camera-rate latency (frames arrive at a fixed rate; latency = arrival -> decoded poses)
+achieved fps and growth: median over rounds; latency: pooled frames, ms
+
+condition@rate    achieved  keeps up     p50     p95      max   growth    wait   queue     GPU
+C9@10fps              9.93       yes     163     179      186        2       0       0      75
+C9@11fps             10.91       yes     165     196      200       -3       2       3      75
+C9@12fps             11.61        NO     188     300      322       26      39       6      76
+C9@13fps             12.23        NO     268     442      506      106     114       6      77
+C9@14fps             12.40        NO     434     726      840      295     240       6      77
+C9@15fps             12.68        NO     526     922     1005      414     314       7      76
+C9@16fps             12.83        NO     649    1145     1290      557     414       6      76
+C10@10fps             9.94       yes     122     136      142        2       0       0      75
+C10@11fps            10.91       yes     125     146      148        0       0       4      76
+C10@12fps            11.59        NO     152     304      340       35      31      27      78
+C10@13fps            11.96        NO     292     518      613      194     132      36      79
+C10@14fps            12.09        NO     463     832      924      379     258      37      80
+C10@15fps            12.26        NO     632    1086     1186      542     368      37      81
+C10@16fps            12.45        NO     722    1288     1429      655     450      39      80
+C11@10fps             9.95       yes     124     134      143        1       0       0      75
+C11@11fps            10.91       yes     125     145      150        2       0       3      76
+C11@12fps            11.62        NO     144     272      302       28      22      26      77
+C11@13fps            12.09        NO     255     458      538      145     108      37      78
+C11@14fps            12.22        NO     430     779      858      349     238      38      79
+C11@15fps            12.46        NO     557     990     1105      484     328      38      79
+C11@16fps            12.51        NO     695    1264     1400      647     439      40      79
+
+C9: Final configuration, mixed FP16 RADIO engine
+C10: Mixed final configuration + parallel object preparation, 4 threads
+C11: Mixed final configuration + parallel object preparation, 4 processes
+
+Rounds 2; 2 sweeps (74 frames at default) per rate; keeps up = achieved >= 97% of offered and same-frame latency growth (last minus first sweep) < 100 ms.
+C3/C5 batch engine: strict numerical REVIEW on objects 12/137, no AUC50 decrease.
+Status: COMPLETE

@@ -1,0 +1,40 @@
+[Thu Dec  3 15:23:52 2026] virtiofs virtio1: Cache len: 0x200000000 @ 0xc00000000
+[Thu Dec  3 15:23:52 2026] scsi 0:0:0:3: Direct-Access     Msft     Virtual Disk     1.0  PQ: 0 ANSI: 5
+[Thu Dec  3 15:23:52 2026] sd 0:0:0:3: Attached scsi generic sg3 type 0
+[Thu Dec  3 15:23:52 2026] sd 0:0:0:3: [sdd] 2147483648 512-byte logical blocks: (1.10 TB/1.00 TiB)
+[Thu Dec  3 15:23:52 2026] sd 0:0:0:3: [sdd] 4096-byte physical blocks
+[Thu Dec  3 15:23:52 2026] sd 0:0:0:3: [sdd] Write Protect is off
+[Thu Dec  3 15:23:52 2026] sd 0:0:0:3: [sdd] Mode Sense: 0f 00 00 00
+[Thu Dec  3 15:23:52 2026] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[Thu Dec  3 15:23:52 2026] sd 0:0:0:3: [sdd] Attached SCSI disk
+[Thu Dec  3 15:23:52 2026] EXT4-fs (sdd): mounted filesystem f07c49a2-0365-4a41-bc5b-5314801a1005 r/w with ordered data mode. Quota mode: none.
+[Thu Dec  3 15:23:53 2026] systemd[280]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+[Thu Dec  3 15:23:53 2026] Failed to connect to bus: No such file or directory
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:23:54 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[Thu Dec  3 15:23:54 2026] Failed to connect to bus: No such file or directory
+[Thu Dec  3 15:23:54 2026] systemd-journald[70]: Received client request to flush runtime journal.
+[Thu Dec  3 15:23:54 2026] systemd-journald[70]: File /var/log/journal/3d291f01bd52499f86fabbfb7689d76f/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[Thu Dec  3 15:23:54 2026] ACPI: AC: AC Adapter [AC1] (off-line)
+[Thu Dec  3 15:23:54 2026] ACPI: battery: Slot [BAT1] (battery present)
+[Thu Dec  3 15:23:55 2026] kvm_intel: Using Hyper-V Enlightened VMCS
+[Thu Dec  3 15:23:55 2026] intel_rapl_msr: PL4 support detected.
+[Thu Dec  3 15:23:56 2026] systemd-journald[70]: File /var/log/journal/3d291f01bd52499f86fabbfb7689d76f/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.
+[Thu Dec  3 15:23:56 2026] TCP: eth0: Driver has suspect GRO implementation, TCP performance may be compromised.
+[Thu Dec  3 15:23:57 2026] WSL (261) ERROR: CheckConnection: getaddrinfo() failed: -5
+[Thu Dec  3 15:24:39 2026] hv_balloon: Max. dynamic memory size: 7992 MB
+[Thu Dec  3 15:33:51 2026] mini_init (243): drop_caches: 1
+[Thu Dec  3 15:42:53 2026] WSL (274) ERROR: No buffer space available @telemetry.cpp:190 (StartTelemetryAgent)
+[Thu Dec  3 15:48:20 2026] hv_utils: TimeSync IC version 4.0
+[Thu Dec  3 15:50:00 2026] WSL (261) ERROR: CheckConnection: getaddrinfo() failed: -5
+[Thu Dec  3 15:50:05 2026] WSL (261) ERROR: CheckConnection: getaddrinfo() failed: -5
+[Thu Dec  3 15:54:04 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:54:08 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Thu Dec  3 15:54:10 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22

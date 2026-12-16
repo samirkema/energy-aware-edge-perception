@@ -1,0 +1,85 @@
+{
+  "teammate_revision": "0f0df79dba96d814539da94820a08fd34e6ea0c1",
+  "variants": [
+    "original",
+    "moe",
+    "radio",
+    "both"
+  ],
+  "radio_trt_mode": "fp32",
+  "precision": "FP32 model; TRT mode applies only to RADIO; PyTorch and TRT TF32 disabled",
+  "preprocessing": "original CPU preprocessing for all variants",
+  "rounds": 4,
+  "order": [
+    [
+      "original",
+      "moe",
+      "both",
+      "radio"
+    ],
+    [
+      "moe",
+      "radio",
+      "original",
+      "both"
+    ],
+    [
+      "radio",
+      "both",
+      "moe",
+      "original"
+    ],
+    [
+      "both",
+      "original",
+      "radio",
+      "moe"
+    ]
+  ],
+  "warmup": 30,
+  "iterations": 100,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "strict_moe_tolerance": {
+    "rtol": 0.0001,
+    "atol": 1e-05
+  },
+  "radio_output_sanity_limits": {
+    "rotation_deg": 1.0,
+    "translation_mm": 1.0,
+    "size_max_mm": 1.0,
+    "shape_matched_rms_mm": 1.0
+  },
+  "validation_protocol": "radio_sanity_v2_bijective_shape",
+  "legacy_indexed_limits": {
+    "rotation_deg": 1.0,
+    "translation_mm": 1.0,
+    "size_max_mm": 1.0,
+    "shape_rms_mm": 1.0
+  },
+  "component_definitions": {
+    "radio": "base_model.radio_encoder.forward_intermediates, including its normal call overhead",
+    "feature_lifting": "RADIO exit to DGCNN entry: spatial feature fusion, pixel-to-point gather, dtype conversion and XYZ concatenation",
+    "dgcnn": "base_model.grouper.forward",
+    "transformer_excl_moe": "base_model.encoder.forward inclusive time minus its sequential MoeMlp calls",
+    "moe": "Sum of all MoeMlp.forward calls inside base_model.encoder (routing, experts and combination)",
+    "decoders": "base_model exit to model exit: shape reconstruction/assembly and rotation, translation, size heads",
+    "other_model": "Model preamble, point embedding/projection, and decoder preparation; excludes the six named components",
+    "transformer_inclusive": "Entire base_model.encoder.forward; contains MoE, do not add it to the exclusive partition",
+    "embedding_projection": "DGCNN exit to Transformer entry: positional embedding, input projection and addition",
+    "decoder_preparation": "Transformer exit to base_model exit: feature aggregation, global pooling and optional coarse queries/FPS/ranking",
+    "model_preamble": "Model entry to RADIO entry"
+  },
+  "moe_source_sha256": "9af65b883f81420964e7b8d42eaca1828311f3c68af321ce5698347fede08425",
+  "scripts": {
+    "benchmark_f2g_radio_moe.py": "8ba1c3123e7535217ab6d1501783ec68666374fd371459f782253cd7b1ef6b8e",
+    "f2g_radio_trt.py": "367f23db0384221d1bd6e188184a63ecd04f8b92f75eaf65a1afe9b53c8b4069",
+    "f2g_moe_batched.py": "f2de2ae01d3b4c38fbe0bd73c609da9f3aa6125bff636fe1214c91478e012eed",
+    "profile_f2g_original.py": "b5fad94e6cbfddd6001775c4d3ec57240b51bc47c05824edbc533ffe2a5d6f10"
+  },
+  "scope": "One repeated ROPE object, three sampling seeds, no labeled accuracy evaluation",
+  "memory": "PyTorch peak allocation EXCLUDES TensorRT allocations. Device-used samples include driver/other processes and are not peaks."
+}
