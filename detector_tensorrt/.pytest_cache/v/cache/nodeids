@@ -1,0 +1,10 @@
+[
+  "tests/test_protocol.py::ProtocolChecks::test_clock_agreement",
+  "tests/test_protocol.py::ProtocolChecks::test_clock_disagreement_blocks_benchmark",
+  "tests/test_protocol.py::ProtocolChecks::test_energy_units",
+  "tests/test_protocol.py::ProtocolChecks::test_missing_energy_is_not_zero_or_averaged_away",
+  "tests/test_protocol.py::ProtocolChecks::test_one_run_does_not_claim_zero_variation",
+  "tests/test_protocol.py::ProtocolChecks::test_power_spike_invalidates_whole_integral",
+  "tests/test_protocol.py::ProtocolChecks::test_reject_archive_traversal",
+  "tests/test_protocol.py::ProtocolChecks::test_sd_uses_runs_not_frames"
+]

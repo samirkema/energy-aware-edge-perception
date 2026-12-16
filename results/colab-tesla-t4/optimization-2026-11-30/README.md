@@ -62,4 +62,4 @@ Time per stage (ms per object; CUDA events for the network, wall clock for CPU s
 
 ## 4. What remains
 
-After this optimization the MoE transformer is the largest stage (24.5 ms, 37 %), then the CPU pre-processing (18.3 ms, 27 %): see `docs/MOE_TASK.md` and `docs/NEXT_OPTIMIZATIONS.md`.
+After this optimization the MoE transformer is the largest stage (24.5 ms, 37 %), then the CPU pre-processing (18.3 ms, 27 %). Both were then optimized on the RTX 5060: see [`pose_acceleration/`](../../../pose_acceleration/README.md).

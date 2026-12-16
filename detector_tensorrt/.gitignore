@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/
+models/
+results/
+.cache/
+.env
+*.engine
+*.onnx
+*.pt
+*.zip
+*.bundle
+*.tar*
+.DS_Store

@@ -24,6 +24,8 @@ TEAPOT = ('real-teapot_002', 1)
 @pytest.fixture
 def rope(tmp_path):
     """A private copy of the bundled ROPE frame that each test may corrupt."""
+    if not (EXAMPLE / 'raw').exists():
+        pytest.skip('needs the example data of F2G-Pose: git clone https://github.com/jrryzh/F2G-Pose models/F2G-Pose')
     shutil.copytree(EXAMPLE / 'raw', tmp_path / 'raw')
     return tmp_path / 'raw/ROPE', tmp_path / 'raw/Meta/real_obj_meta.json'
 

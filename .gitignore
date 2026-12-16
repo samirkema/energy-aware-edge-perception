@@ -39,9 +39,14 @@ coco-dataset.xpynb
 
 # YOLO11n TensorRT work: raw results (≈ 300 MB: COCO predictions, engines, trtexec traces)
 # and the separate yolo_tensorRT_test repository (has its own .git).
-# The figures and summary CSVs used by the paper are copied to "paper submissions/figures/yolo/".
+# The figures and summary CSVs used by the paper are in results/yolo-rtx5060/.
 results yolo/
 yolo_tensorRT_test/
 
 # F2G-Pose RADIO + MoE benchmark is its own GitHub repository, cloned locally
 F2G_Pose_Accelerate/
+
+# Paper drafts, reviews and old files: local only
+paper submissions/
+review/
+archive/

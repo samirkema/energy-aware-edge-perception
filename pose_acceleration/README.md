@@ -16,7 +16,7 @@ We accelerate the F2G-Pose category-level 6D pose estimator on a laptop RTX 5060
 
 On a 186-object ROPE subset this gives 7.3× the original throughput, and 4.1× the original model run in BF16, at equal accuracy.
 
-The YOLO11n detector experiments (Tables 1, 7 and 9 of the paper) are in the rest of this repository ([`evaluation/`](../evaluation/), `evaluation/run.py`). Below, "companion repository" means the root of this repository; this folder is a copy of the team's F2G_Pose_Accelerate repository, and commands here run from this folder.
+The YOLO11n detector experiments (Tables 1, 7 and 9 of the paper) are in [`results/yolo-rtx5060/`](../results/yolo-rtx5060/README.md). Below, "companion repository" means the root of this repository; this folder is a copy of the team's F2G_Pose_Accelerate repository, and commands here run from this folder.
 
 ## Hardware and environment
 

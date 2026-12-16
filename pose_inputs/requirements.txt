@@ -2,7 +2,7 @@
 # Tested on macOS (Apple M2) with Python 3.15: numpy 2.5.5, opencv 5.0.0, Pillow 13.0.0, scipy 1.18.1.
 cutoop==0.1.0      # Omni6DPose loader used for ROPE frames
 numpy>=2.0
-opencv-python>=4.9 # needs OpenEXR (ROPE depth) and FFMPEG (AgiBot RGB)
+opencv-python>=4.9,<5.1 # 5.1 wheels dropped OpenEXR; needs OpenEXR (ROPE depth) and FFMPEG (AgiBot RGB)
 Pillow>=10.0
 scipy>=1.11        # quaternion -> rotation in compare-gt
 pytest>=8.0

@@ -1,108 +1,89 @@
-# Energy-Aware Parallel Inference for Real-Time Edge Perception
+# Toward Real-Time Drone Perception: Following the Bottleneck in a Foundation-Model 6D Pose Estimator
 
-Parallel Programming project (NTU CSIE). The goal is to optimize lightweight detectors (YOLO26n, YOLO11n...) with TensorRT FP16/INT8, a multi-stream CUDA pipeline and an adaptive controller, then measure the **accuracy / latency / energy** trade-off.
-The full proposal is in [docs/Research_Project_Proposal.docx](docs/Research_Project_Proposal.docx). The dataset choices are in [docs/DATASETS.md](docs/DATASETS.md).
+Code and recorded results of the paper (NTU Parallel Programming mini-conference, Fall 2026, paper #47).
+
+**Authors:** Samir Tamboura, Harshil Jain, Ching-En Kung. National Taiwan University.
+
+We speed up **F2G-Pose**, a foundation-model 6D object pose estimator, on one laptop GPU (RTX 5060) by following its bottleneck: compile the RADIO ViT-L backbone with TensorRT, remove the synchronizations of the mixture-of-experts (MoE), batch the objects of a frame, prefetch on the CPU, then lower the backbone's precision under an accuracy rule fixed in advance.
+
+## Main results
+
+On a labeled ROPE subset (37 frames, 186 objects), RTX 5060 Laptop GPU:
+
+| Configuration | Objects/s | Speedup | Accuracy (AUC50) |
+|---|---|---|---|
+| Original F2G-Pose, FP32 | 8.8 | 1× | 28.69 % |
+| Original F2G-Pose, BF16 | 15.7 | 1.78× | 28.71 % |
+| All optimizations, mixed FP16/FP32 backbone | **64.2** | **7.3×** vs FP32, **4.1×** vs BF16 | 28.72 % |
+
+**Limits.** The pose stage sustains a 10 Hz camera, but its median latency is 164 ms (125 ms with parallel preparation), above the 100 ms budget. Everything was measured on a laptop GPU, not on a drone or an embedded board.
+
+## Where to find each result
+
+| Paper | Content | Where |
+|---|---|---|
+| Tables 3–6 and 8, Figures 2–4, Appendices D–E | F2G-Pose: speedup, ablation, accuracy, precision, streaming | [`pose_acceleration/`](pose_acceleration/README.md): **start here**. Its README gives the command and the archived result for each table |
+| Table 7, Appendix B | YOLO11n detector on the RTX 5060: speed, accuracy, GPU energy | Results: [`results/yolo-rtx5060/`](results/yolo-rtx5060/README.md). Code: [`detector_tensorrt/`](detector_tensorrt/README.md) |
+| Table 9, Figure 5 | Drone budget | Computed from the two rows above |
+| Appendix F | First prototypes on a cloud T4 | [`results/colab-tesla-t4/`](results/colab-tesla-t4/README.md), [`notebooks/`](notebooks/) |
+
+**Notes.** [`detector_tensorrt/`](detector_tensorrt/README.md) is the portable version of the detector workflow (TensorRT engine export, accuracy, timing, energy checks). The paper's laptop numbers came from an earlier version of it. The raw runs of the BF16 baseline are not in this repository yet.
+
+## Hardware and environment
+
+| | Paper results | Cloud prototypes (Appendix F) |
+|---|---|---|
+| GPU | NVIDIA GeForce RTX 5060 Laptop, 8 GB | NVIDIA T4 (Google Colab) |
+| OS | Ubuntu 22.04 on WSL2, Windows host | Linux |
+| Software for F2G-Pose | Python 3.10, PyTorch 2.7.1 (CUDA 12.8), TensorRT 10.9 | PyTorch 2.4.0, TensorRT 10.3 |
+
+Full versions, setup steps and environment variables: [`pose_acceleration/README.md`](pose_acceleration/README.md#hardware-and-environment).
 
 ## Repository layout
 
 ```text
 .
-├── README.md                  this file
-├── docs/                      proposal, dataset choices (DATASETS.md), prior art (PRIOR_ART.md),
-│                              F2G-Pose MoE optimization task (MOE_TASK.md),
-│                              next F2G-Pose optimizations: per-frame batching, CPU/GPU pipeline (NEXT_OPTIMIZATIONS.md)
-├── evaluation/                measurement harness: mAP, latency, FPS, energy, report
-│   ├── run.py                 single entry point (info, accuracy, perf, stream, pose-*, report)
-│   └── bench/                 datasets, detectors, pipelines, timing, energy, F2G-Pose runner
-├── pose_acceleration/         code, run scripts and recorded results of the paper's 6D pose experiments (RTX 5060)
-├── pose_inputs/               CPU-only F2G-Pose input preparation (ROPE subsets, AgiBot RGB-D stream)
-│   ├── rope_tools.py          ROPE -> F2G inputs, eval subsets, checks against an F2G run
-│   ├── fetch_rope_scenes.py   download chosen ROPE scenes
-│   ├── agibot_tools.py        AgiBot audit, depth registration, F2G sample, frame stream
-│   ├── mp4_samples.py         raw MP4 sample reader (16-bit depth OpenCV cannot decode)
-│   ├── artifacts/{rope,agibot}/  generated manifests, samples, audit
-│   ├── reference/             files copied from the Colab F2G run, used for comparisons
-│   └── tests/
-├── tools/                     result analysis: validation, deduplication, statistics over runs
-│   └── analyze_runs.py
-├── scheduling/                baseline schedulers (FIFO, EDF, fixed batching) + trace replay
-├── scripts/                   data download, video rebuild, F2G-Pose install
-├── notebooks/                 F2G-Pose notebooks: Colab (full study; optimization test) and Kaggle (optimization test)
-├── models/weights/            YOLO26n / YOLO11n COCO weights
-│                              (models/F2G-Pose and models/ultralytics are local clones, ignored by Git)
-├── results/                   CSV, report.md, figures (written by evaluation/run.py)
-│   ├── colab-tesla-t4/        F2G-Pose results from Colab
-│   ├── analysis/              summary.csv, figures (tools/analyze_runs.py)
-│   └── scheduling/            replay curves (scheduling/replay.py)
-└── data/                      datasets, ignored by Git (see scripts/download_data.sh)
+├── pose_acceleration/   the paper's main work: F2G-Pose optimizations, run scripts, recorded results
+├── detector_tensorrt/   YOLO11n in PyTorch and TensorRT, FP32 / FP16 / INT8: build, run and compare
+├── evaluation/          measurement harness: detector and pose accuracy, latency, throughput, energy
+├── pose_inputs/         builds the ROPE evaluation subset and checks the inputs (CPU only)
+├── notebooks/           Colab and Kaggle notebooks for the T4 prototypes
+├── results/
+│   ├── yolo-rtx5060/    detector results of the paper
+│   ├── colab-tesla-t4/  F2G-Pose prototypes on the T4
+│   └── ...              early detector runs on a MacBook (not in the paper)
+├── tools/               statistics over runs
+├── scheduling/          scheduling baselines (FIFO, EDF, fixed batching) and trace replay (not in the paper)
+├── scripts/             dataset download, F2G-Pose installation, video rebuild
+├── models/weights/      YOLO11n and YOLO26n COCO weights
+└── docs/                datasets, prior art, original proposal, detector development notes
 ```
-
-| Part | Where to start |
-|---|---|
-| Detection (YOLO, TensorRT, pipelines, energy) | [evaluation/README.md](evaluation/README.md) |
-| 6D pose: running and measuring F2G-Pose | [evaluation/README.md](evaluation/README.md) (`pose-accuracy`, `pose-perf`), [notebooks/colab_f2g_pose.ipynb](notebooks/colab_f2g_pose.ipynb), [notebooks/colab_f2g_optimization.ipynb](notebooks/colab_f2g_optimization.ipynb), [notebooks/kaggle_f2g_optimization.ipynb](notebooks/kaggle_f2g_optimization.ipynb), [scripts/install_f2g.sh](scripts/install_f2g.sh) |
-| **6D pose acceleration: code and results of the paper** (TensorRT, batched MoE, object batching, prefetch, precision) | [pose_acceleration/README.md](pose_acceleration/README.md) |
-| 6D pose: preparing and checking inputs (CPU) | [pose_inputs/README.md](pose_inputs/README.md) |
-| Analysis of runs (statistics, deduplication) | [tools/README.md](tools/README.md) |
-| Scheduling baselines and replay | [scheduling/README.md](scheduling/README.md), [docs/PRIOR_ART.md](docs/PRIOR_ART.md) |
-| Results | [results/report.md](results/report.md), [results/colab-tesla-t4/](results/colab-tesla-t4/README.md), [results/analysis/](results/analysis/summary.csv), [results/scheduling/](results/scheduling/) |
 
 ## Quick start
 
+**Check the code without a GPU**
+
+```bash
+pip3 install -r pose_inputs/requirements.txt pandas matplotlib scipy
+python3 -m pytest pose_inputs/tests tools/tests scheduling/tests -q
+```
+
+13 of the 46 tests use the example data of F2G-Pose and are skipped without it. To run them too: `git clone https://github.com/jrryzh/F2G-Pose models/F2G-Pose`.
+
+**Reproduce the pose results** (Linux, NVIDIA RTX GPU): follow [`pose_acceleration/README.md`](pose_acceleration/README.md#setup). `scripts/install_f2g.sh` installs F2G-Pose and its weights.
+
+**Run the detector harness**
+
 ```bash
 pip3 install -r evaluation/requirements.txt
-bash scripts/download_data.sh            # ≈ 5 GB
+bash scripts/download_data.sh            # about 5 GB
 python3 evaluation/run.py info           # hardware, energy counters, datasets
-python3 evaluation/run.py accuracy --weights models/weights/yolo26n.pt --dataset coco
-python3 evaluation/run.py perf     --weights models/weights/yolo26n.pt --dataset visdrone
-python3 evaluation/run.py stream   --weights models/weights/yolo26n.pt --dataset visdrone --pipeline threaded --fps 30 0
-python3 evaluation/run.py report   --baseline yolo26n-pytorch-fp32-640
-bash scripts/install_f2g.sh              # F2G-Pose, Linux + NVIDIA only (RTX laptop or Colab)
+python3 evaluation/run.py accuracy --weights models/weights/yolo11n.pt --dataset coco
+python3 evaluation/run.py perf     --weights models/weights/yolo11n.pt --dataset visdrone
 ```
 
-F2G-Pose inputs (CPU only, no GPU needed):
+More commands: [`evaluation/README.md`](evaluation/README.md), [`tools/README.md`](tools/README.md), [`scheduling/README.md`](scheduling/README.md).
 
-```bash
-pip3 install -r pose_inputs/requirements.txt
-python3 -m pytest pose_inputs/tests -q    # 21 tests on bundled and synthetic data
-```
+## Third-party code and data
 
-Analysis and scheduling (CPU only):
-
-```bash
-python3 -m pytest tools/tests scheduling/tests -q
-python3 tools/analyze_runs.py results/perf_summary.csv results/colab-tesla-t4/*/pose_perf_summary.csv \
-  --per-frame-root results --out results/analysis
-python3 -m scheduling.replay --trace-dir results/perf/yolo26n-pytorch-fp32-640/visdrone \
-  --rates 20 40 60 80 --slo-ms 50 --out results/scheduling/measured_yolo26n_mac
-```
-
-## Videos for live tests
-
-VisDrone2019-VID and MOT17 are videos, but are distributed as one JPEG per frame. `scripts/make_videos.py` rebuilds one `.mp4` per sequence (H.264, native resolution and frame rate) in `data/videos/visdrone/` and `data/videos/mot17/`:
-
-```bash
-python3 scripts/make_videos.py                     # after scripts/download_data.sh; --max-width 1920 to shrink the 4K drone videos
-yolo predict model=models/weights/yolo26n.pt source=data/videos/visdrone/uav0000086_00000_v.mp4 show=True
-```
-
-`show=True` opens a window with the boxes and labels drawn live; `save=True` writes the annotated video to `runs/detect/`. Frame rates come from MOT17's `seqinfo.ini` (14, 25 or 30 fps); VisDrone-VID publishes none, so 30 fps is used. These videos are for watching; the measurements (`perf`, `stream`) keep reading the frames directly.
-
-## First results: accuracy on COCO val2017 (5,000 images)
-
-| Model | mAP@0.5:0.95 | mAP@0.5 |
-|---|---|---|
-| YOLO26n (with NMS) | 0.402 | 0.558 |
-| YOLO26n (NMS-free, `--nms-free`) | 0.401 | 0.556 |
-| YOLO11n | 0.387 | 0.541 |
-
-## First speed measurements (MacBook Air M2, on battery, VisDrone, 6 runs) — indicative only
-
-| Model | Frame by frame (`perf`) | Saturated stream, sequential | Saturated stream, 3-thread pipeline |
-|---|---|---|---|
-| YOLO26n | 15.7 ms, 64 FPS | 65 FPS, p95 22 ms | 85 FPS (×1.29), p95 61 ms |
-| YOLO11n | 16.1 ms, 62 FPS | 75 FPS, p95 19 ms | 74 FPS (×0.99), p95 76 ms |
-
-The pipeline only gains throughput at the cost of latency (frames wait in the queues), and only when the GPU is not already the bottleneck. At 30 fps, both modes keep up without dropping frames. Details in `results/report.md`.
-
-The final numbers (latency, energy) must be measured on the NVIDIA laptop: the Mac has no CUDA, no TensorRT and no energy counter.
+F2G-Pose, RADIO, Ultralytics YOLO, TensorRT, COCO, VisDrone and ROPE / Omni6DPose belong to their authors and keep their own licenses.
