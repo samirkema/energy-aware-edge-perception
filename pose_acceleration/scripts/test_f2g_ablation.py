@@ -41,6 +41,29 @@ class AblationTests(unittest.TestCase):
             self.assertEqual(reference_name(table[cid]), reference_name(table['C9']))
             self.assertEqual(table[cid]['previous'], 'C9')
 
+    def test_rebuttal_conditions_are_diagnostic(self):
+        from f2g_ablation import strict_reference
+        table = {c['id']: c for c in conditions(['C0', 'C5', 'C9', 'C12', 'C13'])}
+        self.assertNotIn('C12', [c['id'] for c in conditions()])
+        self.assertEqual((table['C12']['radio'], table['C12']['moe'], table['C12']['capacity'],
+                          table['C12']['pipeline']), ('pytorch-bf16', 'original', 1, 'sequential'))
+        self.assertEqual((table['C13']['radio'], table['C13']['moe'], table['C13']['capacity'],
+                          table['C13']['pipeline']), ('prec-mixed', 'original', 1, 'sequential'))
+        self.assertEqual(reference_name(table['C12']), 'preflight/original-capacity-1.npz')
+        self.assertEqual(reference_name(table['C13']), 'precision/mixed-capacity-8.npz')
+        self.assertEqual([cid for cid, c in table.items() if not strict_reference(c)], ['C12', 'C13'])
+        self.assertEqual(table['C12']['previous'], 'C0')
+        self.assertEqual(table['C13']['previous'], 'C0')
+
+    def test_sparse_moe_condition(self):
+        from f2g_ablation import strict_reference
+        table = {c['id']: c for c in conditions(['C0', 'C9', 'C14'])}
+        c = table['C14']
+        self.assertEqual((c['radio'], c['moe'], c['capacity'], c['pipeline'], c['depth'], c['previous']),
+                         ('prec-mixed', 'sparse', 8, 'thread-1', 1, 'C9'))
+        self.assertEqual(reference_name(c), reference_name(table['C9']))
+        self.assertTrue(strict_reference(c))
+
     def test_object_pool_keeps_order_and_values(self):
         from concurrent.futures import ThreadPoolExecutor
         import benchmark_f2g_prefetch as pf

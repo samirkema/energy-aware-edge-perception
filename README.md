@@ -16,6 +16,8 @@ On a labeled ROPE subset (37 frames, 186 objects), RTX 5060 Laptop GPU:
 | Original F2G-Pose, BF16 | 15.7 | 1.78× | 28.71 % |
 | All optimizations, mixed FP16/FP32 backbone | **64.2** | **7.3×** vs FP32, **4.1×** vs BF16 | 28.72 % |
 
+The BF16 comparison comes from its own session, where both were timed together (63.9 vs 15.7 objects/s, median same-round ratio 4.11×): [`sparse-ablation-20261209-212013-299400434`](pose_acceleration/results/sparse-ablation-20261209-212013-299400434/summary.txt).
+
 **Limits.** The pose stage sustains a 10 Hz camera, but its median latency is 164 ms (125 ms with parallel preparation), above the 100 ms budget. Everything was measured on a laptop GPU, not on a drone or an embedded board.
 
 ## Where to find each result
@@ -27,7 +29,7 @@ On a labeled ROPE subset (37 frames, 186 objects), RTX 5060 Laptop GPU:
 | Table 9, Figure 5 | Drone budget | Computed from the two rows above |
 | Appendix F | First prototypes on a cloud T4 | [`results/colab-tesla-t4/`](results/colab-tesla-t4/README.md), [`notebooks/`](notebooks/) |
 
-**Notes.** [`detector_tensorrt/`](detector_tensorrt/README.md) is the portable version of the detector workflow (TensorRT engine export, accuracy, timing, energy checks). The paper's laptop numbers came from an earlier version of it. The raw runs of the BF16 baseline are not in this repository yet.
+**Notes.** [`detector_tensorrt/`](detector_tensorrt/README.md) is the portable version of the detector workflow (TensorRT engine export, accuracy, timing, energy checks). The paper's laptop numbers came from an earlier version of it.
 
 ## Hardware and environment
 

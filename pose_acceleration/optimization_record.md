@@ -501,3 +501,67 @@ Runs `parallel-prep-ablation-20261204-225112-059641588` (4 Latin-square rounds) 
 Findings: parallel preparation cuts camera-rate latency by about a quarter, because each frame's preparation is on its own arrival-to-pose path. It does not raise the sustained rate: all configurations saturate at about 12.2-12.9 fps achieved, set by GPU time per frame (~76 ms plus overhead). This corrects the earlier reading (I11-I12) that CPU preparation limits the rate. Offline throughput drops 3-5% from CPU contention with the GPU-driving thread; processes contend less than threads.
 
 Next candidates: GPU-side, since the GPU is the limit: sparse top-2 MoE (16.5 ms/frame, ~4x fewer expert FLOPs) and CUDA Graphs for the post-RADIO network (~39 ms/frame of small kernels).
+
+## I15, December 9: BF16 baseline and precision x parallelization factorial
+
+Reviewers asked for a stronger baseline: the upstream F2G-Pose evaluation runs in BF16 autocast. `accuracy-original-bf16-20261209-191211-109316971` (official evaluator, 186/0 excluded): original BF16 AUC50 **28.7137%** (FP32 28.6857%), so BF16 passes the same 0.2-point rule. New timing conditions: C12 = original with BF16 autocast (same scope as upstream `evaluate.py`), C13 = mixed RADIO engine only (original MoE, batch 1, no prefetch). They have no saved reference at that precision/capacity, so their pre-timing comparison is recorded as `DIAGNOSTIC_NOT_A_GATE` and their predictions are saved.
+
+Run `rebuttal-ablation-20261209-192935-935102313` (5 Latin-square rounds x 2 sweeps, all gates and clocks pass, host probe PASS_RELATIVE): C0 8.87, C5 23.97, C9 63.99, C12 15.49, C13 21.30 objects/s.
+
+Invalid runs, kept as a record: `rebuttal-ablation-...191232` (unit tests only, no timing), `...191354` (killed, exit 137), `...191411` (a 1-round smoke run that ran concurrently with 191354; its C0 is halved). Two later launches failed at `set -o pipefail` because a launcher had CRLF line endings (host-clock files `...T131516`, `...T131548`; no result folders).
+
+## I16, December 9: GPU headroom probes
+
+Run `gpu-headroom-20261209-205147-303594257` (diagnostic; the mixed final configuration without prefetch first reproduced its saved predictions).
+
+| Probe | Result |
+|---|---|
+| Sparse top-2 MoE (`f2g_moe_sparse.py`) vs dense batched, on captured real inputs | 16.51 -> 12.32 ms/frame (-25%), max abs diff 2.5e-5; balanced floor 3.55 ms; expert load max/mean median 1.72 (max 3.43) |
+| Whole model, dense vs sparse MoE | 71.90 -> 68.48 ms/frame (1.05x); sparse predictions pass the strict check vs `mixed-capacity-8.npz` |
+| TensorRT on a non-default stream | 71.10 -> 72.88 ms (no gain) |
+| RADIO of frame i+1 overlapped with the rest of frame i (two streams) | 54.56 -> 53.07 ms (1.03x); overlapped outputs DIFFER from serial (cause not found; not pursued) |
+
+## I17, December 9: sparse MoE in the final configuration (C14)
+
+Run `sparse-ablation-20261209-212013-299400434` (6 Latin-square rounds x 2 sweeps; C14 strictly gated against `mixed-capacity-8.npz`; host probe PASS_RELATIVE). One session for all conditions:
+
+| Condition | objects/s | x C0 (FP32 original) | x C12 (BF16 original) |
+|---|---:|---:|---:|
+| C0 original FP32 | 8.79 | 1.00 | - |
+| C12 original BF16 | 15.66 | 1.78 | 1.00 |
+| C5 FP32 parallel final | 23.95 | 2.72 | 1.53 |
+| C13 mixed RADIO only | 21.16 | 2.40 | 1.36 |
+| C9 mixed final | 63.91 | 7.26 | 4.11 |
+| C14 C9 + sparse top-2 MoE | 64.69 | 7.38 | 4.13 |
+
+Same-round medians: C14/C9 1.026x (0.94-1.04), C9/C13 3.02x (parallel techniques on top of precision). GPU time per frame 77.2 -> 74.4 ms.
+
+## I18, December 9-10: roofline
+
+Run `roofline-20261209-215019-178993159`: measured ceilings (FP32 GEMM 11.5 TFLOP/s, cuBLAS FP16 GEMM with FP32 accumulation 36.1, DRAM copy 341 GB/s) and FLOPs per component via `torch.utils.flop_counter.FlopCounterMode` (RADIO 291.7 GFLOP/object, MoE dense 17.18 / sparse 4.30, DGCNN 1.96, transformer excl. MoE 3.62, model 320.5). Bytes are a lower bound (parameters + boundary activations), so intensity is an upper bound. Times come from the saved profiles. Figure: `roofline.pdf`, points: `roofline_points.csv` (`scripts/plot_f2g_roofline.py`, CPU only).
+
+The FP16 roof was re-measured in `graphs-roof-20261210-151338-421771036` (part A): cuBLAS with FP16 accumulation sustains 55.1 TFLOP/s (square) and about 50 at RADIO's shapes; the figure uses 55.1. Which accumulation TensorRT uses was not inspected. nvidia-smi SM clock readings in that run are implausible (180-390 MHz at 55 TFLOP/s) and are not used.
+
+| Stage | Achieved TFLOP/s | Share of the relevant roof |
+|---|---:|---:|
+| RADIO PyTorch FP32, batch 1 -> TensorRT FP32 | 4.0 -> 9.0 | 35% -> 78% of FP32; batching raises intensity 5x, not throughput |
+| RADIO TensorRT mixed, frame | 45.2 | 82% of the FP16 roof |
+| MoE original loop -> batched (batch 1 / frame) | 1.0 -> 4.0 / 5.2 | 9% -> 35% / 45% of FP32 |
+| MoE sparse, frame (executed FLOPs) | 1.8 | 15% of FP32 |
+| DGCNN / transformer excl. MoE, frame | 1.2 / 2.4 | 11% / 21% of FP32 |
+| Whole model, original -> final | 2.7 -> 22.6 | |
+
+## I19, December 10: CUDA Graphs after RADIO
+
+The first capture (`graphs-roof-20261210-151338-421771036`, part B) failed: upstream `transformer.index_points` builds its batch index on the CPU and copies it to the GPU (`torch.arange(B).to(device)`) 24 times per frame, which capture forbids. `f2g_capture_safe.py` creates it on the device (bit-identical; upstream files unchanged). All 34 PointNet++ kernel launches already pass a stream.
+
+Run `graphs-roof-20261210-153735-600867086` (gate with the fix: reproduces `mixed-capacity-8.npz`):
+
+| Batch | Eager ms | Graph ms | Gain | Replay vs eager (same / other frame) |
+|---|---:|---:|---:|---|
+| post-RADIO, 4 objects | 28.07 | 26.66 | 1.053x | identical / identical |
+| post-RADIO, 6 objects | 43.38 | 41.35 | 1.049x | identical / identical |
+| whole model, 4 objects | 53.42 | 51.50 | 1.037x | identical / identical |
+| whole model, 6 objects | 81.86 | 79.76 | 1.026x | identical / identical |
+
+Finding: the post-RADIO stages are not launch-bound; their low roofline efficiency comes from small, low-occupancy kernels. Sparse MoE, two-stream overlap and CUDA Graphs each give 3-5%. Remaining levers are kernel fusion/rewrites (grouped-GEMM MoE, DGCNN) or reduced precision, not further execution-level scheduling.

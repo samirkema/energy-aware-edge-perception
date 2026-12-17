@@ -24,6 +24,19 @@ CONDITIONS = (
      'thread-1+obj-thread-4', 1, 'C9'),
     ('C11', 'Mixed final configuration + parallel object preparation, 4 processes', 'prec-mixed', 'batched', 8,
      'thread-1+obj-process-4', 1, 'C9'),
+    # Rebuttal (Dec 9): stronger baseline and precision-only control. No saved reference at this
+    # precision/capacity, so their pre-timing comparison is a recorded diagnostic, not a gate.
+    ('C12', 'Original in BF16 autocast (upstream evaluation precision), batch 1', 'pytorch-bf16', 'original', 1,
+     'sequential', 0, 'C0'),
+    ('C13', 'Mixed FP16 RADIO engine only (original MoE, batch 1, no prefetch)', 'prec-mixed', 'original', 1,
+     'sequential', 0, 'C0'),
+)
+DIAGNOSTIC_IDS = ('C12', 'C13')
+# Camera-ready: C9 with sparse top-2 expert execution (f2g_moe_sparse.py). The probe
+# gpu-headroom-20261209-205147-303594257 matched the saved mixed predictions within the strict
+# tolerance, so C14 is gated strictly against the same reference as C9.
+CONDITIONS = CONDITIONS + (
+    ('C14', 'Mixed final configuration + sparse top-2 MoE', 'prec-mixed', 'sparse', 8, 'thread-1', 1, 'C9'),
 )
 DEFAULT_IDS = ('C0', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6')  # the A3 table; C7-C9 only when selected
 FIELDS = ('id', 'label', 'radio', 'moe', 'capacity', 'pipeline', 'depth', 'previous')
@@ -48,13 +61,22 @@ def conditions(selected=None):
 
 
 def reference_name(condition):
-    """Saved validated predictions each condition must reproduce strictly before timing."""
+    """Saved validated predictions each condition must reproduce strictly before timing.
+
+    For DIAGNOSTIC_IDS the closest saved predictions are compared but not enforced (see strict_reference).
+    """
+    if condition['radio'] == 'pytorch-bf16':
+        return 'preflight/original-capacity-1.npz'
     if condition['radio'].startswith('prec-'):
-        return f"precision/{condition['radio'][5:]}-capacity-{condition['capacity']}.npz"
+        return f"precision/{condition['radio'][5:]}-capacity-8.npz"
     if condition['radio'] == 'trt-batch':
         return f"batch-check/both-capacity-{condition['capacity']}.npz"
     variant = 'moe' if condition['radio'] == 'pytorch' and condition['moe'] == 'batched' else 'original'
     return f"preflight/{variant}-capacity-{condition['capacity']}.npz"
+
+
+def strict_reference(condition):
+    return condition['id'] not in DIAGNOSTIC_IDS
 
 
 def latin_order(ids, round_index):
@@ -94,7 +116,7 @@ def summarize(passes, frames, table):
 
 
 def summary_lines(result):
-    lines = ['A3 cumulative ablation (pose/size, FP32, TF32 off, 37 frames / 186 objects)',
+    lines = ['A3 cumulative ablation (pose/size, FP32 unless the label says otherwise, TF32 off, 37 frames / 186 objects)',
              'objects/s and speedups: median over rounds (same-round ratios); latency: pooled frames, ms', '',
              f"{'cond':5} {'obj/s':>7} {'x C0':>6} {'x prev':>7} {'frame':>7} {'p95':>7} {'obj done':>9} "
              f"{'queue':>7} {'GPU':>7} {'MiB':>6}  description"]

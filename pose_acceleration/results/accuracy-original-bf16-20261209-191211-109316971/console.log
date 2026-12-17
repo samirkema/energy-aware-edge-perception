@@ -1,0 +1,19 @@
+Verified dataset: 37 frames / 186 objects.
+Running original BF16 accuracy; batch 1, seed 0, PyTorch RADIO.
+rope full: 37 frames, 186 candidate objects
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+batch=0 completed=0 elapsed=7.8s
+batch=20 completed=20 elapsed=9.5s
+batch=40 completed=40 elapsed=10.8s
+batch=60 completed=60 elapsed=12.1s
+batch=80 completed=80 elapsed=13.4s
+batch=100 completed=100 elapsed=14.9s
+batch=120 completed=120 elapsed=16.3s
+batch=140 completed=140 elapsed=17.6s
+batch=160 completed=160 elapsed=19.0s
+batch=180 completed=180 elapsed=20.4s
+{"iou_mean": 0.5478050790288684, "iou_acc": [0.8055555555555556, 0.7233918128654971, 0.19649122807017544], "iou_auc": [0.44383040935672524, 0.28713742690058475, 0.0637076023391813], "deg_mean": 29.120293183388714, "sht_mean": 1.5585656725026045, "pose_acc": [0.40467836257309936, 0.4488304093567252, 0.5599415204678362, 0.6207602339181287], "pose_auc": [0.127254649122807, 0.1723464619883041, 0.2314960818713451, 0.3126761988304094]}
+Evaluated objects: 186 Excluded: 0
+original AUC50 (%): 28.713742690058474
+Accuracy run complete. Runtime is not a validated performance measurement.

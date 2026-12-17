@@ -1,0 +1,7 @@
+B PointNet++ kernel launches: 34, with explicit stream argument: 34
+B gate (with capture-safe index_points): mixed engine + dense MoE reproduce mixed-capacity-8.npz: PASS
+B post/batch4  eager  28.07 ms  graph  26.66 ms  x1.053  match: same frame True (0.0e+00), other frame True (0.0e+00)
+B post/batch6  eager  43.38 ms  graph  41.35 ms  x1.049  match: same frame True (0.0e+00), other frame True (0.0e+00)
+B full/batch4  eager  53.42 ms  graph  51.50 ms  x1.037  match: same frame True (0.0e+00), other frame True (0.0e+00)
+B full/batch6  eager  81.86 ms  graph  79.76 ms  x1.026  match: same frame True (0.0e+00), other frame True (0.0e+00)
+Status: COMPLETE

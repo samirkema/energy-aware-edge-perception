@@ -1,0 +1,13 @@
+A fp32_accumulate  square_4096     burst   34.5  sustained   34.5 TFLOP/s  SM clock {'n': 18, 'sm_min': 1687.0, 'sm_median': 1687.0, 'sm_max_seen': 1687.0, 'sm_max_rated': 3090.0, 'temp_max': 68.0}
+A fp32_accumulate  square_8192     burst   36.1  sustained   36.0 TFLOP/s  SM clock {'n': 18, 'sm_min': 352.0, 'sm_median': 390.0, 'sm_max_seen': 390.0, 'sm_max_rated': 3090.0, 'temp_max': 70.0}
+A fp32_accumulate  radio_qkv       burst   22.2  sustained   31.4 TFLOP/s  SM clock {'n': 20, 'sm_min': 180.0, 'sm_median': 390.0, 'sm_max_seen': 1222.0, 'sm_max_rated': 3090.0, 'temp_max': 72.0}
+A fp32_accumulate  radio_mlp_up    burst   23.9  sustained   31.0 TFLOP/s  SM clock {'n': 19, 'sm_min': 180.0, 'sm_median': 390.0, 'sm_max_seen': 390.0, 'sm_max_rated': 3090.0, 'temp_max': 73.0}
+A fp32_accumulate  radio_mlp_down  burst   22.4  sustained   31.3 TFLOP/s  SM clock {'n': 20, 'sm_min': 180.0, 'sm_median': 390.0, 'sm_max_seen': 1222.0, 'sm_max_rated': 3090.0, 'temp_max': 73.0}
+A fp16_accumulate  square_4096     burst    5.8  sustained   53.4 TFLOP/s  SM clock {'n': 12, 'sm_min': 352.0, 'sm_median': 390.0, 'sm_max_seen': 390.0, 'sm_max_rated': 3090.0, 'temp_max': 73.0}
+A fp16_accumulate  square_8192     burst   58.9  sustained   55.1 TFLOP/s  SM clock {'n': 12, 'sm_min': 180.0, 'sm_median': 390.0, 'sm_max_seen': 390.0, 'sm_max_rated': 3090.0, 'temp_max': 72.0}
+A fp16_accumulate  radio_qkv       burst   32.1  sustained   49.5 TFLOP/s  SM clock {'n': 13, 'sm_min': 180.0, 'sm_median': 390.0, 'sm_max_seen': 1222.0, 'sm_max_rated': 3090.0, 'temp_max': 73.0}
+A fp16_accumulate  radio_mlp_up    burst   30.7  sustained   49.5 TFLOP/s  SM clock {'n': 13, 'sm_min': 180.0, 'sm_median': 390.0, 'sm_max_seen': 1222.0, 'sm_max_rated': 3090.0, 'temp_max': 73.0}
+A fp16_accumulate  radio_mlp_down  burst   34.5  sustained   52.8 TFLOP/s  SM clock {'n': 12, 'sm_min': 180.0, 'sm_median': 390.0, 'sm_max_seen': 390.0, 'sm_max_rated': 3090.0, 'temp_max': 73.0}
+B gate: mixed engine + dense MoE reproduce mixed-capacity-8.npz: PASS
+B post/batch4  capture FAILED: RuntimeError('CUDA error: operation failed due to a previous error during capture\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enab
+Status: FAILED

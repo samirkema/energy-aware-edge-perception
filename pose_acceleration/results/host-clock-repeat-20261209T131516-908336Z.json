@@ -1,0 +1,127 @@
+{
+  "status": "WORKLOAD_FAILED",
+  "host": "Windows-11-10.0.26300-SP0",
+  "host_clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "distro": "default",
+  "label": "repeat",
+  "samples": [
+    {
+      "host_before_ns": 160089393533300,
+      "host_after_ns": 160089394220800,
+      "clocks": {
+        "perf": 46172567770592,
+        "utc": 1796822117126613833,
+        "raw": 46172479516388
+      }
+    },
+    {
+      "host_before_ns": 160089655022300,
+      "host_after_ns": 160089655733200,
+      "clocks": {
+        "perf": 46172829011522,
+        "utc": 1796822117387850975,
+        "raw": 46172740752251
+      }
+    },
+    {
+      "host_before_ns": 160089906364600,
+      "host_after_ns": 160089907436500,
+      "clocks": {
+        "perf": 46173080686024,
+        "utc": 1796822117639526214,
+        "raw": 46172992429720
+      }
+    }
+  ],
+  "guest": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "clock_info": {
+      "perf_counter": {
+        "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+        "monotonic": true,
+        "adjustable": false,
+        "resolution": 1e-09
+      },
+      "monotonic": {
+        "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+        "monotonic": true,
+        "adjustable": false,
+        "resolution": 1e-09
+      },
+      "time": {
+        "implementation": "clock_gettime(CLOCK_REALTIME)",
+        "monotonic": false,
+        "adjustable": true,
+        "resolution": 1e-09
+      }
+    },
+    "services": {
+      "returncode": 0,
+      "stdout": "Id=systemd-timesyncd.service\nLoadState=loaded\nActiveState=inactive\nUnitFileState=disabled\n\nId=chrony.service\nLoadState=not-found\nActiveState=inactive\nUnitFileState=\n\nId=ntp.service\nLoadState=not-found\nActiveState=inactive\nUnitFileState=\n",
+      "stderr": ""
+    },
+    "timedatectl": {
+      "returncode": 0,
+      "stdout": "               Local time: Wed 2026-12-09 21:15:17 CST\n           Universal time: Wed 2026-12-09 13:15:17 UTC\n                 RTC time: Wed 2026-12-09 13:15:17\n                Time zone: Asia/Taipei (CST, +0800)\nSystem clock synchronized: yes\n              NTP service: inactive\n          RTC in local TZ: no\n",
+      "stderr": ""
+    },
+    "clocksource": "tsc",
+    "kernel_command_line": "initrd=\\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=16 hv_utils.timesync_implicit=1 console=hvc0 debug pty.legacy_count=0 WSL_ENABLE_CRASH_DUMP=1"
+  },
+  "workload": {
+    "script": "/path/to/workspace/scripts/run_f2g_sparse_timing.sh",
+    "launched_after_sample": 0,
+    "host_launch_ns": 160089394224100,
+    "exit_code": 2,
+    "exit_observed_host_ns": 160089655749600,
+    "final_sample": 2
+  },
+  "analysis": {
+    "status": "INCONCLUSIVE",
+    "tolerance_fraction": 0.001,
+    "total": {
+      "host_elapsed_bounds_s": [
+        0.5121438,
+        0.5139032
+      ],
+      "clocks": {
+        "perf": {
+          "guest_elapsed_s": 0.512915432,
+          "ratio_to_windows_bounds": [
+            0.998077910392463,
+            1.0015066705874405
+          ],
+          "status": "INCONCLUSIVE"
+        },
+        "raw": {
+          "guest_elapsed_s": 0.512913332,
+          "ratio_to_windows_bounds": [
+            0.9980738240197765,
+            1.0015025701765792
+          ],
+          "status": "INCONCLUSIVE"
+        },
+        "utc": {
+          "guest_elapsed_s": 0.512912381,
+          "ratio_to_windows_bounds": [
+            0.9980719734767171,
+            1.0015007132762321
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      }
+    },
+    "windows": [],
+    "utc_backward_intervals": 0,
+    "utc_vs_raw_jumps_over_10ms": 0,
+    "max_round_trip_ms": 1.0719,
+    "scope": "Relative agreement with Windows QPC, not external calibration or GPU-load validation. No clock settings changed."
+  },
+  "peer_exit_code": 0,
+  "stderr": ""
+}

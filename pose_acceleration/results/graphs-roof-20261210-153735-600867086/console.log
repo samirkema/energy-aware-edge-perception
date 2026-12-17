@@ -1,0 +1,9 @@
+B PointNet++ kernel launches: 34, with explicit stream argument: 34
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+[12/10/2026-15:37:56] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+B gate (with capture-safe index_points): mixed engine + dense MoE reproduce mixed-capacity-8.npz: PASS
+B post/batch4  eager  28.07 ms  graph  26.66 ms  x1.053  match: same frame True (0.0e+00), other frame True (0.0e+00)
+B post/batch6  eager  43.38 ms  graph  41.35 ms  x1.049  match: same frame True (0.0e+00), other frame True (0.0e+00)
+B full/batch4  eager  53.42 ms  graph  51.50 ms  x1.037  match: same frame True (0.0e+00), other frame True (0.0e+00)
+B full/batch6  eager  81.86 ms  graph  79.76 ms  x1.026  match: same frame True (0.0e+00), other frame True (0.0e+00)

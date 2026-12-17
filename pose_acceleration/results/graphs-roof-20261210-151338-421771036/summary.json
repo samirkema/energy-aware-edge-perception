@@ -1,0 +1,139 @@
+{
+  "status": "FAILED",
+  "scope": "Diagnostic probes: FP16 roof and CUDA Graph feasibility",
+  "fp16_accumulation_flag_available": true,
+  "fp16_roof": {
+    "fp32_accumulate/square_4096": {
+      "burst_tflops": 34.468866799109165,
+      "sustained_tflops": 34.491376934626665,
+      "reps": 1309,
+      "clocks": {
+        "n": 18,
+        "sm_min": 1687.0,
+        "sm_median": 1687.0,
+        "sm_max_seen": 1687.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 68.0
+      }
+    },
+    "fp32_accumulate/square_8192": {
+      "burst_tflops": 36.12619529499351,
+      "sustained_tflops": 35.95332533705131,
+      "reps": 163,
+      "clocks": {
+        "n": 18,
+        "sm_min": 352.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 390.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 70.0
+      }
+    },
+    "fp32_accumulate/radio_qkv": {
+      "burst_tflops": 22.175385708249564,
+      "sustained_tflops": 31.379516075128763,
+      "reps": 12904,
+      "clocks": {
+        "n": 20,
+        "sm_min": 180.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 1222.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 72.0
+      }
+    },
+    "fp32_accumulate/radio_mlp_up": {
+      "burst_tflops": 23.928491096710406,
+      "sustained_tflops": 30.977319400146417,
+      "reps": 9678,
+      "clocks": {
+        "n": 19,
+        "sm_min": 180.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 390.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 73.0
+      }
+    },
+    "fp32_accumulate/radio_mlp_down": {
+      "burst_tflops": 22.357175822875114,
+      "sustained_tflops": 31.345263764626285,
+      "reps": 9678,
+      "clocks": {
+        "n": 20,
+        "sm_min": 180.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 1222.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 73.0
+      }
+    },
+    "fp16_accumulate/square_4096": {
+      "burst_tflops": 5.829356877913796,
+      "sustained_tflops": 53.413942603445165,
+      "reps": 1309,
+      "clocks": {
+        "n": 12,
+        "sm_min": 352.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 390.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 73.0
+      }
+    },
+    "fp16_accumulate/square_8192": {
+      "burst_tflops": 58.896096653993986,
+      "sustained_tflops": 55.12488714561652,
+      "reps": 163,
+      "clocks": {
+        "n": 12,
+        "sm_min": 180.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 390.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 72.0
+      }
+    },
+    "fp16_accumulate/radio_qkv": {
+      "burst_tflops": 32.09202756309848,
+      "sustained_tflops": 49.52295333538936,
+      "reps": 12904,
+      "clocks": {
+        "n": 13,
+        "sm_min": 180.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 1222.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 73.0
+      }
+    },
+    "fp16_accumulate/radio_mlp_up": {
+      "burst_tflops": 30.716904946576772,
+      "sustained_tflops": 49.474509481012966,
+      "reps": 9678,
+      "clocks": {
+        "n": 13,
+        "sm_min": 180.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 1222.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 73.0
+      }
+    },
+    "fp16_accumulate/radio_mlp_down": {
+      "burst_tflops": 34.45729064322174,
+      "sustained_tflops": 52.829465087527524,
+      "reps": 9678,
+      "clocks": {
+        "n": 12,
+        "sm_min": 180.0,
+        "sm_median": 390.0,
+        "sm_max_seen": 390.0,
+        "sm_max_rated": 3090.0,
+        "temp_max": 73.0
+      }
+    }
+  },
+  "error": "RuntimeError('captures_underway.empty() INTERNAL ASSERT FAILED at \"/pytorch/c10/cuda/CUDACachingAllocator.cpp\":3089, please report a bug to PyTorch. ')",
+  "traceback": "Traceback (most recent call last):\n  File \"/path/to/workspace/scripts/f2g_radio_batch.py\", line 143, in batch_radio_context\n    yield runner\n  File \"/path/to/workspace/scripts/probe_f2g_graphs_roof.py\", line 252, in main\n    torch.cuda.empty_cache()\n  File \"/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/torch/cuda/memory.py\", line 222, in empty_cache\n    torch._C._cuda_emptyCache()\nRuntimeError: captures_underway.empty() INTERNAL ASSERT FAILED at \"/pytorch/c10/cuda/CUDACachingAllocator.cpp\":3089, please report a bug to PyTorch. \n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/path/to/workspace/scripts/probe_f2g_graphs_roof.py\", line 161, in main\n    with batch_radio_context(radio, engine, device, image_size, torch), BatchedMoeContext(modules):\n  File \"/usr/lib/python3.10/contextlib.py\", line 153, in __exit__\n    self.gen.throw(typ, value, traceback)\n  File \"/path/to/workspace/scripts/f2g_radio_batch.py\", line 150, in batch_radio_context\n    torch.cuda.empty_cache()\n  File \"/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/torch/cuda/memory.py\", line 222, in empty_cache\n    torch._C._cuda_emptyCache()\nRuntimeError: captures_underway.empty() INTERNAL ASSERT FAILED at \"/pytorch/c10/cuda/CUDACachingAllocator.cpp\":3089, please report a bug to PyTorch. \n"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "round": 1,
+    "condition": "C0",
+    "frames": 37,
+    "objects": 186,
+    "wall_s": 37.50937283199892,
+    "objects_per_s": 4.958760596533489,
+    "amortized_ms_per_object": 201.6632947956931,
+    "peak_allocated_MiB": 1641.2353515625,
+    "clocks": {
+      "perf_s": 37.50937283199892,
+      "utc_s": 37.50945162773132,
+      "raw_s": 37.50944316400273,
+      "perf_vs_utc_pct": 0.0002100690065758753,
+      "perf_vs_raw_pct": 0.00018750479314782754,
+      "status": "OK"
+    }
+  },
+  {
+    "round": 1,
+    "condition": "C5",
+    "frames": 37,
+    "objects": 186,
+    "wall_s": 11.738025939004729,
+    "objects_per_s": 15.845935335850093,
+    "amortized_ms_per_object": 63.1076663387351,
+    "peak_allocated_MiB": 957.76806640625,
+    "clocks": {
+      "perf_s": 11.738025939004729,
+      "utc_s": 11.738114356994629,
+      "raw_s": 11.738081426999997,
+      "perf_vs_utc_pct": 0.0007532554821946189,
+      "perf_vs_raw_pct": 0.0004727177572745682,
+      "status": "OK"
+    }
+  },
+  {
+    "round": 1,
+    "condition": "C9",
+    "frames": 37,
+    "objects": 186,
+    "wall_s": 3.6101590210018912,
+    "objects_per_s": 51.52127618699225,
+    "amortized_ms_per_object": 19.409457102160705,
+    "peak_allocated_MiB": 957.76806640625,
+    "clocks": {
+      "perf_s": 3.6101590210018912,
+      "utc_s": 3.6102488040924072,
+      "raw_s": 3.6102464139985386,
+      "perf_vs_utc_pct": 0.0024868948204960187,
+      "perf_vs_raw_pct": 0.002420693399445907,
+      "status": "OK"
+    }
+  },
+  {
+    "round": 1,
+    "condition": "C12",
+    "frames": 37,
+    "objects": 186,
+    "wall_s": 11.873367580999911,
+    "objects_per_s": 15.665311355949454,
+    "amortized_ms_per_object": 63.83530957526834,
+    "peak_allocated_MiB": 1771.89453125,
+    "clocks": {
+      "perf_s": 11.873367580999911,
+      "utc_s": 11.873418092727661,
+      "raw_s": 11.87341999400087,
+      "perf_vs_utc_pct": 0.00042541858928368386,
+      "perf_vs_raw_pct": 0.00044143137347556476,
+      "status": "OK"
+    }
+  },
+  {
+    "round": 1,
+    "condition": "C13",
+    "frames": 37,
+    "objects": 186,
+    "wall_s": 8.808708431999548,
+    "objects_per_s": 21.115467884521475,
+    "amortized_ms_per_object": 47.35864748386854,
+    "peak_allocated_MiB": 421.92333984375,
+    "clocks": {
+      "perf_s": 8.808708431999548,
+      "utc_s": 8.808753967285156,
+      "raw_s": 8.808754165002028,
+      "perf_vs_utc_pct": 0.0005169321992307335,
+      "perf_vs_raw_pct": 0.0005191767374076665,
+      "status": "OK"
+    }
+  }
+]

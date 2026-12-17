@@ -1,0 +1,718 @@
+{
+  "status": "WORKLOAD_FAILED",
+  "host": "Windows-11-10.0.26300-SP0",
+  "host_clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "distro": "default",
+  "label": "repeat",
+  "samples": [
+    {
+      "host_before_ns": 152725092736800,
+      "host_after_ns": 152725093033100,
+      "clocks": {
+        "perf": 38808266875519,
+        "utc": 1796814752825716369,
+        "raw": 38808178303163
+      }
+    },
+    {
+      "host_before_ns": 152725356268500,
+      "host_after_ns": 152725362400500,
+      "clocks": {
+        "perf": 38808536183567,
+        "utc": 1796814753095022854,
+        "raw": 38808447609553
+      }
+    },
+    {
+      "host_before_ns": 152725612649700,
+      "host_after_ns": 152725613253200,
+      "clocks": {
+        "perf": 38808786966301,
+        "utc": 1796814753345805975,
+        "raw": 38808698392893
+      }
+    },
+    {
+      "host_before_ns": 152725863668200,
+      "host_after_ns": 152725864101400,
+      "clocks": {
+        "perf": 38809037881412,
+        "utc": 1796814753596721083,
+        "raw": 38808949307648
+      }
+    },
+    {
+      "host_before_ns": 152726114415900,
+      "host_after_ns": 152726114919100,
+      "clocks": {
+        "perf": 38809288718326,
+        "utc": 1796814753847557404,
+        "raw": 38809200143936
+      }
+    },
+    {
+      "host_before_ns": 152726365323400,
+      "host_after_ns": 152726365733900,
+      "clocks": {
+        "perf": 38809539533491,
+        "utc": 1796814754098373219,
+        "raw": 38809450959734
+      }
+    },
+    {
+      "host_before_ns": 152726615890100,
+      "host_after_ns": 152726616405700,
+      "clocks": {
+        "perf": 38809790158992,
+        "utc": 1796814754348998318,
+        "raw": 38809701584803
+      }
+    },
+    {
+      "host_before_ns": 152726866582100,
+      "host_after_ns": 152726867297500,
+      "clocks": {
+        "perf": 38810040820332,
+        "utc": 1796814754599659661,
+        "raw": 38809952246127
+      }
+    },
+    {
+      "host_before_ns": 152727117920400,
+      "host_after_ns": 152727118421900,
+      "clocks": {
+        "perf": 38810292224835,
+        "utc": 1796814754851063977,
+        "raw": 38810203650545
+      }
+    },
+    {
+      "host_before_ns": 152727368590000,
+      "host_after_ns": 152727368953800,
+      "clocks": {
+        "perf": 38810542773832,
+        "utc": 1796814755101613402,
+        "raw": 38810454199923
+      }
+    },
+    {
+      "host_before_ns": 152727619226000,
+      "host_after_ns": 152727619630500,
+      "clocks": {
+        "perf": 38810793427557,
+        "utc": 1796814755352267021,
+        "raw": 38810704853876
+      }
+    },
+    {
+      "host_before_ns": 152727870015200,
+      "host_after_ns": 152727870497100,
+      "clocks": {
+        "perf": 38811044262390,
+        "utc": 1796814755603101671,
+        "raw": 38810955688307
+      }
+    },
+    {
+      "host_before_ns": 152728120751100,
+      "host_after_ns": 152728121310500,
+      "clocks": {
+        "perf": 38811295047445,
+        "utc": 1796814755853886629,
+        "raw": 38811206473269
+      }
+    },
+    {
+      "host_before_ns": 152728371730000,
+      "host_after_ns": 152728372060500,
+      "clocks": {
+        "perf": 38811545892624,
+        "utc": 1796814756104731634,
+        "raw": 38811457318039
+      }
+    },
+    {
+      "host_before_ns": 152728622306700,
+      "host_after_ns": 152728622903800,
+      "clocks": {
+        "perf": 38811796529411,
+        "utc": 1796814756355368620,
+        "raw": 38811707955228
+      }
+    },
+    {
+      "host_before_ns": 152728872983600,
+      "host_after_ns": 152728873364700,
+      "clocks": {
+        "perf": 38812047200620,
+        "utc": 1796814756606039743,
+        "raw": 38811958626202
+      }
+    },
+    {
+      "host_before_ns": 152729123471000,
+      "host_after_ns": 152729123839100,
+      "clocks": {
+        "perf": 38812297663219,
+        "utc": 1796814756856502570,
+        "raw": 38812209089249
+      }
+    },
+    {
+      "host_before_ns": 152729374122800,
+      "host_after_ns": 152729374505400,
+      "clocks": {
+        "perf": 38812548298380,
+        "utc": 1796814757107137571,
+        "raw": 38812459724083
+      }
+    },
+    {
+      "host_before_ns": 152729624775700,
+      "host_after_ns": 152729625322400,
+      "clocks": {
+        "perf": 38812799124696,
+        "utc": 1796814757357964611,
+        "raw": 38812710551940
+      }
+    },
+    {
+      "host_before_ns": 152729876026000,
+      "host_after_ns": 152729876475100,
+      "clocks": {
+        "perf": 38813050243317,
+        "utc": 1796814757609082560,
+        "raw": 38812961669291
+      }
+    },
+    {
+      "host_before_ns": 152730126880900,
+      "host_after_ns": 152730127410300,
+      "clocks": {
+        "perf": 38813301162602,
+        "utc": 1796814757860001821,
+        "raw": 38813212588266
+      }
+    },
+    {
+      "host_before_ns": 152730377557800,
+      "host_after_ns": 152730378027800,
+      "clocks": {
+        "perf": 38813551815991,
+        "utc": 1796814758110655209,
+        "raw": 38813463241902
+      }
+    },
+    {
+      "host_before_ns": 152730628218500,
+      "host_after_ns": 152730628657000,
+      "clocks": {
+        "perf": 38813802446471,
+        "utc": 1796814758361285700,
+        "raw": 38813713872307
+      }
+    },
+    {
+      "host_before_ns": 152730879010100,
+      "host_after_ns": 152730879420500,
+      "clocks": {
+        "perf": 38814053215612,
+        "utc": 1796814758612054995,
+        "raw": 38813964641870
+      }
+    },
+    {
+      "host_before_ns": 152731129730800,
+      "host_after_ns": 152731130192600,
+      "clocks": {
+        "perf": 38814303942270,
+        "utc": 1796814758862781656,
+        "raw": 38814215368486
+      }
+    },
+    {
+      "host_before_ns": 152731380292600,
+      "host_after_ns": 152731380618600,
+      "clocks": {
+        "perf": 38814554462349,
+        "utc": 1796814759113301453,
+        "raw": 38814465887994
+      }
+    },
+    {
+      "host_before_ns": 152731631072900,
+      "host_after_ns": 152731634277700,
+      "clocks": {
+        "perf": 38814808065219,
+        "utc": 1796814759366904458,
+        "raw": 38814719491020
+      }
+    },
+    {
+      "host_before_ns": 152731884653800,
+      "host_after_ns": 152731885379100,
+      "clocks": {
+        "perf": 38815058980109,
+        "utc": 1796814759617819628,
+        "raw": 38814970406474
+      }
+    },
+    {
+      "host_before_ns": 152732135549000,
+      "host_after_ns": 152732135998300,
+      "clocks": {
+        "perf": 38815309734228,
+        "utc": 1796814759868573761,
+        "raw": 38815221160476
+      }
+    },
+    {
+      "host_before_ns": 152732386373800,
+      "host_after_ns": 152732386799600,
+      "clocks": {
+        "perf": 38815560525566,
+        "utc": 1796814760119364656,
+        "raw": 38815471951023
+      }
+    },
+    {
+      "host_before_ns": 152732637194400,
+      "host_after_ns": 152732637760900,
+      "clocks": {
+        "perf": 38815811361408,
+        "utc": 1796814760370200702,
+        "raw": 38815722787224
+      }
+    },
+    {
+      "host_before_ns": 152732888148600,
+      "host_after_ns": 152732888451900,
+      "clocks": {
+        "perf": 38816062288121,
+        "utc": 1796814760621127551,
+        "raw": 38815973714292
+      }
+    },
+    {
+      "host_before_ns": 152733138853400,
+      "host_after_ns": 152733139233900,
+      "clocks": {
+        "perf": 38816313059804,
+        "utc": 1796814760871899028,
+        "raw": 38816224486061
+      }
+    },
+    {
+      "host_before_ns": 152733389722900,
+      "host_after_ns": 152733390231700,
+      "clocks": {
+        "perf": 38816563967865,
+        "utc": 1796814761122807432,
+        "raw": 38816475394373
+      }
+    },
+    {
+      "host_before_ns": 152733640541800,
+      "host_after_ns": 152733640913900,
+      "clocks": {
+        "perf": 38816814740172,
+        "utc": 1796814761373579549,
+        "raw": 38816726166167
+      }
+    },
+    {
+      "host_before_ns": 152733891224900,
+      "host_after_ns": 152733891724400,
+      "clocks": {
+        "perf": 38817065516911,
+        "utc": 1796814761624356618,
+        "raw": 38816976943562
+      }
+    },
+    {
+      "host_before_ns": 152734141883800,
+      "host_after_ns": 152734142491900,
+      "clocks": {
+        "perf": 38817316230185,
+        "utc": 1796814761875069675,
+        "raw": 38817227656754
+      }
+    },
+    {
+      "host_before_ns": 152734392633300,
+      "host_after_ns": 152734393254700,
+      "clocks": {
+        "perf": 38817566904125,
+        "utc": 1796814762125744132,
+        "raw": 38817478331622
+      }
+    },
+    {
+      "host_before_ns": 152734643320500,
+      "host_after_ns": 152734643957900,
+      "clocks": {
+        "perf": 38817817682055,
+        "utc": 1796814762376521651,
+        "raw": 38817729108677
+      }
+    },
+    {
+      "host_before_ns": 152734894102500,
+      "host_after_ns": 152734894760100,
+      "clocks": {
+        "perf": 38818068411353,
+        "utc": 1796814762627250934,
+        "raw": 38817979837466
+      }
+    },
+    {
+      "host_before_ns": 152735145112800,
+      "host_after_ns": 152735145671700,
+      "clocks": {
+        "perf": 38818319419473,
+        "utc": 1796814762878258862,
+        "raw": 38818230845829
+      }
+    },
+    {
+      "host_before_ns": 152735396222000,
+      "host_after_ns": 152735396712600,
+      "clocks": {
+        "perf": 38818570477464,
+        "utc": 1796814763129316651,
+        "raw": 38818481903292
+      }
+    },
+    {
+      "host_before_ns": 152735646946700,
+      "host_after_ns": 152735647582500,
+      "clocks": {
+        "perf": 38818821326049,
+        "utc": 1796814763380166902,
+        "raw": 38818732754372
+      }
+    },
+    {
+      "host_before_ns": 152735898185800,
+      "host_after_ns": 152735898700700,
+      "clocks": {
+        "perf": 38819072450255,
+        "utc": 1796814763631289970,
+        "raw": 38818983877011
+      }
+    },
+    {
+      "host_before_ns": 152736149122300,
+      "host_after_ns": 152736149715700,
+      "clocks": {
+        "perf": 38819323402056,
+        "utc": 1796814763882241605,
+        "raw": 38819234828447
+      }
+    },
+    {
+      "host_before_ns": 152736400206800,
+      "host_after_ns": 152736400692900,
+      "clocks": {
+        "perf": 38819574459569,
+        "utc": 1796814764133299124,
+        "raw": 38819485899410
+      }
+    },
+    {
+      "host_before_ns": 152736650994200,
+      "host_after_ns": 152736651451200,
+      "clocks": {
+        "perf": 38819825210340,
+        "utc": 1796814764384049689,
+        "raw": 38819736636345
+      }
+    },
+    {
+      "host_before_ns": 152736902032900,
+      "host_after_ns": 152736902412100,
+      "clocks": {
+        "perf": 38820076215012,
+        "utc": 1796814764635054365,
+        "raw": 38819987640997
+      }
+    },
+    {
+      "host_before_ns": 152737152931000,
+      "host_after_ns": 152737153346400,
+      "clocks": {
+        "perf": 38820327143994,
+        "utc": 1796814764885983655,
+        "raw": 38820238570496
+      }
+    },
+    {
+      "host_before_ns": 152737403597700,
+      "host_after_ns": 152737404162700,
+      "clocks": {
+        "perf": 38820577861999,
+        "utc": 1796814765136701671,
+        "raw": 38820489288629
+      }
+    },
+    {
+      "host_before_ns": 152737654779100,
+      "host_after_ns": 152737655197400,
+      "clocks": {
+        "perf": 38820829004563,
+        "utc": 1796814765387844049,
+        "raw": 38820740430619
+      }
+    },
+    {
+      "host_before_ns": 152737905769400,
+      "host_after_ns": 152737906317100,
+      "clocks": {
+        "perf": 38821080044959,
+        "utc": 1796814765638884588,
+        "raw": 38820991471336
+      }
+    },
+    {
+      "host_before_ns": 152738156909800,
+      "host_after_ns": 152738157510600,
+      "clocks": {
+        "perf": 38821331187468,
+        "utc": 1796814765890026931,
+        "raw": 38821242613709
+      }
+    },
+    {
+      "host_before_ns": 152738407836600,
+      "host_after_ns": 152738408329400,
+      "clocks": {
+        "perf": 38821582064599,
+        "utc": 1796814766140903775,
+        "raw": 38821493490404
+      }
+    },
+    {
+      "host_before_ns": 152738658649400,
+      "host_after_ns": 152738659334000,
+      "clocks": {
+        "perf": 38821832873154,
+        "utc": 1796814766391712982,
+        "raw": 38821744299887
+      }
+    },
+    {
+      "host_before_ns": 152738909726300,
+      "host_after_ns": 152738910410800,
+      "clocks": {
+        "perf": 38822083968497,
+        "utc": 1796814766642807814,
+        "raw": 38821995394535
+      }
+    },
+    {
+      "host_before_ns": 152739160730000,
+      "host_after_ns": 152739161333900,
+      "clocks": {
+        "perf": 38822335001916,
+        "utc": 1796814766893841528,
+        "raw": 38822246428177
+      }
+    },
+    {
+      "host_before_ns": 152739411728300,
+      "host_after_ns": 152739412327600,
+      "clocks": {
+        "perf": 38822585935330,
+        "utc": 1796814767144774810,
+        "raw": 38822497361374
+      }
+    },
+    {
+      "host_before_ns": 152739662519300,
+      "host_after_ns": 152739663089300,
+      "clocks": {
+        "perf": 38822836735638,
+        "utc": 1796814767395575174,
+        "raw": 38822748161983
+      }
+    },
+    {
+      "host_before_ns": 152739913746400,
+      "host_after_ns": 152739914426900,
+      "clocks": {
+        "perf": 38823088120154,
+        "utc": 1796814767646959412,
+        "raw": 38822999545889
+      }
+    },
+    {
+      "host_before_ns": 152740164695800,
+      "host_after_ns": 152740165193600,
+      "clocks": {
+        "perf": 38823338964511,
+        "utc": 1796814767897803973,
+        "raw": 38823250390884
+      }
+    },
+    {
+      "host_before_ns": 152740415385800,
+      "host_after_ns": 152740415783400,
+      "clocks": {
+        "perf": 38823589584872,
+        "utc": 1796814768148424377,
+        "raw": 38823501011005
+      }
+    },
+    {
+      "host_before_ns": 152740666174200,
+      "host_after_ns": 152740666724800,
+      "clocks": {
+        "perf": 38823840455294,
+        "utc": 1796814768399294544,
+        "raw": 38823751881341
+      }
+    },
+    {
+      "host_before_ns": 152740917231800,
+      "host_after_ns": 152740917874200,
+      "clocks": {
+        "perf": 38824091584380,
+        "utc": 1796814768650423527,
+        "raw": 38824003010509
+      }
+    },
+    {
+      "host_before_ns": 152741168330500,
+      "host_after_ns": 152741169003300,
+      "clocks": {
+        "perf": 38824342631661,
+        "utc": 1796814768901471076,
+        "raw": 38824254057664
+      }
+    }
+  ],
+  "guest": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "clock_info": {
+      "perf_counter": {
+        "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+        "monotonic": true,
+        "adjustable": false,
+        "resolution": 1e-09
+      },
+      "monotonic": {
+        "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+        "monotonic": true,
+        "adjustable": false,
+        "resolution": 1e-09
+      },
+      "time": {
+        "implementation": "clock_gettime(CLOCK_REALTIME)",
+        "monotonic": false,
+        "adjustable": true,
+        "resolution": 1e-09
+      }
+    },
+    "services": {
+      "returncode": 0,
+      "stdout": "Id=systemd-timesyncd.service\nLoadState=loaded\nActiveState=inactive\nUnitFileState=disabled\n\nId=chrony.service\nLoadState=not-found\nActiveState=inactive\nUnitFileState=\n\nId=ntp.service\nLoadState=not-found\nActiveState=inactive\nUnitFileState=\n",
+      "stderr": ""
+    },
+    "timedatectl": {
+      "returncode": 0,
+      "stdout": "               Local time: Wed 2026-12-09 19:12:32 CST\n           Universal time: Wed 2026-12-09 11:12:32 UTC\n                 RTC time: Wed 2026-12-09 11:12:32\n                Time zone: Asia/Taipei (CST, +0800)\nSystem clock synchronized: yes\n              NTP service: inactive\n          RTC in local TZ: no\n",
+      "stderr": ""
+    },
+    "clocksource": "tsc",
+    "kernel_command_line": "initrd=\\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=16 hv_utils.timesync_implicit=1 console=hvc0 debug pty.legacy_count=0 WSL_ENABLE_CRASH_DUMP=1"
+  },
+  "workload": {
+    "script": "/path/to/workspace/scripts/run_f2g_rebuttal_timing.sh",
+    "launched_after_sample": 0,
+    "host_launch_ns": 152725093036200,
+    "exit_code": 2,
+    "exit_observed_host_ns": 152740917899000,
+    "final_sample": 64
+  },
+  "analysis": {
+    "status": "PASS_RELATIVE",
+    "tolerance_fraction": 0.001,
+    "total": {
+      "host_elapsed_bounds_s": [
+        16.0752974,
+        16.0762665
+      ],
+      "clocks": {
+        "perf": {
+          "guest_elapsed_s": 16.075756142,
+          "ratio_to_windows_bounds": [
+            0.9999682539475195,
+            1.0000285370770186
+          ],
+          "status": "PASS_RELATIVE"
+        },
+        "raw": {
+          "guest_elapsed_s": 16.075754501,
+          "ratio_to_windows_bounds": [
+            0.9999681518715804,
+            1.0000284349949258
+          ],
+          "status": "PASS_RELATIVE"
+        },
+        "utc": {
+          "guest_elapsed_s": 16.075754707,
+          "ratio_to_windows_bounds": [
+            0.999968164685501,
+            1.0000284478096189
+          ],
+          "status": "PASS_RELATIVE"
+        }
+      }
+    },
+    "windows": [
+      {
+        "host_elapsed_bounds_s": [
+          10.0520797,
+          10.0529349
+        ],
+        "clocks": {
+          "perf": {
+            "guest_elapsed_s": 10.052543954,
+            "ratio_to_windows_bounds": [
+              0.9999611112571714,
+              1.0000461848705797
+            ],
+            "status": "PASS_RELATIVE"
+          },
+          "raw": {
+            "guest_elapsed_s": 10.052542666,
+            "ratio_to_windows_bounds": [
+              0.9999609831353827,
+              1.0000460567378908
+            ],
+            "status": "PASS_RELATIVE"
+          },
+          "utc": {
+            "guest_elapsed_s": 10.052542493,
+            "ratio_to_windows_bounds": [
+              0.9999609659264779,
+              1.000046039527522
+            ],
+            "status": "PASS_RELATIVE"
+          }
+        }
+      }
+    ],
+    "utc_backward_intervals": 0,
+    "utc_vs_raw_jumps_over_10ms": 0,
+    "max_round_trip_ms": 6.132,
+    "scope": "Relative agreement with Windows QPC, not external calibration or GPU-load validation. No clock settings changed."
+  },
+  "peer_exit_code": 0,
+  "stderr": ""
+}

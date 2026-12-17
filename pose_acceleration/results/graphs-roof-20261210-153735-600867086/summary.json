@@ -1,0 +1,263 @@
+{
+  "status": "COMPLETE",
+  "scope": "Diagnostic probes: FP16 roof and CUDA Graph feasibility",
+  "fp16_accumulation_flag_available": true,
+  "fp16_roof": {},
+  "pointnet2_kernel_launches": [
+    {
+      "file": "ball_query_gpu.cu",
+      "line": 50,
+      "config": "b, opt_n_threads(m), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 185,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 189,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 193,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 197,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 201,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 205,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 209,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 213,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 217,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 221,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 225,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "group_points_gpu.cu",
+      "line": 35,
+      "config": "b, opt_block_config(npoints, c), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "group_points_gpu.cu",
+      "line": 71,
+      "config": "b, opt_block_config(npoints, c), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "interpolate_gpu.cu",
+      "line": 64,
+      "config": "b, opt_n_threads(n), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "interpolate_gpu.cu",
+      "line": 107,
+      "config": "b, opt_block_config(n, c), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "interpolate_gpu.cu",
+      "line": 150,
+      "config": "b, opt_block_config(n, c), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "ball_query_gpu.cu",
+      "line": 50,
+      "config": "b, opt_n_threads(m), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 185,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 189,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 193,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 197,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 201,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 205,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 209,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 213,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 217,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 221,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "sampling_gpu.cu",
+      "line": 225,
+      "config": "b, n_threads, 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "group_points_gpu.cu",
+      "line": 35,
+      "config": "b, opt_block_config(npoints, c), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "group_points_gpu.cu",
+      "line": 71,
+      "config": "b, opt_block_config(npoints, c), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "interpolate_gpu.cu",
+      "line": 64,
+      "config": "b, opt_n_threads(n), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "interpolate_gpu.cu",
+      "line": 107,
+      "config": "b, opt_block_config(n, c), 0, stream",
+      "explicit_stream": true
+    },
+    {
+      "file": "interpolate_gpu.cu",
+      "line": 150,
+      "config": "b, opt_block_config(n, c), 0, stream",
+      "explicit_stream": true
+    }
+  ],
+  "capture_fix": "index_points on device (f2g_capture_safe.py)",
+  "graphs": {
+    "post/batch4": {
+      "status": "CAPTURED",
+      "eager_ms": 28.07245182004408,
+      "graph_ms": 26.664086999953724,
+      "speedup": 1.0528187903112076,
+      "saved_ms": 1.4083648200903554,
+      "same_frame_match": true,
+      "same_frame_max_diff": 0.0,
+      "other_frame_match": true,
+      "other_frame_max_diff": 0.0
+    },
+    "post/batch6": {
+      "status": "CAPTURED",
+      "eager_ms": 43.37841978005599,
+      "graph_ms": 41.34631702007027,
+      "speedup": 1.049148337903937,
+      "saved_ms": 2.032102759985719,
+      "same_frame_match": true,
+      "same_frame_max_diff": 0.0,
+      "other_frame_match": true,
+      "other_frame_max_diff": 0.0
+    },
+    "full/batch4": {
+      "status": "CAPTURED",
+      "eager_ms": 53.42462414002512,
+      "graph_ms": 51.50490608008113,
+      "speedup": 1.0372725281152666,
+      "saved_ms": 1.919718059943989,
+      "same_frame_match": true,
+      "same_frame_max_diff": 0.0,
+      "other_frame_match": true,
+      "other_frame_max_diff": 0.0
+    },
+    "full/batch6": {
+      "status": "CAPTURED",
+      "eager_ms": 81.85610063999775,
+      "graph_ms": 79.75756255997112,
+      "speedup": 1.0263114620441003,
+      "saved_ms": 2.0985380800266284,
+      "same_frame_match": true,
+      "same_frame_max_diff": 0.0,
+      "other_frame_match": true,
+      "other_frame_max_diff": 0.0
+    }
+  },
+  "frames_by_size": {
+    "4": 18,
+    "6": 19
+  }
+}

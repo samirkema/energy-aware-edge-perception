@@ -1,0 +1,7 @@
+{
+  "status": "STARTING",
+  "energy": null,
+  "issues": [],
+  "scope": "A3 cumulative ablation; pose/size only; Torch memory excludes TensorRT; no energy",
+  "active_pass": "round-1/C5"
+}

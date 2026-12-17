@@ -1,0 +1,70 @@
+{
+  "status": "COMPLETE",
+  "scope": "Roofline inputs for F2G-Pose on this GPU (diagnostic; times come from the saved profiles).",
+  "ceilings": {
+    "fp32_gemm_tflops": 11.502059585729128,
+    "fp16_tensor_gemm_tflops": 36.05680319150193,
+    "dram_copy_gbs": 341.11945918143545
+  },
+  "objects": 186,
+  "frames": 37,
+  "objects_per_frame": 5.027027027027027,
+  "moe_blocks": 8,
+  "components": {
+    "radio": {
+      "calls": 37,
+      "flops": 54255965110272,
+      "input_bytes": 251983872,
+      "output_bytes": 1346199552,
+      "param_bytes_per_call": 1279524864,
+      "flops_per_object": 291698737152.0,
+      "activation_bytes_per_object": 8592384.0
+    },
+    "dgcnn": {
+      "calls": 37,
+      "flops": 365276430336,
+      "input_bytes": 782426112,
+      "output_bytes": 12475392,
+      "param_bytes_per_call": 2913792,
+      "flops_per_object": 1963851776.0,
+      "activation_bytes_per_object": 4273664.0
+    },
+    "moe_dense": {
+      "calls": 296,
+      "flops": 3194868465664,
+      "input_bytes": 390070272,
+      "output_bytes": 390070272,
+      "param_bytes_per_call": 268960000,
+      "flops_per_object": 17176712180.989246,
+      "activation_bytes_per_object": 4194304.0
+    },
+    "moe_sparse": {
+      "calls": 296,
+      "flops": 800424198144,
+      "input_bytes": 390070272,
+      "output_bytes": 390070272,
+      "param_bytes_per_call": 268960000,
+      "flops_per_object": 4303355904.0,
+      "activation_bytes_per_object": 4194304.0
+    },
+    "transformer_excl_moe": {
+      "calls": 37,
+      "flops": 674059714560,
+      "input_bytes": 49044480,
+      "output_bytes": 390070272,
+      "param_bytes_per_call": 37888000,
+      "flops_per_object": 3623976960.0,
+      "activation_bytes_per_object": 2360832.0
+    },
+    "model": {
+      "calls": 37,
+      "flops": 59616663334912,
+      "input_bytes": 257316864,
+      "output_bytes": 8928,
+      "param_bytes_per_call": 1645251472,
+      "flops_per_object": 320519695348.98926,
+      "activation_bytes_per_object": 1383472.0
+    }
+  },
+  "flop_note": "FlopCounterMode counts matmul/conv/bmm/attention only; parameters FP32 as loaded"
+}

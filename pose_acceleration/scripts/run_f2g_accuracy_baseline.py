@@ -1,4 +1,8 @@
-"""Original FP32 subset accuracy through the upstream evaluator (no timing claim)."""
+"""Original subset accuracy through the upstream evaluator (no timing claim).
+
+--precision bf16 (original variant only) uses the upstream autocast path, the precision of the
+authors' historical evaluation; FP32 stays the default.
+"""
 from argparse import ArgumentParser, Namespace
 import hashlib
 import json
@@ -18,7 +22,10 @@ def main():
     parser.add_argument('--variant', choices=('original', 'moe', 'both'), default='original')
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--radio-reference', type=Path, help='Successful FP32 four-way run with the existing local engine')
+    parser.add_argument('--precision', choices=('fp32', 'bf16'), default='fp32')
     args = parser.parse_args()
+    if args.precision != 'fp32' and args.variant != 'original':
+        parser.error('--precision bf16 is supported for the original variant only')
     if args.variant != 'original' and args.baseline is None:
         parser.error('--baseline is required for optimized comparisons')
     if args.variant == 'both' and args.radio_reference is None:
@@ -60,14 +67,14 @@ def main():
         radio_repository=str(root / 'third_party_local/RADIO'),
         radio_checkpoint=str(root / 'weights/radio-v2.5-l_half.pth.tar'),
         device='cuda:0', cache_dir=None, seed=0, output=str(output / 'evaluation'),
-        precision='fp32', data_root=str(data), object_meta=str(meta),
+        precision=args.precision, data_root=str(data), object_meta=str(meta),
         workers=0, batch_size=1, limit=None, split='rope', protocol='full',
         metric_workers=1, manifest=str(manifest), metadata_exclusions=None,
         shard_count=1, shard_index=0,
     )
     provenance = dict(variant=args.variant, arguments=vars(config), torch=torch.__version__,
                       cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(0),
-                      tf32=False, manifest_sha256=digest(manifest),
+                      tf32=False, precision=args.precision, manifest_sha256=digest(manifest),
                       checkpoint_sha256=digest(Path(config.checkpoint)),
                       radio_checkpoint_sha256=digest(Path(config.radio_checkpoint)),
                       source_sha256={str(p.relative_to(source)): digest(p) for p in source.rglob('*.py')},
@@ -90,7 +97,7 @@ def main():
         for name in ('f2g_accuracy_radio.py', 'f2g_radio_trt.py'):
             shutil.copy2(Path(__file__).with_name(name), output / name)
     radio_mode = 'TensorRT RADIO FP32' if args.variant == 'both' else 'PyTorch RADIO'
-    print(f'Running {args.variant} FP32 accuracy; batch 1, seed 0, {radio_mode}.', flush=True)
+    print(f'Running {args.variant} {args.precision.upper()} accuracy; batch 1, seed 0, {radio_mode}.', flush=True)
     audit, radio_audit = None, None
     with ExitStack() as contexts:
         if radio_config is not None:

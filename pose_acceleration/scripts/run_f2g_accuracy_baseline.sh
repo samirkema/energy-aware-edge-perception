@@ -10,7 +10,8 @@ export F2G_RADIO_REPOSITORY="$f2g_root/third_party_local/RADIO"
 export F2G_RADIO_CHECKPOINT="$f2g_root/weights/radio-v2.5-l_half.pth.tar"
 variant="${F2G_ACCURACY_VARIANT:-original}"
 case "$variant" in original|moe|both) ;; *) echo 'Expected original, moe or both variant'; exit 2 ;; esac
-extra_args=(--variant "$variant")
+precision="${F2G_ACCURACY_PRECISION:-fp32}"
+extra_args=(--variant "$variant" --precision "$precision")
 if [[ "$variant" == moe || "$variant" == both ]]; then
     : "${F2G_ACCURACY_BASELINE:?Set F2G_ACCURACY_BASELINE to the successful original run}"
     extra_args+=(--baseline "$F2G_ACCURACY_BASELINE")
@@ -22,7 +23,9 @@ if [[ "$variant" == both ]]; then
     extra_args+=(--radio-reference "$F2G_RADIO_REFERENCE")
     python -u "$script_dir/test_f2g_accuracy_radio.py"
 fi
-run_output="$f2g_root/outputs/accuracy-$variant-$(date +%Y%m%d-%H%M%S-%N)"
+suffix=""
+if [[ "$precision" != fp32 ]]; then suffix="-$precision"; fi
+run_output="$f2g_root/outputs/accuracy-$variant$suffix-$(date +%Y%m%d-%H%M%S-%N)"
 mkdir -p "$run_output"
 finish() {
     code=$?

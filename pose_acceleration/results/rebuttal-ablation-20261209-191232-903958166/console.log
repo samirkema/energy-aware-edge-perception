@@ -1,0 +1,34 @@
+test_condition_table_and_selection (__main__.AblationTests) ... ok
+test_latin_square_positions (__main__.AblationTests) ... ok
+test_object_pool_keeps_order_and_values (__main__.AblationTests) ... ok
+test_parallel_preparation_conditions (__main__.AblationTests) ... ok
+test_precision_conditions_are_opt_in (__main__.AblationTests) ... ok
+test_rebuttal_conditions_are_diagnostic (__main__.AblationTests) ... ok
+test_references_match_validated_runs (__main__.AblationTests) ... ok
+test_summary_cumulative_and_incremental_ratios (__main__.AblationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.068s
+
+OK
+test_decision_rule (__main__.PrecisionTests) ... ok
+test_flags_per_mode (__main__.PrecisionTests) ... ok
+test_identity_is_mode_specific_and_requires_fp32_source (__main__.PrecisionTests) ... ok
+test_mixed_pins_only_sensitive_layers (__main__.PrecisionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.016s
+
+OK
+test_parse_and_validate (__main__.ParseTests) ... ok
+test_schedule_rotates_and_covers_everything (__main__.ParseTests) ... ok
+test_depth_bounds_outstanding_frames (__main__.StreamTests) ... ok
+test_prefetch_overlaps_cpu_and_gpu (__main__.StreamTests) ... ok
+test_sequential_and_prefetch_keep_order_and_alignment (__main__.StreamTests) ... ok
+test_stuck_worker_times_out_and_keep_observations (__main__.StreamTests) ... ok
+test_paired_speedup_vs_sequential (__main__.SummaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.681s
+
+OK

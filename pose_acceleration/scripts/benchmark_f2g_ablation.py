@@ -20,7 +20,7 @@ import traceback
 import numpy as np
 import benchmark_f2g_prefetch as prefetch
 from benchmark_f2g_frame_batching import preload, frame_chunks, observation_hash, raw_clock
-from f2g_ablation import conditions, reference_name, latin_order, summarize, summary_lines
+from f2g_ablation import conditions, reference_name, strict_reference, latin_order, summarize, summary_lines
 from f2g_frame_batches import decode_arrays, strict_comparison
 from f2g_pipeline_perf import run_stream, frame_row, clock_agreement
 from run_f2g_batch_preflight import validate_inputs, write, digest
@@ -55,7 +55,7 @@ def main():
     passes, frame_rows, correctness = [], [], {}
     try:
         for name in (Path(__file__).name, 'f2g_ablation.py', 'benchmark_f2g_prefetch.py', 'f2g_pipeline_perf.py',
-                     'benchmark_f2g_frame_batching.py', 'f2g_batch_perf.py', 'f2g_frame_batches.py', 'f2g_moe_batched.py',
+                     'benchmark_f2g_frame_batching.py', 'f2g_batch_perf.py', 'f2g_frame_batches.py', 'f2g_moe_batched.py', 'f2g_moe_sparse.py',
                      'f2g_radio_batch.py', 'f2g_radio_trt.py', 'run_f2g_batch_preflight.py'):
             shutil.copy2(Path(__file__).with_name(name), output / name)
         import torch
@@ -126,6 +126,7 @@ def main():
             raise ValueError('Expected eight MoE blocks')
         plans = {c['capacity']: frame_chunks(records, c['capacity']) for c in table}
         target = {}
+        bf16 = {'enabled': False}  # C12: same autocast scope as upstream evaluate.py (model call only)
 
         def run_gpu(indices, chunks, observations):
             obs, completion, device = dict(zip(indices, observations)), {}, estimator.device
@@ -133,7 +134,8 @@ def main():
                 for chunk in chunks:
                     selected = [obs[i] for i in chunk]
                     tensors = [torch.from_numpy(np.stack([getattr(o, k) for o in selected])).to(device) for k in KEYS]
-                    ret = estimator.model(*tensors, return_shape=False)
+                    with torch.autocast('cuda', dtype=torch.bfloat16, enabled=bf16['enabled']):
+                        ret = estimator.model(*tensors, return_shape=False)
                     decoded = decode_arrays(compute_rotation_matrix_from_ortho6d(ret[2].float()).cpu().numpy(),
                                             ret[3].float().cpu().numpy(), ret[4].float().cpu().numpy(),
                                             np.stack([o.center for o in selected]))
@@ -156,8 +158,14 @@ def main():
                     stack.enter_context(batch_radio_context(radio, engines[c['radio']], estimator.device, image_size, torch))
                 elif c['radio'] == 'trt-b1':
                     stack.enter_context(radio_context(radio, engines['trt-b1'], estimator.device, image_size, torch))
+                if c['radio'] == 'pytorch-bf16':
+                    bf16['enabled'] = True
+                    stack.callback(bf16.update, enabled=False)
                 if c['moe'] == 'batched':
                     stack.enter_context(BatchedMoeContext(modules))
+                elif c['moe'] == 'sparse':
+                    from f2g_moe_sparse import SparseMoeContext
+                    stack.enter_context(SparseMoeContext(modules))
                 if c['pipeline'] != 'sequential':
                     executor = stack.enter_context(prefetch.make_executor('thread', 1))
                     if '+obj-' in c['pipeline']:  # I14: parallel object preparation inside the prefetch worker
@@ -195,6 +203,21 @@ def main():
                 reference = {k: archive[k] for k in ('pred_affine', 'pred_size')}
             report = dict(reference=str(path), observations_match_preflight=obs_hash == expected_hash,
                           comparison=strict_comparison(reference, predictions))
+            if not strict_reference(c):
+                # No saved reference at this precision/capacity: keep the predictions for the official
+                # metric and record the difference; only identical inputs and finite outputs are enforced.
+                np.savez_compressed(output / f"predictions-{c['id']}.npz", **predictions)
+                finite = all(np.isfinite(v).all() for v in predictions.values())
+                report.update(mode='DIAGNOSTIC_NOT_A_GATE', finite=finite,
+                              passed=report['observations_match_preflight'] and finite)
+                correctness[c['id']] = report
+                write(output / 'correctness.json', correctness)
+                print(f"{c['id']}: diagnostic vs {path.name}: max |d affine| "
+                      f"{report['comparison']['fields']['pred_affine'].get('max_abs_difference')}, inputs+finite "
+                      + ('PASS' if report['passed'] else 'FAIL'), flush=True)
+                if not report['passed']:
+                    raise AssertionError(f"{c['id']}: changed inputs or nonfinite predictions; no timing was run")
+                continue
             report['passed'] = report['observations_match_preflight'] and report['comparison']['passed']
             correctness[c['id']] = report
             write(output / 'correctness.json', correctness)

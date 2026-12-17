@@ -1,0 +1,7 @@
+P0 mixed engine + dense MoE reproduces mixed-capacity-8.npz: PASS
+P1 MoE, 8 blocks, ms/frame (median of 20): dense 16.51, sparse 12.32, floor 3.55; sparse saves 4.19 ms; max |diff| 2.48e-05, allclose PASS; expert load max/mean median 1.72
+P2 model per frame (no prefetch): dense 71.90 ms, sparse 68.48 ms, x1.050; sparse predictions strict vs dense: identical within rtol 1e-4
+P3a model per frame: default stream 71.10 ms, side stream 72.88 ms; predictions identical
+P3b per frame (8 frames): RADIO 26.41, rest 28.48, serial 54.56, overlapped 53.07 ms (x1.028; ideal 28.48); outputs DIFFER
+P4 RADIO achieves ~54.3 TFLOP/s (analytic, 5.03 crops x 441 tokens); cuBLAS FP16 GEMM at its shapes: qkv 31.3, mlp_up 30.9, mlp_down 31.2 TFLOP/s
+Status: COMPLETE

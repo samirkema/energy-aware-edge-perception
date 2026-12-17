@@ -1,0 +1,279 @@
+{
+  "variant": "a3_cumulative_ablation",
+  "arguments": {
+    "checkpoint": "/home/user/projects/f2g_pose/weights/f2g-pose.pt",
+    "config": null,
+    "radio_repository": "/home/user/projects/f2g_pose/third_party_local/RADIO",
+    "radio_checkpoint": "/home/user/projects/f2g_pose/weights/radio-v2.5-l_half.pth.tar",
+    "device": "cuda:0",
+    "cache_dir": null,
+    "seed": 0,
+    "output": "/home/user/projects/f2g_pose/outputs/sparse-ablation-20261209-212013-299400434",
+    "precision": "fp32",
+    "data_root": "/home/user/projects/f2g_pose/energy-aware-edge-perception/data/rope/ROPE",
+    "object_meta": "/home/user/projects/f2g_pose/examples/rope/raw/Meta/real_obj_meta.json",
+    "workers": 0,
+    "batch_size": 1,
+    "limit": null,
+    "split": "rope",
+    "protocol": "full",
+    "metric_workers": 1,
+    "manifest": "/home/user/projects/f2g_pose/energy-aware-edge-perception/pose_inputs/artifacts/rope/subset_2scenes/sample_manifest.jsonl",
+    "metadata_exclusions": null,
+    "shard_count": 1,
+    "shard_index": 0
+  },
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "tf32": false,
+  "manifest_sha256": "d0266e987be67cea72eaf91b2975a3e6fea0346fd80cea3afaa0591700af5168",
+  "checkpoint_sha256": "bff06bd58a42fd805d8232f9ab7b4612b8eb833edf6b6cccd23e5040a8c9ca18",
+  "radio_checkpoint_sha256": "50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1",
+  "source_sha256": {
+    "evaluate.py": "88185057a981f01159eae372db4d1342b63e9b2b506926d8c94c8fdec7084e37",
+    "train.py": "131b8e57bf13b2d39d1f1f0ca2af27801061f8c11b2b39413191e00d092216f8",
+    "data.py": "eb8a4c03b7e34dc96b27a9df71af88329bbc4113ae5635fa31349faa8e97c769",
+    "io.py": "390b6bb231d3322e2719826fb7cfca59c638e281f6a64f1ecd596b48694b7e52",
+    "chamfer.py": "83897bfd7fc3a379c51d88aa151cc1f52e6ef5fef0ba3c83c2b2cb6bcd5a1085",
+    "model.py": "0d4e2522f3c677b6374142d631c6f88ad04897212c2bd072f04e732a10f1514d",
+    "radio.py": "72c7c3bf0a70b9b758140c910cade6a16add2bd77d6cdcc50b71ff6705a88b48",
+    "benchmark.py": "0a666cdbb643e9cf83032e3b55e185065cddce34e896d65d180ab066ae3cca9f",
+    "crop.py": "67405cb5cea8f0507161b6922cc2d778ceb61acb314f4078c38556dbb5054a0a",
+    "cli.py": "55673653523222bf512bd0406add01d3365c573f3a8f144db68e6a7dba2a948b",
+    "metrics.py": "01b4f2bb7104bfa1f4b428f74a4c10c0b424cdb06552a2da7aba8c6388b2c734",
+    "transformer.py": "9af65b883f81420964e7b8d42eaca1828311f3c68af321ce5698347fede08425",
+    "__init__.py": "7c7f81034dd7e3dd8c5afc66d04b5ff1d4020fefec8695869e70326f1169a6fb",
+    "preprocess.py": "01ee7f21e55c97635cf1c52529db20b92287eb287eda486c27acf09d67022fee",
+    "demo.py": "5cf6e120622e30b65f6cb1aca7920f255ebe04273154a98b6317fda9a61a00c6",
+    "geometry.py": "9c58f61988f58bddc288fd351af4003f3360a356f3bb094e0d3c2a0b1f766e74",
+    "estimator.py": "51634e5aa906fcb5bed138340574bf19adc89221908dc065c3eb64892c76a5f1"
+  },
+  "timing_status": "NOT_A_TIMING_BENCHMARK",
+  "capacities": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "radio": "PyTorch FP32 for original and MoE variants; no TensorRT engine loaded",
+  "return_shape": false,
+  "energy": null,
+  "reference": "/home/user/projects/f2g_pose/outputs/accuracy-original-20261203-134602-246375337",
+  "combined_reference": "/home/user/projects/f2g_pose/outputs/accuracy-both-20261203-212926-145820678",
+  "radio_source_sha256": "67c7516d8d3cfa4b473ea4bdfb775ad05a830f789d9a0051b5999c5716d666e8",
+  "frame_policy": "Same-frame chunks; no duplication or cross-frame filling; outputs restored to manifest order",
+  "batch_engine": {
+    "status": "ENGINE_READY_CHECKS_PENDING",
+    "preflight": "/home/user/projects/f2g_pose/outputs/batch-preflight-20261203-214306-785801319",
+    "from_run": "/home/user/projects/f2g_pose/outputs/radio-moe-ab-20261203-155406-856254026",
+    "note": "Engine build only; batch feature/prediction checks and timing are pending.",
+    "identity": {
+      "schema": 1,
+      "base_identity": {
+        "teammate_revision": "0f0df79dba96d814539da94820a08fd34e6ea0c1",
+        "exporter_sha256": "23e48c7d730c7e108215fe9a9c3ab38b568ce685218d4a199691ac71f531d65b",
+        "integration_sha256": "367f23db0384221d1bd6e188184a63ecd04f8b92f75eaf65a1afe9b53c8b4069",
+        "versions": {
+          "tensorrt": "10.9.0.34",
+          "onnx": "1.17.0",
+          "onnxruntime": "1.20.1"
+        },
+        "torch": "2.7.1+cu128",
+        "cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "capability": [
+          12,
+          0
+        ],
+        "radio_source_sha256": "67c7516d8d3cfa4b473ea4bdfb775ad05a830f789d9a0051b5999c5716d666e8",
+        "weights": {
+          "/home/user/projects/f2g_pose/weights/f2g-pose.pt": "bff06bd58a42fd805d8232f9ab7b4612b8eb833edf6b6cccd23e5040a8c9ca18",
+          "/home/user/projects/f2g_pose/weights/radio-v2.5-l_half.pth.tar": "50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1"
+        },
+        "image_size": 336,
+        "mode": "fp32",
+        "workspace_gb": 2.0,
+        "batch": 1,
+        "tf32": false,
+        "export_variant": "eager-attn"
+      },
+      "export_sha256": {
+        "radio.onnx": "7a583bee1c73f5c6b7d0ae0255ece960ec6041c893ed79a67da996499138242e"
+      },
+      "profile_batches": [
+        1,
+        4,
+        6
+      ],
+      "workspace_gb": 2.0,
+      "mode": "fp32",
+      "tf32": false,
+      "scripts": {
+        "f2g_radio_batch.py": "9db40196877db85c2f70d5d60cdafce4f403dda4378e1cd0db45dfe0396e0d23",
+        "build_f2g_radio_batch.py": "9792861b5f435be94ef4b7420d199ebec054536560962f9ddef117a34d1f6647"
+      }
+    },
+    "cache": "/home/user/projects/f2g_pose/weights/radio-batch-cache/8bad7dbeb2ac30820548c75b",
+    "source_cache": "/home/user/projects/f2g_pose/weights/radio-integration-cache/67e3a1644dbb750b59e5896f",
+    "runtime": {
+      "torch": "2.7.1+cu128",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "capability": [
+        12,
+        0
+      ]
+    },
+    "reused_engine": false,
+    "engine_sha256": "e372a327754f6875e47bb57e1a0f357e9e63655a8cf8faa0ec3e0417beabadc6"
+  },
+  "precision_engines": {
+    "mixed": {
+      "engine": "/home/user/projects/f2g_pose/weights/radio-precision-cache/d43df1ee1a0c5374b1d284a1/radio.engine",
+      "engine_sha256": "df61a85f79f92f19ffb110e32e3a1a735db2ed6df7770aafccb5ab0aaa19ca03",
+      "auc50_decision": {
+        "original_auc50_percent": 28.68567251461989,
+        "candidate_auc50_percent": 28.72222222222222,
+        "drop_percentage_points": -0.036549707602333115,
+        "margin_percentage_points": 0.2,
+        "evaluated": 186,
+        "excluded": 0,
+        "decision": "ACCEPT",
+        "prediction_sha256": "e2a3f15b271bcef7a3b1614ba4315d87731f270b421e6452720cb2c44e43bae4",
+        "class_means": {
+          "iou_mean": 0.5484319884118611,
+          "iou_acc": [
+            0.8055555555555556,
+            0.7342105263157894,
+            0.20204678362573097
+          ],
+          "iou_auc": [
+            0.44812865497076027,
+            0.2872222222222222,
+            0.06307309941520468
+          ],
+          "deg_mean": 29.29958286497856,
+          "sht_mean": 1.5561419115849187,
+          "pose_acc": [
+            0.43128654970760233,
+            0.4757309941520467,
+            0.565204678362573,
+            0.6152046783625731
+          ],
+          "pose_auc": [
+            0.12827511695906435,
+            0.17315695906432751,
+            0.23066330409356722,
+            0.3112496491228071
+          ]
+        },
+        "per_object_delta": {
+          "iou": {
+            "mean": 8.211934929282075e-05,
+            "min": -0.01059562884363352,
+            "max": 0.03493517455325512
+          },
+          "degrees": {
+            "mean": 0.03348674407182148,
+            "min": -0.762983509781655,
+            "max": 1.9788004828020433
+          },
+          "shift_cm": {
+            "mean": -0.00041394411045507956,
+            "min": -0.04755973819449821,
+            "max": 0.018110375861773664
+          }
+        }
+      }
+    }
+  },
+  "conditions": [
+    {
+      "id": "C0",
+      "label": "Original (PyTorch RADIO, original MoE), batch 1",
+      "radio": "pytorch",
+      "moe": "original",
+      "capacity": 1,
+      "pipeline": "sequential",
+      "depth": 0,
+      "previous": null
+    },
+    {
+      "id": "C5",
+      "label": "CPU prefetch, depth 1 (latency trade-off point)",
+      "radio": "trt-batch",
+      "moe": "batched",
+      "capacity": 8,
+      "pipeline": "thread-1",
+      "depth": 1,
+      "previous": "C3"
+    },
+    {
+      "id": "C9",
+      "label": "Final configuration, mixed FP16 RADIO engine",
+      "radio": "prec-mixed",
+      "moe": "batched",
+      "capacity": 8,
+      "pipeline": "thread-1",
+      "depth": 1,
+      "previous": "C5"
+    },
+    {
+      "id": "C12",
+      "label": "Original in BF16 autocast (upstream evaluation precision), batch 1",
+      "radio": "pytorch-bf16",
+      "moe": "original",
+      "capacity": 1,
+      "pipeline": "sequential",
+      "depth": 0,
+      "previous": "C0"
+    },
+    {
+      "id": "C13",
+      "label": "Mixed FP16 RADIO engine only (original MoE, batch 1, no prefetch)",
+      "radio": "prec-mixed",
+      "moe": "original",
+      "capacity": 1,
+      "pipeline": "sequential",
+      "depth": 0,
+      "previous": "C0"
+    },
+    {
+      "id": "C14",
+      "label": "Mixed final configuration + sparse top-2 MoE",
+      "radio": "prec-mixed",
+      "moe": "sparse",
+      "capacity": 8,
+      "pipeline": "thread-1",
+      "depth": 1,
+      "previous": "C9"
+    }
+  ],
+  "rounds": 6,
+  "sweeps": 2,
+  "warmup_sweeps": 1,
+  "schedule": "cyclic Latin square",
+  "cpus": {
+    "cpu_count": 16,
+    "affinity": 16,
+    "torch_threads": 8
+  },
+  "numerical_status": "C3-C5 use the batch engine: strict REVIEW on objects 12/137 vs PyTorch, no AUC50 decrease (step 31); gates here require reproducing its own saved predictions",
+  "timing_scope": "Frame latency = its CPU prep start to decoded poses (includes queue wait); throughput = objects / stream wall time; inputs preloaded; setup excluded",
+  "scripts_sha256": {
+    "f2g_pipeline_perf.py": "ba6d5d7aac26fec88b8d46cef12814d83002b4d26c922ba1f7e1ce8dd65b77ef",
+    "f2g_batch_perf.py": "2927f7c1c201daa62725d4645565540392e2546608fa38e19aca5e0becc3da83",
+    "f2g_moe_sparse.py": "cf2ffea0dd43a1a4ca0800f7a327a22a183eb75526261276200ad6b8f3c97d71",
+    "f2g_moe_batched.py": "f2de2ae01d3b4c38fbe0bd73c609da9f3aa6125bff636fe1214c91478e012eed",
+    "run_f2g_batch_preflight.py": "3be371a1ba5437699bf4ca3ebf43075961d3d4c878bc76dc4d3a03a852ce5992",
+    "benchmark_f2g_frame_batching.py": "c607d76a2484e81e6ea89a688dd4fcb23ab9036fbbdb5d0e5ad0d76a918cb795",
+    "f2g_ablation.py": "0e71f132371b053008662675192d22b4eec6c60fe82b67fa17f586e8c5c2a339",
+    "f2g_radio_batch.py": "9db40196877db85c2f70d5d60cdafce4f403dda4378e1cd0db45dfe0396e0d23",
+    "f2g_radio_trt.py": "367f23db0384221d1bd6e188184a63ecd04f8b92f75eaf65a1afe9b53c8b4069",
+    "f2g_frame_batches.py": "a4af656ad3c83e9f3159fdfa877bf8c460c6702e4ae260de25a87dc83e596c22",
+    "benchmark_f2g_ablation.py": "9ccf353caee63dcfab84df750bce4f50cad8143510352ab6c5b151506bce7f2f",
+    "benchmark_f2g_prefetch.py": "4645dddbbf4a6d33b8833b5cd1c3b84bf96482685a23a1adcca0557134a0e886"
+  }
+}

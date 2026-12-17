@@ -1,0 +1,20 @@
+[
+  {
+    "round": 1,
+    "condition": "C0",
+    "frames": 74,
+    "objects": 372,
+    "wall_s": 83.81726003199583,
+    "objects_per_s": 4.4382266833584785,
+    "amortized_ms_per_object": 225.31521513977373,
+    "peak_allocated_MiB": 1641.2353515625,
+    "clocks": {
+      "perf_s": 83.81726003199583,
+      "utc_s": 83.8176953792572,
+      "raw_s": 83.81738526399567,
+      "perf_vs_utc_pct": 0.0005193977947056408,
+      "perf_vs_raw_pct": 0.00014941053034674408,
+      "status": "OK"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+Ceilings: {"fp32_gemm_tflops": 11.502059585729128, "fp16_tensor_gemm_tflops": 36.05680319150193, "dram_copy_gbs": 341.11945918143545}
+/home/user/projects/f2g_pose/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Counting FLOPs (PyTorch FP32 model, original MoE)...
+Counting FLOPs with sparse top-2 MoE...
+radio                     291.70 GFLOP/object  params   1220.2 MiB  boundary act    8.19 MiB/object
+dgcnn                       1.96 GFLOP/object  params      2.8 MiB  boundary act    4.08 MiB/object
+moe_dense                  17.18 GFLOP/object  params    256.5 MiB  boundary act    4.00 MiB/object
+moe_sparse                  4.30 GFLOP/object  params    256.5 MiB  boundary act    4.00 MiB/object
+transformer_excl_moe        3.62 GFLOP/object  params     36.1 MiB  boundary act    2.25 MiB/object
+model                     320.52 GFLOP/object  params   1569.0 MiB  boundary act    1.32 MiB/object
